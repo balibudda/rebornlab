@@ -489,8 +489,8 @@ body:has(.legal) .ftr .wrap { max-width: 860px; }
 .rlc-cta { display: flex; margin-top: 10px; padding: 9px 16px; font-size: 14px; }
 .about-me .me-end{margin:40px 0 10px;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}.about-me .me-end h2{margin-top:0}.about-me .me-end .btn{margin-top:8px;text-decoration:none;color:#0b0c0d}
 .nav a{white-space:nowrap}@media (max-width:1180px){.nav .nav-x{display:none}}
-/* 12.11: 7 пунктов меню не помещаются до ~1100 px — бургер раньше */
-@media (max-width: 1100px) {
+/* 12.11: бургер раньше; 29.11 — 8 пунктов (вернули «Бегет»), до 1240 px не помещаются */
+@media (max-width: 1239px) {
   .nav, .hdr-cta { display: none; }
   .burger { display: block; }
   .hdr.open .nav { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 22px 16px; }
