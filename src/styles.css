@@ -728,7 +728,7 @@ html:not([data-theme="light"]) .sec h2 em { color: var(--lime); }
 
 /* header */
 .hdr .wrap { height: 70px; max-width: 1320px; }
-.nav { gap: 24px; font-size: 14.5px; font-weight: 500; }
+.nav { gap: 24px; font-size: 14.5px; font-weight: 500; align-items: center; }
 /* 29.11 (Ник: «зелёную кнопку не вижу»): «Бегет» — зелёная плашка с мигающей точкой */
 .nav a[href="/beget/"] { color: var(--acc-ink, var(--acc)); background: var(--acc-dim, rgba(198,242,78,.12)); border: 1px solid rgba(61,220,132,.45); border-radius: 999px; padding: 5px 12px 5px 10px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
 .nav a[href="/beget/"]:hover { border-color: #3ddc84; }
