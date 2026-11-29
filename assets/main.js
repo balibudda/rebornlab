@@ -457,3 +457,19 @@ snd.addEventListener('click',()=>{load();v.muted=!v.muted;if(!v.muted){v.current
 bs.forEach(b=>b.addEventListener('click',()=>{load();v.currentTime=+b.dataset.t;v.play().catch(()=>{})}));
 v.addEventListener('click',()=>v.paused?v.play():v.pause());
 })();
+;(function(){ // 30.11: кнопка «Скопировать» у команды проверки Мака в статье
+  var blocks=document.querySelectorAll('.prose pre');
+  for(var i=0;i<blocks.length;i++){(function(pre){
+    var code=pre.querySelector('code'); if(!code) return;
+    if(!/rebornlab\.ru\/dl\/mac\.sh/.test(code.textContent)) return;
+    if(pre.dataset.cp) return; pre.dataset.cp='1';
+    var b=document.createElement('button'); b.type='button'; b.className='pre-copy'; b.textContent='Скопировать';
+    b.addEventListener('click',function(){
+      var t=code.textContent.trim();
+      function ok(){b.textContent='Скопировано ✓'; setTimeout(function(){b.textContent='Скопировать'},2000);}
+      function fb(){var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){} ta.remove();}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+    });
+    pre.appendChild(b);
+  })(blocks[i]);}
+})();
