@@ -240,10 +240,10 @@ const caseImg = (c) => `/assets/cases/${c.img}.jpg`
 const hasFile = (f) => existsSync(path.join(ROOT, 'src/assets/cases', f))
 const longOk = (c) => hasFile(`${c.img}-long.jpg`) && readFileSync(path.join(ROOT, 'src/assets/cases', `${c.img}-long.jpg`)).length > 80000   // короткие файлы = пустой низ страницы (анимации не успели)
 const bframe = (c, lazy = true) => `<div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.domain)}</span></div><img src="${caseImg(c)}" alt="${esc(c.name)} — ${esc(c.industry)}" width="1440" height="900"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
-const typeTag = (c) => `<span class="cc-t ${c.type}">${CASE_TYPES[c.type]}</span>`
+const typeTag = (c) => `<span class="cc-t ${c.type}">${CASE_TYPES[c.type]}</span>${c.redesign ? '<span class="cc-t rd">Редизайн</span>' : ''}`
 function caseCard(c, cls = '') {
   const nums = (c.metrics || []).slice(0, cls === 'big' ? 4 : cls === 'third' ? 2 : 3)
-  return `<a class="cc rv ${cls}" href="/cases/${c.slug}/" data-type="${c.type}" data-goal="case_${c.slug}">${bframe(c)}
+  return `<a class="cc rv ${cls}" href="/cases/${c.slug}/" data-type="${c.type}"${c.redesign ? ' data-rd="1"' : ''} data-goal="case_${c.slug}">${bframe(c)}
   <div class="cc-b"><div class="cc-m">${typeTag(c)}<span>${esc(c.industry)}</span></div><h3>${esc(c.title)}</h3>${cls === 'third' ? '' : `<p>${esc(c.lead)}</p>`}
   ${nums.length ? `<div class="cc-n">${nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
   <div class="cc-f"><span>Смотреть кейс <span class="arrow">→</span></span><span class="d">${esc(c.domain)}</span></div></div></a>`
@@ -255,7 +255,7 @@ const FEAT = CASES.filter((c) => c.featured).sort((a, b) => a.featured - b.featu
 const featLayout = ['big', '', '', 'third', 'third', 'third', '', '']
 const MARQUEE = LIVE.map((c) => `<a href="/cases/${c.slug}/">${esc(c.domain)}</a>`).join('')
 const DIRS = [
-  ['01', 'Сайты, каталоги и сервисы', 'Корпоративные сайты, b2b-каталоги на тысячи товаров, личные кабинеты и сервисы с оплатой.', ['1С-Битрикс, WordPress, Shop-Script или свой код', 'Подбор, калькуляторы, умный поиск', 'Перенос без потери адресов и позиций'], '/services/web-development/'],
+  ['01', 'Сайты, каталоги и редизайн', 'Корпоративные сайты, b2b-каталоги на тысячи товаров, редизайн устаревших сайтов, личные кабинеты и сервисы с оплатой.', ['1С-Битрикс, WordPress, Shop-Script или свой код', 'Редизайн: новый вид, мобильная версия, скорость', 'Перенос без потери адресов и позиций'], '/services/web-development/'],
   ['02', 'Восстановление и переезд', 'Возвращаем сайты, которые пропали вместе с хостингом: из копии, клона или веб-архива — за часы, а не месяцы.', ['Каталоги на десятки тысяч товаров', 'Без базы данных и без бэкапа', 'Переезд на сервер в России'], '/vosstanovlenie-sajta/'],
   ['03', 'Надёжность и защита', 'Настраиваем сервер там, где уже стоит сайт: фильтр ботов без капчи, копии, запасной сервер, сигнал в Telegram.', ['Защита от парсеров и взлома', 'Копии каждую ночь, проверка восстановления', 'Сопровождение и сторожа'], '/servery/'],
   ['04', 'AI и автоматизация', 'ИИ-помощник на сайте, Telegram-боты, заявки и уведомления, которые доходят до нужного человека сами.', ['Помощник, который отвечает 24/7', 'Бот и сайт — одна система', 'Кабинет заявок со статусами'], '/services/ai/'],
@@ -277,7 +277,7 @@ const home = shell({
   <div>
     <div class="px-k">REBORN LAB · студия цифровой инженерии</div>
     <h1 id="h1">Сайты и системы для компаний, <em>которым нельзя останавливаться</em></h1>
-    <p class="lead">Разрабатываем сайты, b2b-каталоги и сервисы на 1С-Битрикс, WordPress и собственном коде. Возвращаем к жизни упавшие проекты за часы, а не месяцы. Защищаем, сопровождаем, автоматизируем.</p>
+    <p class="lead">Разрабатываем сайты, b2b-каталоги и сервисы на 1С-Битрикс, WordPress и собственном коде. Делаем редизайн устаревших сайтов — новый вид и скорость без потери позиций в поиске. Возвращаем к жизни упавшие проекты за часы, а не месяцы. Защищаем, сопровождаем, автоматизируем.</p>
     <div class="row"><a class="btn btn-acc" href="#contact" data-goal="cta_hero">Обсудить проект <span class="arrow">→</span></a><a class="btn btn-ghost" href="/cases/" data-goal="cta_cases">Смотреть кейсы</a></div>
     <div class="px-trust"><span>Работаем по договору</span><span>Демо до основного договора</span><span>Адреса и SEO сохраняем</span></div>
   </div>
@@ -365,7 +365,7 @@ write('index.html', home)
 
 // ---------- /cases/ ----------
 const CASE_LD = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Кейсы REBORN LAB', itemListElement: CASES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/cases/${c.slug}/`, name: c.title })) }
-const cnt = (t) => CASES.filter((c) => !t || c.type === t).length
+const cnt = (t) => CASES.filter((c) => !t || (t === 'redesign' ? c.redesign : c.type === t)).length
 write('cases/index.html', shell({
   title: 'Кейсы REBORN LAB — сайты, каталоги и восстановление сайтов со ссылками на проекты',
   description: `${CASES.length} проектов студии: b2b-каталоги на 1С-Битрикс, сервисы с оплатой, восстановление сайтов из веб-архива за часы, лендинги и концепты. С цифрами и ссылками на живые сайты.`,
@@ -373,15 +373,15 @@ write('cases/index.html', shell({
   body: `<section class="cs-top"><div class="px-wrap">
   <div class="px-k">Кейсы · ${CASES.length} проектов</div>
   <h1>Проекты, которые <em>работают</em> прямо сейчас</h1>
-  <p>Разработка, восстановление и концепты. У каждого живого проекта — ссылка: откройте сайт и проверьте сами. Цифры — из наших замеров, без округлений в большую сторону.</p>
-  <div class="cs-flt" role="group" aria-label="Фильтр кейсов">${[['', 'Все'], ['build', 'Разработка'], ['rescue', 'Восстановление'], ['concept', 'Концепты']].map(([t, n], i) => `<button type="button" data-f="${t}" aria-pressed="${i ? 'false' : 'true'}">${n}<sup>${cnt(t)}</sup></button>`).join('')}</div>
+  <p>Разработка, редизайн, восстановление и концепты. У каждого живого проекта — ссылка: откройте сайт и проверьте сами. Цифры — из наших замеров, без округлений в большую сторону.</p>
+  <div class="cs-flt" role="group" aria-label="Фильтр кейсов">${[['', 'Все'], ['build', 'Разработка'], ['redesign', 'Редизайн'], ['rescue', 'Восстановление'], ['concept', 'Концепты']].map(([t, n], i) => `<button type="button" data-f="${t}" aria-pressed="${i ? 'false' : 'true'}">${n}<sup>${cnt(t)}</sup></button>`).join('')}</div>
 </div></section>
 <section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-cases" data-cases>${CASES.map((c, i) => caseCard(c, i === 0 ? 'big' : i < 7 ? '' : 'third')).join('\n')}</div></div></section>
 <section class="px-sec" id="contact" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
   <div class="side"><div><div class="px-k">Ваш проект — следующий</div><h2>Обсудим, каким <em>может стать</em> ваш сайт</h2></div><p>Покажем демо на вашем контенте до основного договора — решите, когда увидите результат.</p></div>
   <div>${leadForm('f-cases', 'Обсудить проект', true)}</div>
 </div></div></section>
-<script>(function(){var b=document.querySelectorAll('.cs-flt button'),c=document.querySelectorAll('[data-cases] .cc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&k.dataset.type!==f;k.classList.add('in')})}})})();</script>`,
+<script>(function(){var b=document.querySelectorAll('.cs-flt button'),c=document.querySelectorAll('[data-cases] .cc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&(f==='redesign'?k.dataset.rd!=='1':k.dataset.type!==f);k.classList.add('in')})}})})();</script>`,
 }))
 CASES.forEach((c, i) => {
   const nx = CASES[(i + 1) % CASES.length], pv = CASES[(i - 1 + CASES.length) % CASES.length]
@@ -442,7 +442,7 @@ write('services/index.html', shell({
   <section class="sec" style="padding-top:10px"><div class="wrap">
   <div class="sv-flow rv"><div class="kicker" style="margin-bottom:14px">Как работаем — без риска для вас</div><ol>
     <li><b>Разбор задачи</b><span>бесплатно: что нужно и как лучше сделать</span></li>
-    <li><b>Бесплатное демо</b><span>новый дизайн на вашем же контенте</span></li>
+    <li><b>Демо</b><span>новый дизайн на вашем же контенте — до основного договора</span></li>
     <li><b>Делаем</b><span>быстро: от 999 ₽ и от пары дней</span></li>
     <li><b>Сопровождаем</b><span>обновления, законы, доступность</span></li></ol></div>
   </div></section>
@@ -457,7 +457,7 @@ for (const s of SERVICES) {
   const offers = (x.terms || []).map(([n, v]) => [n, (v.match(/^([\d ]+) ₽/) || [])[1]]).filter(([, p]) => p).map(([n, p]) => ({ '@type': 'Offer', name: n, price: p.replace(/ /g, ''), priceCurrency: 'RUB' }))
   const related = (x.related || []).map((k) => SERVICES.find((z) => z.slug === k)).filter(Boolean)
   const ctaTop = s.slug === 'site-fix' ? '<a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>'
-    : s.slug === 'redesign' ? '<a class="btn btn-acc" href="#task" data-goal="cta_service_demo">Получить бесплатное демо <span class="arrow">→</span></a>'
+    : s.slug === 'redesign' ? '<a class="btn btn-acc" href="#task" data-goal="cta_service_demo">Заказать демо редизайна <span class="arrow">→</span></a>'
     : s.slug === 'site-restore' ? '<a class="btn btn-acc" href="/vosstanovlenie-sajta/" data-goal="cta_restore_tarify">Тарифы и сроки · демо за 2–3 часа <span class="arrow">→</span></a> <a class="btn" href="#task" data-goal="cta_service">Обсудить задачу</a>'
     : '<a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>'
   write(`services/${s.slug}/index.html`, shell({
@@ -475,6 +475,7 @@ for (const s of SERVICES) {
       : `<section class="sec" style="padding-top:30px"><div class="wrap"><div class="kicker rv">Что входит</div><div class="wants rv">${s.items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></div></section>`}
     ${x.steps ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="sv-flow rv"><div class="kicker" style="margin-bottom:14px">Как работаем</div><ol style="grid-template-columns:repeat(${x.steps.length},1fr)">${x.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div></section>` : ''}
     ${x.terms ? `<section class="sec" style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="kicker rv">Сроки и стоимость</div><div class="sv-terms rv">${x.terms.map(([n, v]) => `<div><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join('')}</div></div></section>` : ''}
+    ${s.slug === 'redesign' ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры редизайна</div><h2>Как было — <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => c.redesign && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section>` : ''}
     ${proofs.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-hd rv"><div><div class="kicker">Доказательства</div><h2>Как мы это <em>уже делали</em></h2></div></div><div class="grid-proj">${proofs.map((p) => projCard(p)).join('')}</div></div></section>` : ''}
     <section class="sec" style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="kicker rv">Частые вопросы</div><div class="faq rv">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
     ${related.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="kicker rv" style="margin-bottom:14px">Ещё может пригодиться</div><div class="sv-rel">${related.map((r) => `<a class="rv" href="/services/${r.slug}/">${svIcon(r)}<span><b>${esc(r.title)}</b><i>${esc(r.short)}</i></span></a>`).join('')}</div></div></section>` : ''}

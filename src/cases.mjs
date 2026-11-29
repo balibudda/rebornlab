@@ -3,11 +3,12 @@
 // img — файл в src/assets/cases/<img>.jpg (+ -m.jpg телефон, -long.jpg прокрутка). Снимки: node drafts/cases/shots.mjs [img…]
 // type: build — сайт разработан · rescue — восстановлен · concept — концепт/демо (сделан, но клиенту не ушёл или ещё не запущен)
 
+// 29.11 (Ник: «делаем РЕДИЗАЙН — многим нравится», «по сути почти все сайты тут редизайн — обновление кода и прочее»; без метки — где оставили старый вид или сделали с нуля): redesign: true — кейс показывается и в фильтре «Редизайн», с отдельной меткой
 export const CASE_TYPES = { build: 'Разработка', rescue: 'Восстановление', concept: 'Концепт' }
 
 export const CASES = [
   {
-    slug: 'ommatech', img: 'ommatech', type: 'rescue', name: 'ОММАТЕХ', domain: 'ommatech.ru', url: 'https://ommatech.ru/',
+    slug: 'ommatech', redesign: true, img: 'ommatech', type: 'rescue', name: 'ОММАТЕХ', domain: 'ommatech.ru', url: 'https://ommatech.ru/',
     industry: 'Промышленный интернет-магазин электрооборудования', year: 'Ноябрь 2026', featured: 1,
     title: 'Каталог на 33 325 товаров вернули с нуля — и перевели на 1С-Битрикс',
     lead: 'Сервер магазина был удалён вместе с сайтом. Мы собрали каталог заново из веб-архива и клона старого сайта, сохранили адреса и позиции в поиске, а затем перенесли всё на чистый Битрикс со своим шаблоном.',
@@ -23,7 +24,7 @@ export const CASES = [
     stack: ['1С-Битрикс', 'Свой шаблон', 'Веб-архив', 'Умный поиск', 'schema.org'],
   },
   {
-    slug: 'electricbrakes', img: 'electricbrakes', type: 'build', name: 'Электротормоз · EMF', domain: 'electricbrakes.ru', url: 'https://electricbrakes.ru/',
+    slug: 'electricbrakes', redesign: true, img: 'electricbrakes', type: 'build', name: 'Электротормоз · EMF', domain: 'electricbrakes.ru', url: 'https://electricbrakes.ru/',
     industry: 'Эксклюзивный поставщик электромагнитных тормозов, b2b', year: 'Ноябрь 2026', featured: 2,
     title: 'Новый b2b-сайт на 1С-Битрикс без потери ни одного старого адреса',
     lead: 'Старый сайт на шаблонном Битриксе приходилось постоянно чистить. Мы сделали новый сайт на чистом 1С-Битрикс со своим шаблоном, подбором тормоза по моменту и заявкой-корзиной.',
@@ -39,7 +40,7 @@ export const CASES = [
     stack: ['1С-Битрикс', 'Свой шаблон', 'SEO-перенос', 'Защита', 'Telegram'],
   },
   {
-    slug: 'turkprivod', img: 'turkprivod', type: 'build', name: 'TurkPrivod', domain: 'turkprivod.ru', url: 'https://turkprivod.ru/',
+    slug: 'turkprivod', redesign: true, img: 'turkprivod', type: 'build', name: 'TurkPrivod', domain: 'turkprivod.ru', url: 'https://turkprivod.ru/',
     industry: 'Промышленное оборудование из Турции: приводы, двигатели, редукторы', year: 'Ноябрь 2026', featured: 3,
     title: '419 страниц каталога и подбор аналога по фото шильдика',
     lead: 'Новый сайт и новый домен для поставщика промышленных приводов. Главная фишка — подбор турецкого аналога по табличке с оборудования: клиент фотографирует шильдик и получает замену.',
@@ -54,7 +55,7 @@ export const CASES = [
     stack: ['Свой генератор', 'Статика', 'Распознавание шильдиков', 'SEO'],
   },
   {
-    slug: 'vak-academy', img: 'vakacademy', type: 'build', name: 'VAK.academy', domain: 'vak.academy', url: 'https://vak.academy/',
+    slug: 'vak-academy', redesign: true, img: 'vakacademy', type: 'build', name: 'VAK.academy', domain: 'vak.academy', url: 'https://vak.academy/',
     industry: 'Сервис поиска научных журналов из перечня ВАК', year: 'Ноябрь 2026', featured: 4,
     title: 'Из одной таблицы — платный сервис и 3 825 страниц под поиск',
     lead: 'Раньше это была одна страница с таблицей. Теперь — сервис с умным поиском, тарифами и оплатой, а из тех же данных собраны тысячи страниц под реальные запросы людей.',
@@ -70,7 +71,7 @@ export const CASES = [
     stack: ['WordPress', 'Свой плагин', 'PHP-поиск', 'Т-Банк', 'Программное SEO'],
   },
   {
-    slug: 'fotozvezda', img: 'fotozvezda', type: 'rescue', name: 'Фото Звезда', domain: 'fotozvezda.ru', url: 'https://fotozvezda.ru/',
+    slug: 'fotozvezda', redesign: true, img: 'fotozvezda', type: 'rescue', name: 'Фото Звезда', domain: 'fotozvezda.ru', url: 'https://fotozvezda.ru/',
     industry: 'Выпускные фотоальбомы и видеосъёмка', year: 'Ноябрь 2026', featured: 5,
     title: 'Сайт подняли из пепла за несколько часов, а не за пару месяцев',
     lead: 'Сайт упал вместе с хостингом. Владельцу называли срок восстановления — пару месяцев. Мы вернули сайт за несколько часов и сразу сделали его лучше: акции, пакеты альбомов, видео, защиту форм.',
@@ -85,7 +86,7 @@ export const CASES = [
     stack: ['WordPress', 'Веб-архив', 'Защита форм', 'Telegram'],
   },
   {
-    slug: 'svoimirzvetov', img: 'svoimirzvetov', type: 'rescue', name: 'Свой мир цветов', domain: 'svoimirzvetov.ru', url: 'https://svoimirzvetov.ru/',
+    slug: 'svoimirzvetov', redesign: true, img: 'svoimirzvetov', type: 'rescue', name: 'Свой мир цветов', domain: 'svoimirzvetov.ru', url: 'https://svoimirzvetov.ru/',
     industry: 'Магазин комнатных растений, Санкт-Петербург', year: 'Ноябрь 2026', featured: 6,
     title: 'Магазин на 638 товаров собрали из 703 снимков веб-архива',
     lead: 'Магазин пропал вместе с хостингом. Мы собрали его по снимкам веб-архива, добрали фото из кэша Яндекс Картинок и запустили на Shop-Script с новым дизайном. Владелица ведёт магазин сама.',
@@ -100,7 +101,7 @@ export const CASES = [
     stack: ['Webasyst Shop-Script', 'Своя тема', 'Веб-архив'],
   },
   {
-    slug: 'komnatyspb', img: 'komnatyspb', type: 'build', name: 'Комнаты', domain: 'komnatyspb.ru', url: 'https://komnatyspb.ru/',
+    slug: 'komnatyspb', redesign: true, img: 'komnatyspb', type: 'build', name: 'Комнаты', domain: 'komnatyspb.ru', url: 'https://komnatyspb.ru/',
     industry: 'Мини-отель в центре Санкт-Петербурга', year: 'Ноябрь 2026',
     title: 'Сайт мини-отеля с онлайн-бронированием вместо упавшего Битрикса',
     lead: 'Старый сайт не открывался. Мы сделали новый на WordPress со своей темой без плагинов: номера с ценами и галереями, бронирование TravelLine, понятные условия и быстрые страницы.',
@@ -114,7 +115,7 @@ export const CASES = [
     stack: ['WordPress', 'Своя тема', 'TravelLine', 'nginx-кэш'],
   },
   {
-    slug: 'pitomnikzvezda', img: 'pitomnikzvezda', type: 'build', name: 'Питомник Звезда', domain: 'pitomnikzvezda.ru', url: 'https://pitomnikzvezda.ru/',
+    slug: 'pitomnikzvezda', redesign: true, img: 'pitomnikzvezda', type: 'build', name: 'Питомник Звезда', domain: 'pitomnikzvezda.ru', url: 'https://pitomnikzvezda.ru/',
     industry: 'Питомник карликовых кроликов и морских свинок', year: 'Ноябрь 2026',
     title: 'Каталог питомника, который владелица наполняет сама',
     lead: 'Тёплый сайт-каталог: кто сейчас в продаже, с фото и характером, кнопка «Узнать» и мессенджеры. Без корзины — так, как удобно питомнику.',
@@ -124,7 +125,7 @@ export const CASES = [
     stack: ['WordPress', 'WooCommerce', 'Своя тема'],
   },
   {
-    slug: 'journal-vak', img: 'journalvak', type: 'build', name: 'Журнал в ВАК — курс', domain: 'journal-vak.ru', url: 'https://journal-vak.ru/',
+    slug: 'journal-vak', redesign: true, img: 'journalvak', type: 'build', name: 'Журнал в ВАК — курс', domain: 'journal-vak.ru', url: 'https://journal-vak.ru/',
     industry: 'Онлайн-курс для издателей научных журналов', year: 'Ноябрь 2026',
     title: 'Сайт курса с оплатой и рассрочкой вместо конструктора',
     lead: 'Перенесли курс с конструктора на собственный сайт: оплата через Т-Банк с «Долями», письма от домена сайта, документы по 152-ФЗ.',
@@ -144,7 +145,7 @@ export const CASES = [
     stack: ['HTML/CSS/JS', 'Анимация', 'Тест'],
   },
   {
-    slug: 'progressive-economy', img: 'progressive', type: 'rescue', name: 'Прогрессивная экономика', domain: 'progressive-economy.ru', url: 'https://progressive-economy.ru/',
+    slug: 'progressive-economy', redesign: true, img: 'progressive', type: 'rescue', name: 'Прогрессивная экономика', domain: 'progressive-economy.ru', url: 'https://progressive-economy.ru/',
     industry: 'Научный журнал по экономике', year: 'Ноябрь 2026',
     title: 'Научный журнал: дизайн, SEO и выгрузка в международные базы',
     lead: 'Новый дизайн поверх рабочего сайта, SEO под Google Академию и подготовка к научным базам — без остановки журнала.',
@@ -154,7 +155,7 @@ export const CASES = [
     stack: ['WordPress', 'Elementor', 'OAI-PMH', 'Crossref'],
   },
   {
-    slug: 'tkanimix', img: 'tkanimix', type: 'rescue', name: 'ТканиМикс', domain: 'tkanimix.ru', url: 'https://tkanimix.ru/',
+    slug: 'tkanimix', redesign: true, img: 'tkanimix', type: 'rescue', name: 'ТканиМикс', domain: 'tkanimix.ru', url: 'https://tkanimix.ru/',
     industry: 'Оптовая продажа тканей, Москва', year: 'Ноябрь 2026',
     title: 'После атаки на хостинг: сайт вернулся и стал в 10 раз быстрее',
     lead: 'Хостинг лёг после атаки, доступа к сайту не было. Сначала подняли сайт из веб-архива, затем вернули полноценный WordPress и привели его в порядок.',
@@ -164,7 +165,7 @@ export const CASES = [
     stack: ['WordPress', 'Веб-архив', 'WebP', 'nginx-кэш'],
   },
   {
-    slug: 'teplokabel', img: 'teplokabel', type: 'rescue', name: 'Теплокабель-М', domain: 'teplokabel.ru', url: 'https://teplokabel.ru/',
+    slug: 'teplokabel', redesign: true, img: 'teplokabel', type: 'rescue', name: 'Теплокабель-М', domain: 'teplokabel.ru', url: 'https://teplokabel.ru/',
     industry: 'Системы обогрева кровли и водостоков', year: 'Ноябрь 2026',
     title: 'Сайт производителя вернули из веб-архива за несколько часов',
     lead: 'Сайт пропал вместе с хостингом. Мы восстановили его из веб-архива с прежними адресами, заголовками и текстами и обновили оформление.',
@@ -184,7 +185,7 @@ export const CASES = [
     stack: ['MODX', 'Восстановление из кэша'],
   },
   {
-    slug: 'ultravodorod', img: 'ultravodorod', type: 'rescue', name: 'H2 Service', domain: 'ультраводород.рф', url: 'https://ультраводород.рф/',
+    slug: 'ultravodorod', redesign: true, img: 'ultravodorod', type: 'rescue', name: 'H2 Service', domain: 'ультраводород.рф', url: 'https://ультраводород.рф/',
     industry: 'Водородная очистка двигателей, Омск', year: 'Ноябрь 2026',
     title: 'Восстановили с нуля по веб-архиву — тексты слово в слово',
     lead: 'От сайта остались только снимки в веб-архиве. Мы вернули главную и страницу партнёров дословно, добавили калькулятор цены и мобильную панель записи.',
@@ -204,7 +205,7 @@ export const CASES = [
     stack: ['Веб-архив', 'Статика'],
   },
   {
-    slug: 'dissersovet', img: 'dissersovet', type: 'build', name: 'Диссертационный совет', domain: 'dissersovet.ru', url: 'https://dissersovet.rebornlab.ru/', demo: true,
+    slug: 'dissersovet', redesign: true, img: 'dissersovet', type: 'build', name: 'Диссертационный совет', domain: 'dissersovet.ru', url: 'https://dissersovet.rebornlab.ru/', demo: true,
     industry: 'Консультации по подготовке диссертаций', year: 'Ноябрь 2026',
     title: 'Новый дизайн и SEO без переписывания текстов',
     lead: 'Обновили дизайн и навели порядок в SEO, сохранив тексты и редактор, к которому привыкла владелица. Скоро новая версия переедет на основной домен.',
@@ -235,7 +236,7 @@ export const CASES = [
     stack: ['Three.js', 'STL в браузере', 'Калькулятор'],
   },
   {
-    slug: 'pokovka', img: 'pokovka', type: 'concept', name: 'Поковки от производителя', domain: 'pokovka-new.rebornlab.ru', url: 'https://pokovka-new.rebornlab.ru/',
+    slug: 'pokovka', redesign: true, img: 'pokovka', type: 'concept', name: 'Поковки от производителя', domain: 'pokovka-new.rebornlab.ru', url: 'https://pokovka-new.rebornlab.ru/',
     industry: 'Кузнечно-штамповочное производство', year: 'Ноябрь 2026',
     title: 'Каким мог стать сайт металлургического производства',
     lead: 'Концепт для производителя поковок: склад в цифрах, калькулятор стоимости, подбор марки стали и честные сроки. Клиент выбрал другой путь — проект остался примером того, что могло бы быть.',
@@ -244,15 +245,15 @@ export const CASES = [
     metrics: [],
     stack: ['Свой движок', 'Калькулятор'],
   },
-  { slug: 'imgeo', img: 'imgeo', type: 'concept', name: 'Геодезическое оборудование', domain: 'imgeo.rebornlab.ru', url: 'https://imgeo.rebornlab.ru/', industry: 'Продажа и сервис геодезического оборудования', year: 'Ноябрь 2026',
+  { slug: 'imgeo', redesign: true, img: 'imgeo', type: 'concept', name: 'Геодезическое оборудование', domain: 'imgeo.rebornlab.ru', url: 'https://imgeo.rebornlab.ru/', industry: 'Продажа и сервис геодезического оборудования', year: 'Ноябрь 2026',
     title: 'Редизайн каталога геодезического оборудования', lead: 'Демо нового сайта на нашем движке по шаблону компании: каталог, сервис, доставка — быстрее и понятнее старого Битрикса.', task: 'Показать, как может выглядеть большой технический каталог.', did: ['Главная и разделы каталога на нашем движке.', 'Сохранены тексты и структура компании.'], metrics: [], stack: ['Свой движок', 'Каталог'] },
-  { slug: 'velan', img: 'velan', type: 'concept', name: 'Взрывозащищённое электрооборудование', domain: 'velan.rebornlab.ru', url: 'https://velan.rebornlab.ru/', industry: 'Производитель взрывозащищённого электрооборудования', year: 'Ноябрь 2026',
+  { slug: 'velan', redesign: true, img: 'velan', type: 'concept', name: 'Взрывозащищённое электрооборудование', domain: 'velan.rebornlab.ru', url: 'https://velan.rebornlab.ru/', industry: 'Производитель взрывозащищённого электрооборудования', year: 'Ноябрь 2026',
     title: 'Сайт завода: главная один в один и каталог на 157 товаров', lead: 'Демо для производителя: главная по их шаблону и каталог на 157 товаров на нашем движке.', task: 'Перенести тяжёлый сайт завода на быстрый современный код.', did: ['Каталог 157 товаров.', 'Главная по шаблону компании.'], metrics: [['157', 'товаров в демо']], stack: ['Свой движок', 'Каталог'] },
-  { slug: 'ekomebel', img: 'ekomebel', type: 'concept', name: 'Кухни на заказ', domain: 'ekomebel.rebornlab.ru', url: 'https://ekomebel.rebornlab.ru/', industry: 'Мебельная фабрика, Москва', year: 'Ноябрь 2026',
+  { slug: 'ekomebel', redesign: true, img: 'ekomebel', type: 'concept', name: 'Кухни на заказ', domain: 'ekomebel.rebornlab.ru', url: 'https://ekomebel.rebornlab.ru/', industry: 'Мебельная фабрика, Москва', year: 'Ноябрь 2026',
     title: 'Сайт мебельной фабрики на современном коде', lead: 'Демо нового сайта фабрики кухонь: каталог, портфолио, акции — на нашем движке.', task: 'Показать фабрику дорого и быстро.', did: ['Главная, каталог, портфолио на нашем движке.'], metrics: [], stack: ['Свой движок'] },
-  { slug: 'nevskaja', img: 'nevskaja', type: 'concept', name: 'Строительные материалы', domain: 'nevskaja2.rebornlab.ru', url: 'https://nevskaja2.rebornlab.ru/', industry: 'Магазин стройматериалов, Санкт-Петербург', year: 'Ноябрь 2026',
+  { slug: 'nevskaja', redesign: true, img: 'nevskaja', type: 'concept', name: 'Строительные материалы', domain: 'nevskaja2.rebornlab.ru', url: 'https://nevskaja2.rebornlab.ru/', industry: 'Магазин стройматериалов, Санкт-Петербург', year: 'Ноябрь 2026',
     title: 'Магазин стройматериалов: главная один в один на быстром движке', lead: 'Демо магазина стройматериалов: главная точно по шаблону компании, каталог на нашем движке.', task: 'Перенести магазин с тяжёлого Битрикса без потери вида.', did: ['Главная один в один по их шаблону.', 'Каталог на нашем движке.'], metrics: [], stack: ['Свой движок', 'Каталог'] },
-  { slug: 'paradigma', img: 'paradigma', type: 'concept', name: 'Paradigma Car Service', domain: 'paradigma.rebornlab.ru', url: 'https://paradigma.rebornlab.ru/', industry: 'Оборудование для автосервисов', year: 'Ноябрь 2026',
+  { slug: 'paradigma', redesign: true, img: 'paradigma', type: 'concept', name: 'Paradigma Car Service', domain: 'paradigma.rebornlab.ru', url: 'https://paradigma.rebornlab.ru/', industry: 'Оборудование для автосервисов', year: 'Ноябрь 2026',
     title: 'Продающая главная для оборудования автосервисов', lead: 'Демо новой главной: смелая подача, цифры дохода, оборудование и обучение в одном экране.', task: 'Чтобы владелец автосервиса сразу увидел, сколько он заработает.', did: ['Новая главная в фирменных цветах.', 'Товары и FAQ.'], metrics: [], stack: ['Свой движок'] },
 ]
 

@@ -989,3 +989,7 @@ h1, h2, .px-h { hyphens: manual; -webkit-hyphens: manual; }
 .rvw figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .rvw figcaption b { display: block; color: var(--text); font-weight: 600; }
 .rvw figcaption a { color: inherit; }
+
+/* 29.11: метка «Редизайн» на кейсах */
+.cc-t.rd { background: var(--acc-dim); color: var(--acc-ink); box-shadow: inset 0 0 0 1px rgba(61,220,132,.35); }
+.cc-m .cc-t + .cc-t { margin-left: -4px; }
