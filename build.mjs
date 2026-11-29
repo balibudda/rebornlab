@@ -275,7 +275,8 @@ const home = shell({
   body: `
 <section class="px-hero" aria-labelledby="h1"><div class="px-wrap px-hero-g">
   <div>
-    <div class="px-k">REBORN LAB · студия цифровой инженерии</div>
+    <!-- 29.11 (Ник: «наше качество — быстрота и качество», «сделай красиво»): плашка-слоган вместо «REBORN LAB · студия цифровой инженерии» -->
+    <div class="px-fast"><span class="px-fast-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5h4M12 2.5v3M19 6l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path class="px-fast-h" d="M12 13.5V8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Первый результат — через <b>2–3 часа</b>, <s>а&nbsp;не&nbsp;через месяц</s></span></div>
     <h1 id="h1">Сайты и системы для компаний, <em>которым нельзя останавливаться</em></h1>
     <p class="lead">Разрабатываем сайты, b2b-каталоги и сервисы на 1С-Битрикс, WordPress и собственном коде. Делаем редизайн устаревших сайтов — новый вид и скорость без потери позиций в поиске. Возвращаем к жизни упавшие проекты за часы, а не месяцы. Защищаем, сопровождаем, автоматизируем.</p>
     <div class="row"><a class="btn btn-acc" href="#contact" data-goal="cta_hero">Обсудить проект <span class="arrow">→</span></a><a class="btn btn-ghost" href="/cases/" data-goal="cta_cases">Смотреть кейсы</a></div>
