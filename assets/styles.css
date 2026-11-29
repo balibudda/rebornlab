@@ -729,7 +729,11 @@ html:not([data-theme="light"]) .sec h2 em { color: var(--lime); }
 /* header */
 .hdr .wrap { height: 70px; max-width: 1320px; }
 .nav { gap: 24px; font-size: 14.5px; font-weight: 500; }
-.nav a[href="/beget/"] { color: var(--muted); } .nav a[href="/beget/"]::before { display: none; }
+/* 29.11 (Ник: «зелёную кнопку не вижу»): «Бегет» — зелёная плашка с мигающей точкой */
+.nav a[href="/beget/"] { color: var(--acc-ink, var(--acc)); background: var(--acc-dim, rgba(198,242,78,.12)); border: 1px solid rgba(61,220,132,.45); border-radius: 999px; padding: 5px 12px 5px 10px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+.nav a[href="/beget/"]:hover { border-color: #3ddc84; }
+.nav a[href="/beget/"]::before { display: block; }
+@media (max-width: 1239px) { .hdr.open .nav a[href="/beget/"] { align-self: flex-start; margin: 6px 0; padding: 8px 14px 8px 12px; } }
 .hdr-cta.hdr-go { background: var(--text); color: var(--bg); border-color: transparent; font-weight: 600; padding: 10px 18px; display: inline-flex; align-items: center; gap: 8px; }
 .hdr-cta.hdr-go:hover { color: var(--bg); background: var(--acc-ink); }
 .hdr-cta.hdr-go i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex: none; box-shadow: 0 0 0 3px rgba(198,242,78,.25); }
