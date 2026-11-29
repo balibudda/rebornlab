@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;background:#000;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+/* 30.11.2026: картинки новости «проверка б/у Мака одной командой»: node drafts/mac-pics.mjs */
+.pic{width:1200px;position:relative;overflow:hidden;background:radial-gradient(900px 500px at 100% 0,rgba(198,242,78,.10),transparent 60%),#101113;color:#edebe6;padding:44px 52px 56px;margin-bottom:20px}
+.k{font-size:20px;color:#9a9890}.site{position:absolute;right:52px;bottom:20px;font-size:16px;color:#9a9890}
+#cover{height:630px}#cover h1{font-size:62px;line-height:1.05;margin:14px 0 28px;font-weight:800;letter-spacing:-.01em}#cover h1 em{font-style:normal;color:#c6f24e}
+.term{background:#0a0b0c;border:1px solid rgba(237,235,230,.14);border-radius:14px;overflow:hidden;font:20px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.bar{height:34px;background:#1b1d20;display:flex;align-items:center;gap:8px;padding:0 14px}.bar i{width:12px;height:12px;border-radius:50%;display:block}
+.bar span{margin-left:12px;font:14px -apple-system,sans-serif;color:#8d8b85}
+.body{padding:18px 22px;white-space:pre;color:#d7d5cf}.c{color:#c6f24e}.d{color:#8d8b85}.r{color:#ff7a6b}.y{color:#f5c451}.g{color:#7fdc8a}.h{color:#edebe6;font-weight:700}
+#report .body{font-size:17px;line-height:1.5}
+</style></head><body>
+<div class="pic" id="cover"><div class="k">Инструмент · REBORN LAB · 30 ноября 2026</div>
+<h1>Проверка б/у Мака<br><em>одной командой в Терминале</em></h1>
+<div class="term"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Терминал — на Маке продавца</span></div>
+<div class="body"><span class="d">$</span> <span class="c">curl -sLA Mozilla https://rebornlab.ru/dl/mac.sh | bash</span>
+<span class="g">  ✅ Apple не числит ноутбук за организацией</span>
+<span class="y">  ⚠️  Ёмкость 82 % — батарея подсела, повод для скидки</span>
+<span class="r">  ⛔ Блокировка активации включена — иначе НЕ БРАТЬ</span></div></div>
+<div style="display:flex;gap:12px;margin-top:26px;font-size:21px;flex-wrap:wrap">
+<b style="background:#1b1d20;border:1px solid rgba(237,235,230,.12);border-radius:30px;padding:9px 18px;font-weight:600">Apple ID и Локатор</b>
+<b style="background:#1b1d20;border:1px solid rgba(237,235,230,.12);border-radius:30px;padding:9px 18px;font-weight:600">MDM и обход</b>
+<b style="background:#1b1d20;border:1px solid rgba(237,235,230,.12);border-radius:30px;padding:9px 18px;font-weight:600">Батарея</b>
+<b style="background:#1b1d20;border:1px solid rgba(237,235,230,.12);border-radius:30px;padding:9px 18px;font-weight:600">Экран</b>
+<b style="background:#1b1d20;border:1px solid rgba(237,235,230,.12);border-radius:30px;padding:9px 18px;font-weight:600">SSD</b>
+<b style="background:#1b1d20;border:1px solid rgba(237,235,230,.12);border-radius:30px;padding:9px 18px;font-weight:600">Нагрузка</b>
+<b style="background:#c6f24e;color:#101113;border-radius:30px;padding:9px 18px">бесплатно</b></div>
+<div class="site">rebornlab.ru</div></div>
+
+<div class="pic" id="report"><div class="k">Фрагмент настоящего отчёта — MacBook Air M1, 30 ноября 2026 (серийный номер и личное скрыто)</div>
+<div style="height:18px"></div>
+<div class="term"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>bash — около минуты</span></div>
+<div class="body"><span class="h">▶ НАЧИНКА (берётся с железа — продавец подделать не может)</span>
+     Модель:   MacBook Air  (MacBookAir10,1)
+     Чип:      Apple M1 — ядер 8, видео 7 ядер
+     Память:   8 GB      Диск: 245.1 GB, свободно 23 ГБ
+<span class="y">  ⚠️  Памяти 8 ГБ — для работы мало, нужно от 16</span>
+<span class="g">  ✅ Диск исправен (S.M.A.R.T.)</span>
+<span class="h">▶ ПРИВЯЗКА И ЧУЖОЕ УПРАВЛЕНИЕ (самое важное)</span>
+<span class="r">  ⛔ Блокировка активации включена — продавец при тебе выходит из Apple ID</span>
+<span class="g">  ✅ Сейчас ноутбук не подключён к управлению организации (MDM)</span>
+<span class="g">  ✅ Apple не числит ноутбук за организацией (ответ при активации от 24.11.2026)</span>
+<span class="y">  ⚠️  В этом пользователе выполнен вход в iCloud — продавец должен выйти при тебе</span>
+<span class="h">▶ АККУМУЛЯТОР И ЗАРЯДКА</span>
+     Циклы: 476 (заводской ресурс 1000)   Состояние: Normal
+     Ёмкость в мАч: сейчас 3626 из заводских 4382 (82 %)
+<span class="y">  ⚠️  Ёмкость 82 % — батарея подсела, повод для скидки</span>
+<span class="h">▶ ЭКРАН (следы замены матрицы)</span>
+<span class="g">  ✅ True Tone есть (после дешёвой замены экрана часто пропадает)</span>
+<span class="h">▶ ДИСК И НАГРУЗКА</span>
+     Скорость записи SSD: ~2348 МБ/с (2 ГБ)
+<span class="g">  ✅ Файловая система без ошибок</span>
+<span class="g">  ✅ 20 секунд под нагрузкой — без перегрева и выключений</span>
+<span class="h">══════════ ИТОГ ══════════</span>
+<span class="r">  ⛔ Серьёзных проблем: 1 — без объяснения и решения при тебе НЕ БРАТЬ</span></div></div>
+<div class="site">rebornlab.ru</div></div>
+</body></html>
