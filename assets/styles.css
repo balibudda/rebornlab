@@ -999,7 +999,7 @@ h1, h2, .px-h { hyphens: manual; -webkit-hyphens: manual; }
 .px-fast-i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--lime, #c6f24e); color: #0b0c0d; box-shadow: 0 0 0 4px rgba(198,242,78,.22); }
 .px-fast-h { transform-origin: 12px 13.5px; animation: px-fast-spin 3s linear infinite; }
 @keyframes px-fast-spin { to { transform: rotate(360deg); } }
-.px-fast b { font-weight: 700; padding: 0 3px; border-radius: 4px; background: linear-gradient(transparent 52%, rgba(198,242,78,.75) 52%); color: var(--text); }
+.px-fast b { font-weight: 700; padding: 2px 8px; margin: 0 1px; border-radius: 7px; background: var(--lime, #c6f24e); color: #0b0c0d; white-space: nowrap; }
 .px-fast s { color: var(--dim); text-decoration-thickness: 2px; text-decoration-color: rgba(220,70,60,.75); }
 @media (max-width: 560px) { .px-fast { font-size: 14px; padding-right: 14px; border-radius: 18px; } .px-fast-i { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .px-fast-h { animation: none; } }
