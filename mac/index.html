@@ -1,50 +1,11 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Проверка Mac перед покупкой</title>
-<!-- 30.11.2026: личная шпаргалка Ника — команда проверки б/у MacBook (скрипт ru:/var/www/dl/mac.sh, исходник _docs/mac-check.sh). Не в меню и не в sitemap. -->
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f5f1;color:#17181a;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:40px 20px}
-main{max-width:720px;margin:0 auto}
-h1{font-size:28px;line-height:1.2;margin:0 0 8px}
-.sub{color:#5b5d61;margin:0 0 28px}
-.cmd{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-code{flex:1 1 420px;display:block;background:#17181a;color:#c6f24e;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:16px 18px;border-radius:12px;overflow-x:auto;white-space:nowrap;user-select:all;-webkit-user-select:all}
-button{flex:0 0 auto;border:0;border-radius:12px;background:#c6f24e;color:#17181a;font:600 16px/1 inherit;font-family:inherit;padding:0 22px;min-height:52px;cursor:pointer}
-button:active{transform:translateY(1px)}
-ol{padding-left:22px;margin:28px 0}
-li{margin:6px 0}
-kbd{background:#fff;border:1px solid #d9d7d0;border-radius:6px;padding:1px 6px;font:14px ui-monospace,Menlo,monospace}
-.note{background:#fff;border:1px solid #e4e2db;border-radius:12px;padding:14px 18px;color:#3c3e42}
-a{color:#2f6b00}
-@media(prefers-color-scheme:dark){body{background:#0b0c0d;color:#edebe6}.sub,.note{color:#b8b6b0}.note{background:#151618;border-color:#2a2b2e}kbd{background:#151618;border-color:#2a2b2e}a{color:#c6f24e}}
-</style>
-</head><body><main>
-<h1>Проверка Mac перед покупкой</h1>
-<p class="sub">Скрипт ничего не ставит и не меняет, пароль не нужен. Работает около минуты: железо, батарея, экран, диск, короткая нагрузка, привязка к Apple ID и организации.</p>
-
-<div class="cmd">
-  <code id="c">curl -sLA Mozilla https://rebornlab.ru/dl/mac.sh | bash</code>
-  <button id="b" type="button">Скопировать</button>
-</div>
-
-<ol>
-  <li>На проверяемом Маке: <kbd>⌘</kbd> + <kbd>Пробел</kbd> → «Терминал» → <kbd>Enter</kbd>.</li>
-  <li>Вставить команду (<kbd>⌘</kbd> + <kbd>V</kbd>) и нажать <kbd>Enter</kbd>.</li>
-  <li>Смотреть на ⛔ и ⚠️ в отчёте: модель, батарея, блокировка активации, чужое управление, диск.</li>
-</ol>
-
-<p class="note"><b>Перед оплатой — сброс при тебе.</b> Продавец выходит из Apple ID и выключает «Локатор» → Настройки → Основные → «Перенос или сброс» → «Стереть контент и настройки». После перезагрузки подключить Wi-Fi и пройти настройку до рабочего стола. Появился экран «Удалённое управление» (Remote Management) с названием организации — ноутбук корпоративный, <b>не брать</b>.</p>
-<p class="note" style="margin-top:12px">Экран, клавиатура, звук, камера — отдельный тест в браузере: <a href="/dl/mac-test.html">rebornlab.ru/dl/mac-test.html</a></p>
-</main>
-<script>
-(function(){
-  var b=document.getElementById('b'),t=document.getElementById('c').textContent;
-  function done(){b.textContent='Скопировано ✓';setTimeout(function(){b.textContent='Скопировать'},2000)}
-  b.onclick=function(){
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,old)}else{old()}
-    function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
-  };
-})();
-</script>
+<meta name="robots" content="noindex,follow">
+<title>Проверка Mac перед покупкой</title>
+<link rel="canonical" href="https://rebornlab.ru/journal/proverka-macbook-pered-pokupkoj-terminal/">
+<meta http-equiv="refresh" content="0; url=/journal/proverka-macbook-pered-pokupkoj-terminal/">
+<!-- 30.11.2026: /mac/ — короткий запоминающийся адрес, ведёт на статью-инструкцию в журнале. -->
+<style>body{margin:0;background:#f6f5f1;color:#17181a;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:grid;place-items:center;min-height:90vh;text-align:center;padding:0 20px}a{color:#2f6b00}@media(prefers-color-scheme:dark){body{background:#0b0c0d;color:#edebe6}a{color:#c6f24e}}</style>
+</head><body><main><p>Открываем инструкцию по проверке Mac…<br><a href="/journal/proverka-macbook-pered-pokupkoj-terminal/">Перейти вручную</a></p></main>
+<script>location.replace('/journal/proverka-macbook-pered-pokupkoj-terminal/')</script>
 </body></html>
