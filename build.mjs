@@ -374,7 +374,7 @@ write('cases/index.html', shell({
   <div class="px-k">Кейсы · ${CASES.length} проектов</div>
   <h1>Проекты, которые <em>работают</em> прямо сейчас</h1>
   <p>Разработка, редизайн, восстановление и концепты. У каждого живого проекта — ссылка: откройте сайт и проверьте сами. Цифры — из наших замеров, без округлений в большую сторону.</p>
-  <div class="cs-flt" role="group" aria-label="Фильтр кейсов">${[['', 'Все'], ['build', 'Разработка'], ['rescue', 'Восстановление'], ['concept', 'Концепты']].map(([t, n], i) => `<button type="button" data-f="${t}" aria-pressed="${i ? 'false' : 'true'}">${n}<sup>${cnt(t)}</sup></button>`).join('')}</div>
+  <div class="cs-flt" role="group" aria-label="Фильтр кейсов">${[['', 'Все'], ['build', 'Разработка'], ['concept', 'Концепты']].map(([t, n], i) => `<button type="button" data-f="${t}" aria-pressed="${i ? 'false' : 'true'}">${n}<sup>${cnt(t)}</sup></button>`).join('')}</div>
 </div></section>
 <section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-cases" data-cases>${CASES.map((c, i) => caseCard(c, i === 0 ? 'big' : i < 7 ? '' : 'third')).join('\n')}</div></div></section>
 <section class="px-sec" id="contact" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
