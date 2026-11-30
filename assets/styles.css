@@ -1039,3 +1039,12 @@ html.menu-open .hdr { z-index: 140; }
   .hdr.open .nav .nav-cta::after { content: none; }
 }
 @media (max-width: 360px) { .hdr.open .nav { grid-template-columns: 1fr; } }
+/* 30.11 (Ник): Telegram в мобильном меню */
+.nav-tg { display: none; }
+@media (max-width: 1239px) {
+  .hdr.open .nav .nav-tg { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 6px; padding: 13px 14px;
+    border-radius: 14px; background: rgba(42, 171, 238, .12); border: 1px solid rgba(42, 171, 238, .45); color: var(--text); font-weight: 600; }
+  .hdr.open .nav .nav-tg svg { color: #2aabee; flex: none; }
+  .hdr.open .nav .nav-tg b { margin-left: auto; font-weight: 500; color: var(--text-2, var(--muted)); font-size: 14px; }
+  .hdr.open .nav .nav-tg::after { content: none; }
+}
