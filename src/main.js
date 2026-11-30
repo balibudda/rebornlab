@@ -76,7 +76,19 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
 
   // ---------- mobile menu ----------
   var hdr = document.querySelector('.hdr'), burger = document.querySelector('.burger');
-  if (burger) burger.addEventListener('click', function () { var o = hdr.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  // 30.11 (Ник): меню закрывается по пункту, по ✕, по тапу мимо, по Esc; фон затемняется
+  if (burger && hdr) {
+    var veil = document.createElement('div'); veil.className = 'nav-veil'; document.body.appendChild(veil);
+    var setMenu = function (o) {
+      hdr.classList.toggle('open', o); document.documentElement.classList.toggle('menu-open', o);
+      burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Закрыть меню' : 'Меню');
+    };
+    burger.addEventListener('click', function () { setMenu(!hdr.classList.contains('open')); });
+    veil.addEventListener('click', function () { setMenu(false); });
+    hdr.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdr.classList.contains('open')) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1239 && hdr.classList.contains('open')) setMenu(false); });
+  }
 
   // ---------- product system diagram ----------
   var info = document.getElementById('node-info');
