@@ -55,7 +55,7 @@ export const CASES = [
     stack: ['Свой генератор', 'Статика', 'Распознавание шильдиков', 'SEO'],
   },
   {
-    slug: 'vak-academy', redesign: true, img: 'vakacademy', type: 'build', name: 'VAK.academy', domain: 'vak.academy', url: 'https://vak.academy/',
+    slug: 'vak-academy', redesign: true, nofollow: true, img: 'vakacademy', type: 'build', name: 'VAK.academy', domain: 'vak.academy', url: 'https://vak.academy/',
     industry: 'Сервис поиска научных журналов из перечня ВАК', year: 'Ноябрь 2026', featured: 4,
     title: 'Из одной таблицы — платный сервис и 3 825 страниц под поиск',
     lead: 'Раньше это была одна страница с таблицей. Теперь — сервис с умным поиском, тарифами и оплатой, а из тех же данных собраны тысячи страниц под реальные запросы людей.',
@@ -145,7 +145,7 @@ export const CASES = [
     stack: ['HTML/CSS/JS', 'Анимация', 'Тест'],
   },
   {
-    slug: 'progressive-economy', redesign: true, img: 'progressive', type: 'rescue', name: 'Прогрессивная экономика', domain: 'progressive-economy.ru', url: 'https://progressive-economy.ru/',
+    slug: 'progressive-economy', redesign: true, nofollow: true, img: 'progressive', type: 'rescue', name: 'Прогрессивная экономика', domain: 'progressive-economy.ru', url: 'https://progressive-economy.ru/',
     industry: 'Научный журнал по экономике', year: 'Ноябрь 2026',
     title: 'Научный журнал: дизайн, SEO и выгрузка в международные базы',
     lead: 'Новый дизайн поверх рабочего сайта, SEO под Google Академию и подготовка к научным базам — без остановки журнала.',
