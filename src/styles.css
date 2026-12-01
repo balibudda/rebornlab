@@ -1048,3 +1048,11 @@ html.menu-open .hdr { z-index: 140; }
   .hdr.open .nav .nav-tg b { margin-left: auto; font-weight: 500; color: var(--text-2, var(--muted)); font-size: 14px; }
   .hdr.open .nav .nav-tg::after { content: none; }
 }
+
+/* 01.12: кейс «Было → стало» (поле before в cases.mjs) */
+.cs-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cs-ba figure { margin: 0; }
+.cs-ba figcaption { font-size: 14px; color: var(--dim); margin-bottom: 12px; }
+.cs-ba figcaption b { color: var(--text); font-weight: 600; }
+.cs-ba-n { margin-top: 16px; font-size: 14px; color: var(--dim); max-width: 760px; }
+@media (max-width: 760px) { .cs-ba { grid-template-columns: 1fr; gap: 22px; } }
