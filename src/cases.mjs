@@ -71,7 +71,7 @@ export const CASES = [
     stack: ['WordPress', 'Свой плагин', 'PHP-поиск', 'Т-Банк', 'Программное SEO'],
   },
   {
-    slug: 'fotozvezda', redesign: true, img: 'fotozvezda', type: 'rescue', name: 'Фото Звезда', domain: 'fotozvezda.ru', url: 'https://fotozvezda.ru/',
+    slug: 'fotozvezda', redesign: true, nofollow: true, img: 'fotozvezda', type: 'rescue', name: 'Фото Звезда', domain: 'fotozvezda.ru', url: 'https://fotozvezda.ru/',
     industry: 'Выпускные фотоальбомы и видеосъёмка', year: 'Ноябрь 2026', featured: 5,
     title: 'Сайт подняли из пепла за несколько часов, а не за пару месяцев',
     lead: 'Сайт упал вместе с хостингом. Владельцу называли срок восстановления — пару месяцев. Мы вернули сайт за несколько часов и сразу сделали его лучше: акции, пакеты альбомов, видео, защиту форм.',
