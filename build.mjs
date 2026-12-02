@@ -250,7 +250,7 @@ function caseCard(c, cls = '') {
 }
 const revCard = (r) => { const c = CASES.find((x) => x.slug === r.case); return `<figure class="rvw rv"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${r.photo ? `<img src="/assets/cases/reviews/${r.photo}" alt="" width="48" height="48" loading="lazy">` : ''}<span><b>${esc(r.who)}</b>${esc(r.role || '')}${c ? ` · <a href="/cases/${c.slug}/">${esc(c.domain)}</a>` : ''}</span></figcaption></figure>` }   // 28.11: отзывы
 const REV_BLOCK = (list) => list.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-hd rv"><div><div class="px-k">Отзывы клиентов</div><h2 class="px-h">Что говорят <em>те, кому мы помогли</em></h2></div><p>Настоящие слова клиентов — со ссылками на их сайты.</p></div><div class="rvws">${list.map(revCard).join('')}</div></div></section>` : ''
-const LIVE = CASES.filter((c) => c.type !== 'concept' && !c.demo)
+const LIVE = CASES.filter((c) => c.type !== 'concept' && !c.demo && !c.own)  // own — свой проект Ника, не клиент
 const FEAT = CASES.filter((c) => c.featured).sort((a, b) => a.featured - b.featured)
 const featLayout = ['big', '', '', 'third', 'third', 'third', '', '']
 const MARQUEE = LIVE.map((c) => `<a href="/cases/${c.slug}/">${esc(c.domain)}</a>`).join('')
