@@ -54,11 +54,5 @@ demo/draft-claude/
 # 03.12: черновик ИИ-сервисы
 demo/draft-ii/
 
-# 03.12: черновик ленты Telegram (только на ru)
+# 03.12: черновик ленты Telegram (demo только на ru)
 demo/draft-telegram/
-content/journal/telegram-lenta-novosti-kak-ubrat.md
-src/assets/journal/telegram-lenta-novosti-kak-ubrat.jpg
-src/assets/journal/tg-lenta-shema.png
-assets/journal/telegram-lenta-novosti-kak-ubrat.jpg
-assets/journal/tg-lenta-shema.png
-drafts/tglenta-pics.*
