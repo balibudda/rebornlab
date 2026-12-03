@@ -190,7 +190,7 @@ export const CASES = [
     stack: ['Веб-архив', 'Статика'],
   },
   {
-    slug: 'dissersovet', redesign: true, img: 'dissersovet', type: 'build', name: 'Диссертационный совет', domain: 'dissersovet.ru', url: 'https://dissersovet.rebornlab.ru/', demo: true,
+    slug: 'dissersovet', redesign: true, img: 'dissersovet', type: 'build', name: 'Диссертационный совет', domain: 'dissersovet.ru', url: 'https://dissersovet.ru/',
     industry: 'Консультации по подготовке диссертаций', year: 'Ноябрь 2026',
     title: 'Новый дизайн и SEO без переписывания текстов',
     lead: 'Обновили дизайн и навели порядок в SEO, сохранив тексты и редактор, к которому привыкла владелица. Скоро новая версия переедет на основной домен.',
