@@ -117,7 +117,7 @@ ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Ре�
                                for i, s in enumerate(sorted({s for s in SHARED if s in W['providers']}, key=score))]})
 CSS = '''<style>
 .r27{--acc:#7aa7ff}.r27 h1 span{color:var(--acc)}.r27 .lead{max-width:52em}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;position:sticky;top:64px;z-index:5;padding:8px 0;background:var(--bg,#0b0c0d)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;position:sticky;top:64px;z-index:5;padding:8px 0;background:var(--bg,#0b0c0d)}@media(max-width:900px){.tabs{position:static}}
 .tab{padding:8px 14px;border-radius:999px;border:1px solid rgba(122,167,255,.35);color:#dfe6ff;font-size:14.5px;text-decoration:none;white-space:nowrap}
 .tab:hover{background:rgba(122,167,255,.12)}
 .cat{margin:34px 0}.cat h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 10px}.ctx{color:#cfd3cf;font-size:16.5px;line-height:1.65;max-width:52em}
