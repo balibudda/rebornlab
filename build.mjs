@@ -10,7 +10,7 @@ import { CASES, CASE_TYPES, LAB, REVIEWS } from './src/cases.mjs'   // 28.11: р
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname)
 const OUT = ROOT
-const GENERATED_DIRS = ['cases', 'instrumenty', 'oferta', 'consent-order', 'services', 'projects', 'journal', 'about', 'contact', 'privacy', 'consent', 'assets']
+const GENERATED_DIRS = ['karta-sajta', 'cases', 'instrumenty', 'oferta', 'consent-order', 'services', 'projects', 'journal', 'about', 'contact', 'privacy', 'consent', 'assets']
 const today = new Date().toISOString().slice(0, 10)
 const ASSET_V = createHash('md5').update(readFileSync(path.join(ROOT, 'src/styles.css'))).update(readFileSync(path.join(ROOT, 'src/main.js'))).digest('hex').slice(0, 8)
 
@@ -166,8 +166,8 @@ ${body}
   <p class="ftr2-big"><a href="/#contact" data-goal="cta_footer">Обсудим ваш проект <span class="arrow">→</span></a></p>
   <div class="ftr2-g">
     <div>${LOGO}<p style="margin:16px 0 0;max-width:24em;line-height:1.6">Студия цифровой инженерии: сайты, каталоги и сервисы для бизнеса, восстановление, защита и сопровождение.</p><p class="req" style="margin-top:18px">${esc(SITE.sellerShort || '')}${SITE.operatorOgrn ? '<br>ОГРНИП ' + SITE.operatorOgrn : ''}${SITE.operatorInn ? ' · ИНН ' + SITE.operatorInn : ''}<br>Работаем по договору · акты · NDA</p></div>
-    <div><h4>Студия</h4><a href="/cases/">Кейсы</a><a href="/services/">Услуги</a><a href="/about/">О студии</a><a href="/journal/">Журнал</a><a href="/contact/">Контакты</a></div>
-    <div><h4>Услуги</h4><a href="/services/web-development/">Сайты и сервисы</a><a href="/vosstanovlenie-sajta/">Восстановление сайтов</a><a href="/servery/">Серверы и защита</a><a href="/services/redesign/">Редизайн</a><a href="/services/ai/">AI и автоматизация</a><a href="/services/seo/">SEO и GEO</a></div>
+    <div><h4>Студия</h4><a href="/cases/">Кейсы</a><a href="/services/">Услуги</a><a href="/about/">О студии</a><a href="/journal/">Журнал</a><a href="/contact/">Контакты</a><a href="/karta-sajta/">Карта сайта</a></div>
+    <div><h4>Услуги</h4><a href="/services/bitrix/">Сайты на 1С-Битрикс</a><a href="/services/wordpress/">Сайты на WordPress</a><a href="/services/tilda-migration/">Перенос с Тильды</a><a href="/services/site-migration/">Перенос на другой хостинг</a><a href="/services/support/">Техподдержка сайтов</a><a href="/vosstanovlenie-sajta/">Восстановление сайтов</a><a href="/servery/">Серверы и защита</a><a href="/services/" style="color:var(--acc)">Все услуги →</a></div>
     <div><h4>Инструменты</h4><a href="/monitoring-saitov/">Проверка сайта</a><a href="/hosting/">Мониторинг хостингов</a><a href="/beget/">Статус Beget</a><a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener">Бот мониторинга</a></div>
     <div><h4>Связь</h4><a href="https://t.me/${SITE.telegram}" rel="noopener" target="_blank">Telegram @${SITE.telegram}</a><a href="mailto:${SITE.pdEmail}">${SITE.pdEmail}</a><a href="/rss.xml">RSS журнала</a></div>
   </div>
@@ -436,23 +436,71 @@ write('instrumenty/index.html', shell({
 }))
 
 // ---------- SERVICES ----------
+// 05.12.2026 (Ник: «страницы под каждую услугу, как Хабр и vc.ru, без ИИ-штампов; в меню не ставить — подвал, карта сайта, хаб»):
+// статьи-услуги — content/services/<slug>.md (front matter: slug, title, description, h1, lead, crumb, group, related, card);
+// в конце md — «## Частые вопросы» и «### вопрос» → видимый блок вопросов + FAQPage. Обложка — src/assets/services/<slug>.jpg (drafts/svc-covers.mjs).
+const SDIR = path.join(ROOT, 'content', 'services')
+const plain = (s) => String(s || '').replace(/```[\s\S]*?```/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`>#|]/g, '').replace(/\s+/g, ' ').trim()
+const SVC = (existsSync(SDIR) ? readdirSync(SDIR).filter((f) => f.endsWith('.md')) : []).map((f) => {
+  const { meta, body } = frontMatter(readFileSync(path.join(SDIR, f), 'utf8'))
+  const slug = meta.slug || f.replace(/\.md$/, '')
+  const [main, faqSrc = ''] = body.split(/\n## Частые вопросы\s*\n/)
+  const faq = faqSrc.split(/^### /m).slice(1).map((ch) => { const i = ch.indexOf('\n'); return [ch.slice(0, i).trim(), ch.slice(i + 1).trim()] })
+  const imgF = path.join(ROOT, 'src/assets/services', slug + '.jpg')
+  const img = existsSync(imgF) ? `/assets/services/${slug}.jpg?v=${createHash('md5').update(readFileSync(imgF)).digest('hex').slice(0, 8)}` : ''
+  const toc = [...main.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
+  return { ...meta, slug, main, faq, img, toc, related: (meta.related || '').split(',').map((x) => x.trim()).filter(Boolean), chars: plain(body).length }
+}).filter((p) => p.draft !== 'true' && !SERVICES.some((s) => s.slug === p.slug))
+// единый справочник всех услуг для хаба, подвала, «смежных» и карты сайта: [slug-или-адрес, название, коротко]
+const SVC_CARD = { bitrix: 'Разработка, поддержка, перенос, сервер', wordpress: 'Своя тема, починка, скорость, обновления', cms: 'MODX, Shop-Script, OpenCart, InSales', 'tilda-migration': 'Тот же дизайн без конструктора', 'site-migration': 'На другой хостинг без простоя', 'seo-audit': 'Находим ошибки и сами исправляем', support: 'Разовые задачи и сопровождение', backup: 'Копии вне хостинга с проверкой', 'site-security': 'Лечение от вирусов, защита от взлома' }
+const SVC_ALL = {
+  ...Object.fromEntries(SERVICES.map((s) => [s.slug, [`/services/${s.slug}/`, s.title, s.short]])),
+  ...Object.fromEntries(SVC.map((p) => [p.slug, [`/services/${p.slug}/`, p.crumb || p.title, p.card || SVC_CARD[p.slug] || '']])),
+  'site-restore': ['/vosstanovlenie-sajta/', 'Восстановление сайта', 'После сбоя хостинга, из копии или веб-архива'],
+  servery: ['/servery/', 'Серверы и защита', 'VPS и облако: настройка, защита, копии'],
+  monitoring: ['/monitoring-saitov/', 'Проверка и мониторинг сайта', 'Открывается ли сайт и что с ним сейчас'],
+}
+const HUB_GROUPS = [
+  ['01', 'Сайты и движки', 'Делаем новые сайты и доводим до ума старые — на том движке, который вам удобен.', ['redesign', 'web-development', 'bitrix', 'wordpress', 'cms', 'tilda-migration', 'design']],
+  ['02', 'Перенос, серверы, восстановление', 'Переезд без простоя, сервер под ваш сайт, возвращение сайта после сбоя.', ['site-migration', 'servery', 'site-restore', 'site-fix']],
+  ['03', 'Поддержка и защита', 'Чтобы сайт работал каждый день: обновления, копии, мониторинг, лечение.', ['support', 'backup', 'site-security', 'monitoring']],
+  ['04', 'Поиск', 'Почему сайт не растёт в Яндексе — находим и исправляем сами.', ['seo-audit', 'seo']],
+  ['05', 'Автоматизация и AI', 'Заявки, боты и помощники, которые снимают рутину.', ['automation', 'telegram-bots', 'ai']],
+]
+const svLink = (k) => { const x = SVC_ALL[k]; return x ? `<a class="svh-i" href="${x[0]}"><b>${esc(x[1])}</b>${x[2] ? `<i>${esc(x[2])}</i>` : ''}<span class="arrow">→</span></a>` : '' }
 write('services/index.html', shell({
-  title: 'Услуги REBORN LAB — разработка, AI, автоматизация, SEO/GEO, дизайн',
-  description: 'Разработка сайтов и веб-сервисов, внедрение AI, автоматизация бизнеса, SEO и GEO, UI/UX-дизайн. Собираем решение под задачу, а не продаём пакеты.',
+  title: 'Услуги REBORN LAB — сайты на Битриксе и WordPress, перенос, серверы, поддержка',
+  description: 'Разработка и поддержка сайтов на 1С-Битрикс, WordPress и других движках, перенос с Тильды и между хостингами, серверы, резервные копии, лечение от вирусов, SEO-аудит.',
   canonical: '/services/', current: '/services/',
-  jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/#uslugi']])],
-  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '/#uslugi']])}<h1>Что мы <span style="color:var(--acc)">собираем</span></h1><p class="sub">Под каждую задачу — своя связка. Выберите направление или просто опишите задачу.</p></div>
-  <section class="sec" style="padding-top:10px"><div class="wrap">
-  <div class="sv-flow rv"><div class="kicker" style="margin-bottom:14px">Как работаем — без риска для вас</div><ol>
-    <li><b>Разбор задачи</b><span>бесплатно: что нужно и как лучше сделать</span></li>
-    <li><b>Демо</b><span>новый дизайн на вашем же контенте — до основного договора</span></li>
-    <li><b>Делаем</b><span>быстро: от 999 ₽ и от пары дней</span></li>
-    <li><b>Сопровождаем</b><span>обновления, законы, доступность</span></li></ol></div>
-  </div></section>
-  <div class="wrap"><h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Направления работы</h2><div class="caps">${SERVICES.map((s) => `<a class="cap rv" href="/services/${s.slug}/">${svImg(s)}<div class="sv-top">${svIcon(s)}<span class="code">${s.code} · ${esc(s.short)}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p>${svPains(s)}<ul>${s.items.slice(0, 4).map((i) => `<li>${esc(i)}</li>`).join('')}</ul><span class="card-link">Подробнее <span class="arrow">→</span></span></a>`).join('')}
-  <a class="cap ask rv" href="/contact/"><span class="code">06</span><h3>Другая задача</h3><p>Опишите её — предложим решение.</p></a></div></div>
-  <section class="sec"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Нужно вернуть сайт или сделать новый? <em>Напишите.</em></h2>${leadForm('f-svc')}</div></div></section>`,
+  jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/services/']]), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Услуги REBORN LAB', itemListElement: HUB_GROUPS.flatMap((g) => g[3]).filter((k) => SVC_ALL[k]).map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: SVC_ALL[k][1], url: SITE.url + SVC_ALL[k][0] })) }],
+  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '']])}<h1>Технические <em>решения</em> для сайтов и бизнеса</h1><p class="sub">Разрабатываем сайты, переносим их между хостингами и движками, настраиваем серверы и берём сайты на поддержку. Выберите, что болит, — или просто опишите задачу.</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_services">Обсудить задачу <span class="arrow">→</span></a><a class="btn" href="/cases/">Кейсы</a></p></div>
+  <section class="sec" style="padding-top:10px"><div class="wrap"><div class="svh">${HUB_GROUPS.map(([n, t, d, ks]) => `<div class="svh-g rv"><div class="svh-h"><span class="no">${n}</span><h2>${esc(t)}</h2><p>${esc(d)}</p></div><div class="svh-l">${ks.map(svLink).join('')}</div></div>`).join('')}</div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="sv-flow rv"><div class="kicker" style="margin-bottom:14px">Как организована работа</div><ol>
+    <li><b>Разбор задачи</b><span>смотрим сайт или сервер и пишем, что и в каком порядке делать</span></li>
+    <li><b>Демо или план</b><span>для редизайна — демо на ваших материалах, для техники — план работ</span></li>
+    <li><b>Делаем по договору</b><span>копия перед каждой правкой, этапы и акты</span></li>
+    <li><b>Сопровождаем</b><span>обновления, копии, мониторинг — если нужно</span></li></ol></div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-hd rv"><div><div class="kicker">Свои инструменты</div><h2>Сначала проверяем <em>на себе</em></h2></div><p><a href="/instrumenty/">Все инструменты →</a></p></div>
+  <div class="svh-tools rv"><a href="/monitoring-saitov/"><b>Проверка сайта</b><span>Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта.</span></a><a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener"><b>Бот мониторинга @rebornlab_bot</b><span>Пока сайт лежит — проверяет каждые 10 минут, работающий — раз в 3 часа, сервер по IP — каждые 5 минут. Пишет в Telegram.</span></a><a href="/hosting/"><b>Мониторинг хостингов</b><span>Какой хостинг сейчас не работает: панели, DNS и сайты клиентов.</span></a></div></div></section>
+  <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Опишите задачу — <em>ответим письменно</em></h2>${leadForm('f-svc', 'Отправить заявку', true)}</div></div></section>`,
 }))
+const SVC_GROUP_NAME = { dev: 'Сайты и движки', infra: 'Перенос и серверы', support: 'Поддержка и защита', seo: 'Поиск' }
+for (const p of SVC) {
+  const rel = p.related.filter((k) => SVC_ALL[k] && k !== p.slug)
+  const h1 = p.h1 ? esc(p.h1).replace(/\*([^*]+)\*/g, '<em>$1</em>') : esc(p.title)
+  write(`services/${p.slug}/index.html`, shell({
+    title: `${p.title} | REBORN LAB`, description: p.description,
+    canonical: `/services/${p.slug}/`, current: '/services/', ...(p.img ? { image: p.img } : {}),
+    jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, `/services/${p.slug}/`]]),
+      { '@context': 'https://schema.org', '@type': 'Service', name: p.crumb || p.title, description: p.description, serviceType: p.crumb || p.title, areaServed: 'RU', url: `${SITE.url}/services/${p.slug}/`, provider: { '@type': 'Organization', name: 'REBORN LAB', url: SITE.url }, ...(p.img ? { image: SITE.url + p.img.split('?')[0] } : {}) },
+      ...(p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }] : [])],
+    body: `<article><div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(SVC_GROUP_NAME[p.group] || 'Услуги')} · ${Math.max(3, Math.round(p.chars / 1100))} мин чтения</div><h1 style="max-width:22ch">${h1}</h1><p class="sub">${esc(p.lead || p.description)}</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a><a class="btn" href="/services/">Все услуги</a></p>${p.img ? `<img src="${p.img}" alt="${esc(p.crumb || p.title)}" width="1200" height="675" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:26px">` : ''}</div>
+    <div class="wrap"><div class="prose">${p.toc.length > 2 ? `<nav class="svc-toc" aria-label="Содержание"><b>Содержание</b><ol>${p.toc.map((t) => `<li><a href="#${slugify(t)}">${esc(t.replace(/\*/g, ''))}</a></li>`).join('')}${p.faq.length ? '<li><a href="#voprosy">Частые вопросы</a></li>' : ''}</ol></nav>` : ''}${md(p.main)}
+    ${p.faq.length ? `<h2 id="voprosy">Частые вопросы</h2><div class="svc-faq">${p.faq.map(([q, a]) => `<section><h3>${esc(q)}</h3>${md(a)}</section>`).join('')}</div>` : ''}</div></div></article>
+    ${rel.length ? `<section class="sec" style="padding-top:20px"><div class="wrap"><div class="kicker rv" style="margin-bottom:14px">Смежные услуги</div><div class="svh-l svh-rel rv">${rel.map(svLink).join('')}</div></div></section>` : ''}
+    <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Расскажите, <em>что случилось</em></h2><p class="sub" style="margin:-6px 0 18px">Адрес сайта или сервера и пара слов о задаче — этого достаточно, чтобы начать.</p>${leadForm('f-' + p.slug, 'Отправить заявку', true)}</div></div></section>`,
+  }))
+}
 for (const s of SERVICES) {
   const proofs = []   // 05.11: проекты не показываем
   const x = SERVICE_SEO[s.slug] || {}
@@ -467,11 +515,11 @@ for (const s of SERVICES) {
     title: x.title ? `${x.title} | REBORN LAB` : `${s.seoTitle} — REBORN LAB`,
     description: x.description || s.lead,
     canonical: `/services/${s.slug}/`, current: '/services/',
-    jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/#uslugi'], [s.title, `/services/${s.slug}/`]]),
+    jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/services/'], [s.title, `/services/${s.slug}/`]]),
       { '@context': 'https://schema.org', '@type': 'Service', name: s.seoTitle, description: x.description || s.lead, provider: { '@type': 'Organization', name: 'REBORN LAB', url: SITE.url },
         areaServed: 'RU', serviceType: s.title, url: `${SITE.url}/services/${s.slug}/`, ...(offers.length ? { offers } : {}) },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-    body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '/#uslugi'], [s.title, '']])}<div class="kicker sv-k" style="margin-top:18px">${svIcon(s)} ${s.code} · ${esc(s.short)}</div><h1>${esc(s.seoTitle)}</h1><p class="sub">${esc(s.lead)}</p>${svPains(s).replace('sv-pain', 'sv-pain big')}<p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">${ctaTop}</p></div>
+    body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '/services/'], [s.title, '']])}<div class="kicker sv-k" style="margin-top:18px">${svIcon(s)} ${s.code} · ${esc(s.short)}</div><h1>${esc(s.seoTitle)}</h1><p class="sub">${esc(s.lead)}</p>${svPains(s).replace('sv-pain', 'sv-pain big')}<p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">${ctaTop}</p></div>
     ${x.about ? `<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:860px"><h2 class="rv" style="font-size:clamp(26px,3.2vw,38px)">${esc(x.h2)}</h2>${x.about.map((t) => `<p class="rv sv-p">${esc(t)}</p>`).join('')}</div></section>` : ''}
     ${x.included ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-hd rv"><div><div class="kicker">Что входит</div><h2>${esc(s.title)}: <em>что мы делаем</em></h2></div></div>
       <div class="sv-inc">${x.included.map(([t, d]) => `<div class="rv"><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</div>`).join('')}</div></div></section>`
@@ -679,7 +727,7 @@ if (HAS_SELLER) write('oferta/index.html', shell({   // 12.11.2026: без фи�
 }))
 
 write('404.html', shell({ title: 'Страница не найдена — REBORN LAB', description: 'Такой страницы нет.', canonical: '/404.html',
-  body: `<div class="wrap page-hd"><div class="kicker">404</div><h1>Такой страницы <span style="color:var(--acc)">нет</span></h1><p class="sub">Зато есть <a href="/#uslugi" style="color:var(--acc)">услуги</a>, <a href="/journal/" style="color:var(--acc)">журнал</a> и <a href="/contact/" style="color:var(--acc)">форма для вашей задачи</a>.</p></div><div style="height:120px"></div>` }))
+  body: `<div class="wrap page-hd"><div class="kicker">404</div><h1>Такой страницы <span style="color:var(--acc)">нет</span></h1><p class="sub">Зато есть <a href="/services/" style="color:var(--acc)">услуги</a>, <a href="/journal/" style="color:var(--acc)">журнал</a> и <a href="/contact/" style="color:var(--acc)">форма для вашей задачи</a>.</p></div><div style="height:120px"></div>` }))
 
 // ---------- assets, sitemap, robots, rss ----------
 for (const d of ['assets']) mkdirSync(path.join(OUT, d), { recursive: true })
@@ -699,7 +747,7 @@ const HOSTING_PAGES = existsSync(path.join(ROOT, 'hosting')) ? readdirSync(path.
 const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыто для индексации (страница собирается в ~/WebstormProjects/wb-dossier)
   ['/cases/', today, '0.9'], ...CASES.map((c) => [`/cases/${c.slug}/`, today, '0.7']), ['/instrumenty/', today, '0.6'],
   ['/journal/', POSTS[0]?.date || today, '0.8'], ['/about/', today, '0.5'], ['/contact/', today, '0.6'], ['/beget/', today, '0.9'], ['/beget/server/', today, '0.8'], ['/beget/vosstanovit/', today, '0.8'], ['/beget/voprosy/', today, '0.8'], ['/vosstanovlenie-sajta/', today, '0.8'], ['/monitoring-saitov/', today, '0.9'], ['/servery/', today, '0.9'], ['/hosting/', today, '0.8'], ...HOSTING_PAGES.map((h) => [`/hosting/${h}/`, today, '0.7']), ['/beget/pravila/', today, '0.4'], ['/oferta/', today, '0.3'],
-  ...SERVICES.map((s) => [`/services/${s.slug}/`, today, '0.8']), ...POSTS.map((p) => [`/journal/${p.slug}/`, p.updated || p.date, '0.7'])]
+  ['/services/', today, '0.9'], ...SERVICES.map((s) => [`/services/${s.slug}/`, today, '0.8']), ...SVC.map((p) => [`/services/${p.slug}/`, p.updated || today, '0.8']), ['/karta-sajta/', today, '0.3'], ...POSTS.map((p) => [`/journal/${p.slug}/`, p.updated || p.date, '0.7'])]
 // 09.11 (Ник): поиск по всему сайту — индекс /search.json (страницы, услуги, статьи, вопросы); noindex и закрытое сюда не попадает
 {
   const strip = (s) => String(s || '').replace(/\s+/g, ' ').trim()
@@ -713,7 +761,9 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     { t: 'Мониторинг хостингов', u: '/hosting/', d: 'Какой хостинг не работает сейчас: панели, DNS и сайты клиентов — проверка без VPN', k: 'Инструмент' },
     ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1] || h; return { t: 'Мониторинг ' + n, u: `/hosting/${h}/`, d: `Работает ли ${n} сейчас: панель, DNS, сайты клиентов — проверка без VPN`, k: 'Хостинги' } }),
     { t: 'Восстановление сайта: тарифы и сроки', u: '/vosstanovlenie-sajta/', d: 'Вернём сайт после сбоя хостинга · демо за 2–3 часа', k: 'Услуги' },
-    { t: 'Услуги', u: '/#uslugi', d: 'Сайты, сервисы, AI, автоматизация, SEO', k: 'Услуги' },
+    { t: 'Все услуги', u: '/services/', d: 'Битрикс, WordPress, перенос, серверы, поддержка, SEO', k: 'Услуги' },
+    ...SVC.map((p) => ({ t: p.crumb || p.title, u: `/services/${p.slug}/`, d: p.description, k: 'Услуги' })),
+    { t: 'Карта сайта', u: '/karta-sajta/', d: 'Все страницы сайта списком', k: 'Страница' },
     { t: 'Кейсы', u: '/cases/', d: 'Проекты студии со ссылками на живые сайты', k: 'Страница' },
     ...CASES.map((c) => ({ t: c.name + ' — ' + c.title, u: `/cases/${c.slug}/`, d: c.lead, k: 'Кейсы' })),
     { t: 'Бесплатные инструменты', u: '/instrumenty/', d: 'Проверка сайта, бот, мониторинг хостингов', k: 'Страница' },
@@ -727,10 +777,22 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
   if (existsSync(vp)) for (const m of readFileSync(vp, 'utf8').matchAll(/<summary>([^<]+)<\/summary>/g)) items.push({ t: strip(m[1]), u: '/beget/voprosy/?q=' + encodeURIComponent(strip(m[1])), d: 'Вопросы и ответы', k: 'Вопрос' })
   write('search.json', JSON.stringify(items.map((x) => ({ ...x, t: strip(x.t), d: strip(x.d).slice(0, 140) }))))
 }
+// 05.12.2026 (Ник: «карта сайта человеческая, а не xml»): /karta-sajta/ — все адреса из XML-карты, названия берём из h1 готовых страниц
+{
+  const nameOf = (u) => { const f = path.join(OUT, u, 'index.html'); if (!existsSync(f)) return ''; const h = readFileSync(f, 'utf8'); const m = h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || h.match(/<title>([^<|—]+)/); return m ? m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '' }
+  const G = [['Главное', (u) => !/^\/(services|cases|journal|beget|hosting)\//.test(u) || /^\/(services|cases|journal|beget|hosting)\/$/.test(u)], ['Услуги', (u) => u.startsWith('/services/')], ['Кейсы', (u) => u.startsWith('/cases/')], ['Хостинги и Бегет', (u) => /^\/(beget|hosting)\//.test(u)], ['Журнал', (u) => u.startsWith('/journal/')]]
+  const seen = new Set(); const list = urls.map(([u]) => u).filter((u) => u !== '/karta-sajta/' && !seen.has(u) && seen.add(u))
+  write('karta-sajta/index.html', shell({
+    title: 'Карта сайта REBORN LAB — все страницы', description: 'Все страницы rebornlab.ru списком: услуги, кейсы, инструменты, мониторинг хостингов и статьи журнала.',
+    canonical: '/karta-sajta/', current: '', jsonLd: [crumbsLd([['Главная', '/'], ['Карта сайта', '/karta-sajta/']])],
+    body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Карта сайта', '']])}<h1>Карта <em>сайта</em></h1><p class="sub">Все страницы сайта на одной странице.</p></div>
+    <div class="wrap"><div class="karta">${G.map(([t, f]) => { const us = list.filter((u) => f(u) && (G.findIndex(([, g]) => g(u)) === G.findIndex(([x]) => x === t))); return us.length ? `<section><h2>${t} <span>${us.length}</span></h2><ul>${us.map((u) => `<li><a href="${u}">${esc(nameOf(u) || u)}</a></li>`).join('')}</ul></section>` : '' }).join('')}</div></div><div style="height:60px"></div>`,
+  }))
+}
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d, pr]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${d}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`)
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /demo/\n\n# AI-поисковики приветствуются (GEO)\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: YandexBot\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>REBORN LAB — Журнал</title><link>${SITE.url}/journal/</link><description>AI, автоматизация, сайты, SEO и GEO — практические разборы.</description><language>ru</language>\n${POSTS.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE.url}/journal/${p.slug}/</link><guid>${SITE.url}/journal/${p.slug}/</guid><pubDate>${new Date(p.time ? isoDT(p) : p.date + 'T09:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`)
-write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите задачу — соберём решение: сайты, веб-сервисы, AI-ассистенты и агенты, автоматизация, SEO/GEO, дизайн.\n\n## Услуги\n${SERVICES.map((s) => `- [${s.seoTitle}](${SITE.url}/services/${s.slug}/): ${s.lead}`).join('\n')}\n\n## Журнал\n${POSTS.map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}/): ${p.description}`).join('\n')}\n\n## Контакт\n- Telegram: https://t.me/${SITE.telegram}\n`)
+write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите задачу — соберём решение: сайты, веб-сервисы, AI-ассистенты и агенты, автоматизация, SEO/GEO, дизайн.\n\n## Услуги\n${SERVICES.map((s) => `- [${s.seoTitle}](${SITE.url}/services/${s.slug}/): ${s.lead}`).join('\n')}\n${SVC.map((p) => `- [${p.title}](${SITE.url}/services/${p.slug}/): ${p.description}`).join('\n')}\n\n## Журнал\n${POSTS.map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}/): ${p.description}`).join('\n')}\n\n## Контакт\n- Telegram: https://t.me/${SITE.telegram}\n`)
 {
   const home = readFileSync(path.join(OUT, 'index.html'), 'utf8')
   const foot = home.match(/<footer class="ftr">[\s\S]*?<\/footer>/)[0]

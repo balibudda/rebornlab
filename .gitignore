@@ -56,3 +56,6 @@ demo/draft-ii/
 
 # 03.12: черновик ленты Telegram (demo только на ru)
 demo/draft-telegram/
+
+# 05.12: рабочие заметки по кейсам (не публиковать — репо открытый)
+drafts/cases-tech-facts.md

@@ -1056,3 +1056,41 @@ html.menu-open .hdr { z-index: 140; }
 .cs-ba figcaption b { color: var(--text); font-weight: 600; }
 .cs-ba-n { margin-top: 16px; font-size: 14px; color: var(--dim); max-width: 760px; }
 @media (max-width: 760px) { .cs-ba { grid-template-columns: 1fr; gap: 22px; } }
+
+/* ---------- 05.12.2026 УСЛУГИ: хаб (.svh), статьи-услуги (.svc-*), карта сайта (.karta) ---------- */
+.svh { display: grid; gap: 14px; }
+.svh-g { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 28px; padding: 26px 0; border-top: 1px solid var(--line); }
+.svh-h .no { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.svh-h h2 { font-size: clamp(22px, 2.4vw, 30px); margin: 6px 0 8px; }
+.svh-h p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.svh-l { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.svh-i { position: relative; display: block; padding: 14px 40px 14px 16px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); background: var(--card); transition: border-color .2s, transform .2s; }
+.svh-i:hover { border-color: var(--acc); transform: translateY(-1px); }
+.svh-i b { display: block; font-size: 16px; font-weight: 600; }
+.svh-i i { display: block; font-style: normal; color: var(--muted); font-size: 13.5px; margin-top: 3px; line-height: 1.45; }
+.svh-i .arrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.svh-rel { grid-template-columns: repeat(3, 1fr); }
+.svh-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.svh-tools a { display: block; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-decoration: none; color: var(--text); }
+.svh-tools a:hover { border-color: var(--acc); }
+.svh-tools b { display: block; margin-bottom: 6px; } .svh-tools span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.svc-toc { margin: 6px 0 30px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.svc-toc b { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.svc-toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; } .svc-toc li { margin: 4px 0; break-inside: avoid; }
+.svc-faq section { padding: 18px 0; border-top: 1px solid var(--line); } .svc-faq section:last-child { border-bottom: 1px solid var(--line); }
+.svc-faq h3 { margin: 0 0 10px; font-size: 19px; }
+.karta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 40px; }
+.karta h2 { font-size: 22px; margin: 26px 0 10px; } .karta h2 span { font-size: 14px; color: var(--muted); font-weight: 400; }
+.karta ul { margin: 0; padding-left: 18px; } .karta li { margin: 5px 0; line-height: 1.45; }
+@media (max-width: 860px) {
+  .svh-g { grid-template-columns: 1fr; gap: 14px; padding: 20px 0; }
+  .svh-l, .svh-rel, .svh-tools, .karta { grid-template-columns: 1fr; }
+  .svc-toc ol { columns: 1; }
+}
+/* 05.12: статьи-услуги на телефоне — заголовок без переносов, таблицы листаются вбок, а не сжимаются */
+article .page-hd h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+@media (max-width: 860px) {
+  .prose .tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prose .tbl table { min-width: 560px; }
+  .prose pre { overflow-x: auto; }
+}
