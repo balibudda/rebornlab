@@ -850,3 +850,25 @@ write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите зад�
 writeFileSync(path.join(OUT, 'CNAME'), 'rebornlab.ru\n')
 writeFileSync(path.join(OUT, '.nojekyll'), '')
 console.log(`built: ${urls.length} urls · ${POSTS.length} posts · ${PROJECTS.length} projects · ${SERVICES.length} services`)
+
+// 05.12.2026 (Ник: «все внешние ссылки в постах и прочих — через nofollow»): после сборки — по всем страницам сайта, включая ручные
+// (beget, hosting, servery…). Свои адреса — только rebornlab.ru и www (поддомены тоже nofollow); у кого rel уже есть — добавляем nofollow.
+{
+  const SKIP = new Set(['demo', '_live', 'node_modules', '.git', 'drafts', 'src', 'content', '__pycache__'])
+  const extA = /<a\b([^>]*?)\bhref="(https?:\/\/[^"]+|\/go\/[^"]*)"([^>]*)>/g   // + партнёрские переходы /go/… (Ник 05.12)
+  let files = 0, links = 0
+  const fix = (html) => html.replace(extA, (m, a, href, b) => {
+    const go = /^(https?:\/\/(www\.)?rebornlab\.ru)?\/go\//i.test(href)
+    if (!go && /^https?:\/\/(www\.)?rebornlab\.ru(\/|$|:)/i.test(href)) return m   // 05.12 Ник: поддомены тоже nofollow
+    const attrs = a + b, rm = attrs.match(/\brel="([^"]*)"/)
+    const need = go ? ['sponsored', 'nofollow'] : ['nofollow']
+    if (rm && need.every((w) => new RegExp('\\b' + w + '\\b').test(rm[1]))) return m
+    links++
+    if (rm) return m.replace(/\brel="([^"]*)"/, (x, v) => `rel="${[v, ...need.filter((w) => !new RegExp('\\b' + w + '\\b').test(v))].join(' ').trim()}"`)
+    return m.replace(/>$/, ` rel="${need.join(' ')} noopener">`)
+  })
+  const walk = (d) => { for (const n of readdirSync(d, { withFileTypes: true })) { if (SKIP.has(n.name)) continue; const p = path.join(d, n.name)
+    if (n.isDirectory()) walk(p); else if (n.name.endsWith('.html')) { const h = readFileSync(p, 'utf8'), h2 = fix(h); if (h2 !== h) { writeFileSync(p, h2); files++ } } } }
+  walk(OUT)
+  console.log(`nofollow: ${links} внешних ссылок в ${files} файлах`)
+}

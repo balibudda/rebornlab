@@ -213,7 +213,7 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
         { u: '/beget/server/', k: 'Проверка', t: 'Мониторинг серверов Бегет по IP', d: 'Включён ли ваш сервер' },
         { u: '/beget/vosstanovit/', k: 'Проверка', t: 'Можно ли восстановить сайт без копии', d: 'Проверим веб-архив' },
         { u: '/journal/pochemu-sajt-ne-otkryvaetsya-v-rossii/', k: 'Журнал', t: 'Почему сайт не открывается в России или с VPN', d: 'Частые причины и что проверить самому' }
-      ].map(row).join('') + '<div class="srch-e">Не нашли ответ — напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">@Reborn_Lab</a>.</div>';
+      ].map(row).join('') + '<div class="srch-e">Не нашли ответ — напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="nofollow noopener">@Reborn_Lab</a>.</div>';
     }
     res.innerHTML = out;
     logQ(raw, list.length);
@@ -275,7 +275,7 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
   var est = null;
   function save() { try { sessionStorage.setItem('rl_chat_hist', JSON.stringify(hist.slice(-20))); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function fmt(s) { return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/@rebornlab_bot\b/g, '<a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener">@rebornlab_bot</a>').replace(/\binfo@rebornlab\.ru\b/g, '<a href="mailto:info@rebornlab.ru">info@rebornlab.ru</a>').replace(/@Reborn_Lab/g, '<a href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">@Reborn_Lab</a>').replace(/\n/g, '<br>'); }
+  function fmt(s) { return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g, '<a href="$1" target="_blank" rel="nofollow noopener">$1</a>').replace(/@rebornlab_bot\b/g, '<a href="https://t.me/rebornlab_bot" target="_blank" rel="nofollow noopener">@rebornlab_bot</a>').replace(/\binfo@rebornlab\.ru\b/g, '<a href="mailto:info@rebornlab.ru">info@rebornlab.ru</a>').replace(/@Reborn_Lab/g, '<a href="https://t.me/Reborn_Lab" target="_blank" rel="nofollow noopener">@Reborn_Lab</a>').replace(/\n/g, '<br>'); }
   var btn = document.createElement('button'); btn.className = 'rlc-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'RebornLab на связи — спросить');
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg><span>RebornLab на связи</span>';
   var box = document.createElement('div'); box.className = 'rlc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'RebornLab на связи — помощник REBORN LAB');
@@ -339,7 +339,7 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
     var text = ((sv ? 'Сайт: ' + sv + '\n' : '') + (qv ? 'Вопрос: ' + qv + '\n' : '') + (hist.length ? '\nИз чата на сайте:\n' + hist.slice(-12).map(function (m) { return (m.role === 'user' ? '👤 ' : '🤖 ') + m.content; }).join('\n') : '')).replace(/https?:\/\/\S+/g, '[ссылка]');   // антиспам заявок режет >2 ссылок
     return { l: l, contact: ctSel.value + ': ' + c, text: text.slice(0, 3500), site: site };
   }
-  function fail(l, msg) { l.insertAdjacentHTML('beforeend', '<p class="rlc-err">' + (msg || 'Не отправилось') + ' — или напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">@Reborn_Lab</a>.</p>'); }
+  function fail(l, msg) { l.insertAdjacentHTML('beforeend', '<p class="rlc-err">' + (msg || 'Не отправилось') + ' — или напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="nofollow noopener">@Reborn_Lab</a>.</p>'); }
   box.querySelector('.rlc-send-lead').addEventListener('click', function () {
     var sb = this; if (sb.disabled) return;   // 13.11: заявки из чата приходили дважды — пока шла отправка, кнопку нажимали снова
     var d = leadData(); if (!d) return;
@@ -419,7 +419,7 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
           '<div class="wbx-meta">' + (j.hoster ? 'Хостинг: ' + esc(j.hoster) : 'Хостинг не определили') + (hostLink ? ' · ' + hostLink : '') +
           (j.kind === 'site' ? ' · <a href="/monitoring-saitov/#' + encodeURIComponent(j.addr) + '">подробная проверка →</a>' : '') + '</div>' +
           '<div class="wbx-bot"><span><b>Чтобы следить постоянно</b> — откройте бота: адрес сразу будет в вашем списке, проверка каждые 10 минут, сообщение в Telegram при сбое и восстановлении. Бесплатно, до 10 адресов.</span>' +
-          '<a class="btn btn-acc" href="' + bot + '" target="_blank" rel="noopener" data-goal="watch_bot">🔔 Следить в боте</a></div>'
+          '<a class="btn btn-acc" href="' + bot + '" target="_blank" rel="nofollow noopener" data-goal="watch_bot">🔔 Следить в боте</a></div>'
       } else {
         r.className = 'wbx-r bad'
         r.innerHTML = j.error === 'blocked' ? '⛔ Это хостинг ' + esc(j.hoster) + ': он закрывает наши проверки, поэтому следить за ним мы не можем.' :
