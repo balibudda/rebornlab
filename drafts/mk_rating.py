@@ -95,11 +95,14 @@ def _grp(r, i):
     return ''
 
 
+GO_PRICE = {'regru': 'h-regru-econom'}   # 04.12 Ник: цена REG.RU ведёт на тариф «Эконом»
+
+
 def _price(r):
     p = price(r['slug'])
     if not p:
         return '—'
-    return f'<a class="pr" href="/go/h-{r["slug"]}" target="_blank" rel="sponsored nofollow noopener">{p}</a>' if r['slug'] in TRUST else p
+    return f'<a class="pr" href="/go/{GO_PRICE.get(r["slug"], "h-" + r["slug"])}" target="_blank" rel="sponsored nofollow noopener">{p}</a>' if r['slug'] in TRUST else p
 
 
 trs = ''.join(
@@ -107,7 +110,7 @@ trs = ''.join(
     f'<tr><td class="pl">{r["place"]} {r["move"]}</td>'
     f'<td class="hc"><div class="hn">{logo(r["slug"], r["name"])}<div>{name_link(r)}<div class="ty">{html.escape(r["typ"].lower())} · <a href="/hosting/{r["slug"]}/">статус и замеры</a></div></div></div></td>'
     f'<td class="num" data-l="Без сбоев"><b>{str(round(r["ok"], 1)).replace(".", ",")}%</b></td>'
-    f'<td class="num" data-l="Скорость DNS">{str(r["dns"]) + " мс" if r["dns"] is not None else "не проверяем"}</td>'
+    f'<td class="num" data-l="DNS">{str(r["dns"]) + " мс" if r["dns"] is not None else "не проверяем"}</td>'
     f'<td class="num" data-l="Цена">{_price(r)}</td></tr>'
     for i, r in enumerate(rows))
 top3 = ', '.join(r['name'] for r in rows[:3])
@@ -136,7 +139,7 @@ CSS = '''<style>
 .rt{width:100%;border-collapse:collapse;font-size:15px}.rt th{text-align:left;color:var(--muted);font-weight:600;font-size:13px;padding:8px 10px;border-bottom:1px solid rgba(237,235,230,.12);white-space:nowrap}
 .rt td{padding:10px;border-bottom:1px solid rgba(237,235,230,.07);vertical-align:top}.rt .num{white-space:nowrap}.rt .pl{font-weight:800;white-space:nowrap}
 .rt .ty{color:var(--muted);font-size:12.5px}.rt .up{color:#c6f24e;font-size:12px}.rt .dn{color:#ff8a65;font-size:12px}.rt .ad{color:var(--muted);font-size:11.5px}
-.rt a.go{white-space:nowrap}.rt a.pr{white-space:nowrap;font-weight:700;color:#c6f24e;text-decoration:none}.rtw{overflow-x:auto}.rt tr.grp td{color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding-top:18px}@media(max-width:700px){.rt thead{display:none}.rt,.rt tbody{display:block}.rt tr{display:grid;grid-template-columns:30px .8fr 1fr 1.35fr;gap:6px 10px;padding:12px 0;border-bottom:1px solid rgba(237,235,230,.08)}.rt td{border:0;padding:0}.rt td.pl{grid-row:1;grid-column:1;font-size:18px}.rt td.hc{grid-row:1;grid-column:2/5}.rt td[data-l]{grid-row:2;font-size:14px;white-space:normal}.rt td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:11.5px;font-weight:500}.rt td[data-l]:nth-child(3){grid-column:2}.rt td[data-l]:nth-child(4){grid-column:3}.rt td[data-l]:nth-child(5){grid-column:4}.rt tr.grp{display:block;border:0;padding:14px 0 0}.rt tr.grp td{padding:0}.rt .ty{font-size:12px}}.hnm{font-weight:700;color:var(--text)}.hn{display:flex;gap:10px;align-items:center}.hl-logo{width:28px;height:28px;border-radius:7px;background:#fff;padding:3px;object-fit:contain;flex:none}
+.rt a.go{white-space:nowrap}.rt a.pr{white-space:nowrap;font-weight:700;color:#c6f24e;text-decoration:none}.rtw{overflow-x:auto}.rt tr.grp td{color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding-top:18px}@media(max-width:700px){.rt thead{display:none}.rt,.rt tbody{display:block}.rt tr{display:grid;grid-template-columns:30px 1fr 1fr 1.4fr;gap:6px 10px;padding:12px 0;border-bottom:1px solid rgba(237,235,230,.08)}.rt td{border:0;padding:0}.rt td.pl{grid-row:1;grid-column:1;font-size:18px}.rt td.hc{grid-row:1;grid-column:2/5}.rt td[data-l]{grid-row:2;font-size:14px;white-space:normal}.rt td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:11.5px;font-weight:500}.rt td[data-l]:nth-child(3){grid-column:2}.rt td[data-l]:nth-child(4){grid-column:3}.rt td[data-l]:nth-child(5){grid-column:4}.rt tr.grp{display:block;border:0;padding:14px 0 0}.rt tr.grp td{padding:0}.rt .ty{font-size:12px}}.hnm{font-weight:700;color:var(--text)}.hn{display:flex;gap:10px;align-items:center}.hl-logo{width:28px;height:28px;border-radius:7px;background:#fff;padding:3px;object-fit:contain;flex:none}
 </style>'''
 VER = time.strftime('%Y%m%d')
 main = f'''<main class="pw">

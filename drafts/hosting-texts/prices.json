@@ -3,9 +3,9 @@
  "hosts": {
   "regru": {
    "shared": {
-    "price": null,
-    "plan": "",
-    "note": "страница reg.ru/hosting/ не открылась (защита от ботов, JS-заглушка); в поиске — PDF-прайс 08.04.2025: Host-Lite 229 ₽/мес, пакет янв. 2026 — 235 ₽/мес; не проверено"
+    "price": 200,
+    "plan": "Эконом",
+    "note": "04.12.2026 Ник: тариф «Эконом» от 200 ₽/мес, https://www.reg.ru/hosting?tariff=econom"
    },
    "vps": {
     "price": null,
