@@ -200,7 +200,7 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
     function stem(x) { return x.length > 4 ? x.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|ах|ях|ов|ев|ей|ий|ый|ой|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|а|я|о|е|ы|и|у|ю|ь)$/, '') : x; }
     var w = q.replace(/[^a-zа-я0-9.\s-]/g, ' ').split(/\s+/).filter(function (x) { return x && STOP.indexOf(' ' + x + ' ') < 0; }).map(stem);
     var list = w.length ? data.map(function (x) {
-      var t = norm(x.t), d = norm(x.d), s = 0, hit = 0;
+      var t = norm(x.t), d = norm(x.d) + ' ' + norm(x.w || ''), s = 0, hit = 0;   // 05.12: w — скрытые слова (полный title, H1, вопросы страницы)
       for (var i = 0; i < w.length; i++) { if (t.indexOf(w[i]) >= 0) { s += 3; hit++; } else if (d.indexOf(w[i]) >= 0) { s += 1; hit++; } }
       if (!hit) return null;
       if (t.indexOf(q) === 0) s += 3;

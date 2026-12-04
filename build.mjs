@@ -783,10 +783,12 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     { t: 'Мониторинг серверов Бегет по IP', u: '/beget/server/', d: 'Проверка сервера: включён ли, на каком сервере сайт, имя сервера, очередь восстановления', k: 'Бегет' },
     { t: 'Можно ли восстановить сайт', u: '/beget/vosstanovit/', d: 'Что сохранилось в веб-архиве и Яндекс Картинках', k: 'Бегет' },
     { t: 'Вопросы и ответы', u: '/beget/voprosy/', d: 'Сайт, почта, домен, копии, переезд', k: 'Бегет' },
-    { t: 'Проверка сайта без VPN', u: '/monitoring-saitov/', d: 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта — и как исправить ошибку', k: 'Инструмент' },
+    { t: 'Проверка сайта: открывается ли он у всех', u: '/monitoring-saitov/', d: 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта — и как исправить ошибку', k: 'Инструмент' },
     { t: 'Серверы и защита сайта', u: '/servery/', d: 'Настройка VPS и облака, защита от парсеров, ботов и взлома, копии, запасной сервер, сопровождение', k: 'Услуги' },
-    { t: 'Мониторинг хостингов', u: '/hosting/', d: 'Какой хостинг не работает сейчас: панели, DNS и сайты клиентов — проверка без VPN', k: 'Инструмент' },
-    ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1] || h; return { t: 'Мониторинг ' + n, u: `/hosting/${h}/`, d: `Работает ли ${n} сейчас: панель, DNS, сайты клиентов — проверка без VPN`, k: 'Хостинги' } }),
+    { t: 'Мониторинг хостингов', u: '/hosting/', d: 'Какой хостинг не работает сейчас: панели, DNS и сайты клиентов', k: 'Инструмент' },
+    ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1]
+      if (!n) { const tt = ((f.match(/<title>([^<]+)<\/title>/) || [])[1] || h).replace(/\s*[|—]\s*REBORN LAB.*$/, '').trim(); const dd = (f.match(/name="description" content="([^"]+)"/) || [])[1] || ''; return { t: tt, u: `/hosting/${h}/`, d: dd, k: 'Рейтинг' } }   // 05.12: рейтинги — своё название, а не «Мониторинг reyting-2027»
+      return { t: 'Мониторинг ' + n, u: `/hosting/${h}/`, d: `Работает ли ${n} сейчас: панель, DNS, сайты клиентов — проверка из России и из-за рубежа`, k: 'Хостинги' } }),
     { t: 'Восстановление сайта: тарифы и сроки', u: '/vosstanovlenie-sajta/', d: 'Вернём сайт после сбоя хостинга · демо за 2–3 часа', k: 'Услуги' },
     { t: 'Все услуги', u: '/services/', d: 'Битрикс, WordPress, перенос, серверы, поддержка, SEO', k: 'Услуги' },
     ...SVC_NEW.map((p) => ({ t: p.crumb || p.title, u: `/services/${p.slug}/`, d: p.description, k: 'Услуги' })),
@@ -800,9 +802,11 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     ...SERVICES.map((s) => ({ t: s.title, u: `/services/${s.slug}/`, d: s.lead, k: 'Услуги' })),
     ...POSTS.map((p) => ({ t: p.title, u: `/journal/${p.slug}/`, d: p.description, k: 'Журнал' })),
   ]
+  for (const it of items) { const p = SVC.find((x) => it.u === `/services/${x.slug}/`); if (p) { it.t = p.crumb || it.t; it.d = p.description || it.d; it.w = [p.title, (p.h1 || '').replace(/\*/g, ''), p.lead, ...p.faq.map(([q]) => q)].join(' ') } }
+  for (const it of items) { const c = CASES.find((x) => it.u === `/cases/${x.slug}/`); if (c) it.w = [c.domain, c.industry, (c.stack || []).join(' '), (c.tech || []).join(' ')].join(' ') }
   const vp = path.join(ROOT, 'beget/voprosy/index.html')
   if (existsSync(vp)) for (const m of readFileSync(vp, 'utf8').matchAll(/<summary>([^<]+)<\/summary>/g)) items.push({ t: strip(m[1]), u: '/beget/voprosy/?q=' + encodeURIComponent(strip(m[1])), d: 'Вопросы и ответы', k: 'Вопрос' })
-  write('search.json', JSON.stringify(items.map((x) => ({ ...x, t: strip(x.t), d: strip(x.d).slice(0, 140) }))))
+  write('search.json', JSON.stringify(items.map((x) => ({ ...x, t: strip(x.t), d: strip(x.d).slice(0, 140), ...(x.w ? { w: strip(x.w).toLowerCase() } : {}) }))))
 }
 // 05.12.2026 (Ник: «карта сайта человеческая, а не xml»): /karta-sajta/ — все адреса из XML-карты, названия берём из h1 готовых страниц
 {
