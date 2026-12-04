@@ -364,9 +364,9 @@
     "note": "fornex.com закрыт Cloudflare-проверкой; в поиске — Cloud NVMe 1 от €7/мес, не проверено"
    },
    "shared": {
-    "price": null,
+    "price": 360,
     "plan": "",
-    "note": "не проверено"
+    "note": "04.12.2026 Ник: от 4 €/мес; в рублях по курсу ЦБ 04.12 (89,93 ₽) ≈ 360 ₽"
    },
    "url": "https://fornex.com/ru/vps/"
   },
