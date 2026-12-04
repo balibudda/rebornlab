@@ -485,3 +485,27 @@ v.addEventListener('click',()=>v.paused?v.play():v.pause());
     pre.appendChild(b);
   })(blocks[i]);}
 })();
+;// 05.12.2026: живые блоки в статьях журнала — графики, чек-листы, подбор, фильтр таблицы, бегущие цифры, калькулятор
+(function(){
+  var seen=function(el,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();fn()}},{threshold:.25});io.observe(el)};
+  var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+  document.querySelectorAll('[data-w="bars"]').forEach(function(w){var max=+w.dataset.max||Math.max.apply(null,[].map.call(w.querySelectorAll('[data-v]'),function(i){return +i.dataset.v}));
+    w.querySelectorAll('[data-v]').forEach(function(i){var v=+i.dataset.v;i.innerHTML='<span class="wb-l">'+i.dataset.l+'</span><span class="wb-t"><em style="width:0"></em></span><b>'+(i.dataset.s||v+(w.dataset.unit||''))+'</b>';if(i.dataset.hl)i.classList.add('hl')});
+    seen(w,function(){w.querySelectorAll('[data-v]').forEach(function(i,k){setTimeout(function(){i.querySelector('em').style.width=(Math.max(1.5,+i.dataset.v/max*100))+'%'},k*90)})})});
+  document.querySelectorAll('[data-w="count"] [data-to]').forEach(function(b){var to=+b.dataset.to,dec=(b.dataset.to.split('.')[1]||'').length;b.textContent='0';seen(b,function(){var t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1300),e=1-Math.pow(1-k,3);b.textContent=fmt((to*e).toFixed(dec)).replace('.',',')+(b.dataset.u||'');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})});
+  document.querySelectorAll('[data-w="check"]').forEach(function(w,wi){var key='rlck:'+location.pathname+':'+wi,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+    var bx=w.querySelectorAll('input[type=checkbox]'),bar=document.createElement('div');bar.className='wc-bar';bar.innerHTML='<span></span><i><em></em></i>';w.insertBefore(bar,w.firstChild);
+    function upd(){var n=0;bx.forEach(function(c){if(c.checked)n++});bar.querySelector('span').textContent='Готово '+n+' из '+bx.length+(n===bx.length?' — отлично':'');bar.querySelector('em').style.width=(n/bx.length*100)+'%';w.classList.toggle('done',n===bx.length)}
+    bx.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',function(){st[i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd()});
+  document.querySelectorAll('[data-w="quiz"]').forEach(function(w){var cfg;try{cfg=JSON.parse(w.querySelector('script').textContent)}catch(e){return}var i=0,sc={};
+    function draw(){if(i<cfg.q.length){var q=cfg.q[i];w.innerHTML='<div class="wq-n">Вопрос '+(i+1)+' из '+cfg.q.length+'</div><div class="wq-q">'+q.t+'</div><div class="wq-a">'+q.a.map(function(a,k){return '<button type="button" data-k="'+k+'">'+a.t+'</button>'}).join('')+'</div>';
+      w.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var s=q.a[+b.dataset.k].s||{};for(var k in s)sc[k]=(sc[k]||0)+s[k];i++;draw()}})}
+      else{var best=Object.keys(cfg.r).sort(function(a,b){return (sc[b]||0)-(sc[a]||0)})[0],r=cfg.r[best];w.innerHTML='<div class="wq-n">Результат</div><div class="wq-q">'+r.t+'</div><p class="wq-d">'+r.d+'</p>'+(r.u?'<a class="btn btn-acc" href="'+r.u+'">'+(r.b||'Подробнее')+' <span class="arrow">→</span></a> ':'')+'<button type="button" class="btn wq-re">Пройти ещё раз</button>';w.querySelector('.wq-re').onclick=function(){i=0;sc={};draw()};try{window.ym&&ym(window.RL_METRIKA,'reachGoal','quiz_done')}catch(e){}}}
+    draw()});
+  document.querySelectorAll('[data-w="filter"]').forEach(function(w){var bs=w.querySelectorAll('[data-f]'),rows=w.querySelectorAll('tbody tr'),cnt=w.querySelector('[data-cnt]');
+    function apply(f){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+(r.dataset.tags||'')+' ').indexOf(' '+f+' ')>=0;r.hidden=!ok;if(ok)n++});bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});if(cnt)cnt.textContent=n}
+    bs.forEach(function(b){b.onclick=function(){apply(b.dataset.f)}});apply('all')});
+  document.querySelectorAll('[data-w="calc"]').forEach(function(w){var ins=w.querySelectorAll('input,select'),outs=w.querySelectorAll('[data-f]');
+    function run(){var v={};ins.forEach(function(x){v[x.name]=parseFloat(String(x.value).replace(',','.'))||0});outs.forEach(function(o){try{var r=Function.apply(null,Object.keys(v).concat('return ('+o.dataset.f+')')).apply(null,Object.keys(v).map(function(k){return v[k]}));var d=+(o.dataset.d||0);o.textContent=isFinite(r)?fmt(r.toFixed(d)).replace('.',','):'—'}catch(e){o.textContent='—'}})}
+    ins.forEach(function(x){x.addEventListener('input',run)});run()});
+})();

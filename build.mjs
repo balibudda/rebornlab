@@ -57,6 +57,8 @@ function md(src) {
   for (const b of blocks) {
     const lines = b.split('\n')
     // 06.11.2026: блоки кода, таблицы и картинки (раньше выводились сырым текстом в статьях о Бегет)
+    // 05.12: живые блоки в статьях (data-w: bars, check, quiz, filter, count, calc — логика в src/main.js) — HTML как есть
+    if (/^<(div|section|figure|details|aside)\b/.test(b.trim())) { out.push(b.trim()); continue }
     if (/^```/.test(b)) { out.push('<pre><code>' + esc(lines.filter((l) => !/^```/.test(l)).join('\n')) + '</code></pre>'); continue }
     if (lines.length > 1 && lines.every((l) => /^\s*\|/.test(l))) {
       const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
