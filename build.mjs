@@ -236,6 +236,13 @@ const SYS_NODES = [
   ['PRODUCT', 'Работающий продукт, который приносит результат и развивается.'],
 ]
 // ---------- 28.11.2026 PREMIUM: кейсы и главная ----------
+// 05.12: из кейса — ссылки на услуги по движку и работам (перелинковка)
+const caseSvc = (c) => { const t = [c.stack.join(' '), (c.tech || []).join(' '), c.did.join(' ')].join(' ').toLowerCase(); const r = []
+  if (/битрикс/.test(t)) r.push(['/services/bitrix/', '1С-Битрикс']); if (/wordpress|woocommerce/.test(t)) r.push(['/services/wordpress/', 'WordPress'])
+  if (/modx|shop-script|webasyst|opencart|insales/.test(t)) r.push(['/services/cms/', 'другие CMS']); if (/тильд|tilda/.test(t)) r.push(['/services/tilda-migration/', 'перенос с Тильды'])
+  if (/архив/.test(t)) r.push(['/services/site-restore/', 'восстановление']); if (/троян|антивирус|ботов|fail2ban|защит/.test(t)) r.push(['/services/site-security/', 'защита'])
+  if (/301|перенос|переезд/.test(t)) r.push(['/services/site-migration/', 'перенос']); if (/title|description|h1|карт[аы] сайта|alt/.test(t)) r.push(['/services/seo-audit/', 'SEO-аудит'])
+  return r.slice(0, 5) }
 const caseImg = (c) => `/assets/cases/${c.img}.jpg`
 const hasFile = (f) => existsSync(path.join(ROOT, 'src/assets/cases', f))
 const longOk = (c) => hasFile(`${c.img}-long.jpg`) && readFileSync(path.join(ROOT, 'src/assets/cases', `${c.img}-long.jpg`)).length > 80000   // короткие файлы = пустой низ страницы (анимации не успели)
@@ -407,6 +414,7 @@ ${c.metrics?.length ? `<div class="cs-nums rv" style="margin-top:50px">${c.metri
   <p style="margin-top:30px"><a class="btn btn-ghost" href="${c.url}" target="_blank" rel="${'nofollow noopener'}" data-goal="case_open">Открыть ${live ? 'сайт' : 'проект'} ↗</a></p></div>
   <div class="rv"><h2>Что сделали</h2><ol>${c.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ol></div>
 </div></section>
+${c.tech?.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="cs-tech rv"><div class="cs-tech-h"><div class="px-k">Под капотом</div><h2>Что сделали <em>технически</em></h2>${caseSvc(c).length ? `<p>Подробнее об услугах: ${caseSvc(c).map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>` : ''}</div><ul>${c.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div></section>` : ''}
 ${REV_BLOCK(REVIEWS.filter((r) => r.case === c.slug))}
 ${longOk(c) ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="bf cs-long rv"><img src="/assets/cases/${c.img}-long.jpg" alt="${esc(c.name)} — страница целиком" width="720" height="1800" loading="lazy"></div><p class="cs-long-n">Наведите на снимок — страница прокрутится</p></div></section>` : ''}
 <section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
@@ -450,7 +458,8 @@ const SVC = (existsSync(SDIR) ? readdirSync(SDIR).filter((f) => f.endsWith('.md'
   const img = existsSync(imgF) ? `/assets/services/${slug}.jpg?v=${createHash('md5').update(readFileSync(imgF)).digest('hex').slice(0, 8)}` : ''
   const toc = [...main.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
   return { ...meta, slug, main, faq, img, toc, related: (meta.related || '').split(',').map((x) => x.trim()).filter(Boolean), chars: plain(body).length }
-}).filter((p) => p.draft !== 'true' && !SERVICES.some((s) => s.slug === p.slug))
+}).filter((p) => p.draft !== 'true')   // 05.12: md есть и для старых услуг — тогда страница собирается из md, адрес прежний
+const SVC_NEW = SVC.filter((p) => !SERVICES.some((x) => x.slug === p.slug))   // новые адреса (старые slug уже есть в SERVICES)
 // единый справочник всех услуг для хаба, подвала, «смежных» и карты сайта: [slug-или-адрес, название, коротко]
 const SVC_CARD = { bitrix: 'Разработка, поддержка, перенос, сервер', wordpress: 'Своя тема, починка, скорость, обновления', cms: 'MODX, Shop-Script, OpenCart, InSales', 'tilda-migration': 'Тот же дизайн без конструктора', 'site-migration': 'На другой хостинг без простоя', 'seo-audit': 'Находим ошибки и сами исправляем', support: 'Разовые задачи и сопровождение', backup: 'Копии вне хостинга с проверкой', 'site-security': 'Лечение от вирусов, защита от взлома' }
 const SVC_ALL = {
@@ -484,7 +493,24 @@ write('services/index.html', shell({
   <div class="svh-tools rv"><a href="/monitoring-saitov/"><b>Проверка сайта</b><span>Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта.</span></a><a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener"><b>Бот мониторинга @rebornlab_bot</b><span>Пока сайт лежит — проверяет каждые 10 минут, работающий — раз в 3 часа, сервер по IP — каждые 5 минут. Пишет в Telegram.</span></a><a href="/hosting/"><b>Мониторинг хостингов</b><span>Какой хостинг сейчас не работает: панели, DNS и сайты клиентов.</span></a></div></div></section>
   <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Опишите задачу — <em>ответим письменно</em></h2>${leadForm('f-svc', 'Отправить заявку', true)}</div></div></section>`,
 }))
-const SVC_GROUP_NAME = { dev: 'Сайты и движки', infra: 'Перенос и серверы', support: 'Поддержка и защита', seo: 'Поиск' }
+// 05.12 (Ник: «редизайн — до кейсов пустыри, сделай круто»): шторка «было ↔ стало» в первом экране — front matter ba: sosny,teadaze (кейсы с полем before)
+const svcBA = (p) => { const cs = (p.ba || '').split(',').map((x) => CASES.find((c) => c.slug === x.trim() && c.before)).filter(Boolean); if (!cs.length) return ''
+  const live = CASES.filter((c) => c.redesign && c.type !== 'concept').length
+  return `<div class="sba-r"><div class="sba" data-ba>${cs.map((c, i) => `<div class="sba-pane"${i ? ' hidden' : ''} data-pane="${i}"><div class="sba-bar"><i></i><i></i><i></i><span class="sba-url" data-u0="${esc(c.before.domain)}" data-u1="${esc(c.domain)}">${esc(c.before.domain)}</span></div><div class="sba-view" style="--x:50%"><img class="sba-after" src="/assets/cases/${c.img}.jpg" alt="${esc(c.name)} — после редизайна" width="1440" height="900"${i ? ' loading="lazy"' : ''}><div class="sba-before"><img src="/assets/cases/${c.before.img}.jpg" alt="${esc(c.name)} — как было" width="1440" height="900"${i ? ' loading="lazy"' : ''}></div><div class="sba-h" aria-hidden="true"><span>‹ ›</span></div><b class="sba-lb l">Было</b><b class="sba-lb r">Стало</b></div></div>`).join('')}
+  <div class="sba-tabs">${cs.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${i}">${esc(c.name)}</button>`).join('')}<a href="/cases/${cs[0].slug}/" data-case-link>Смотреть кейс →</a></div></div>
+  <div class="sba-facts"><div><b>${live}</b><span>живых сайтов в кейсах — редизайн</span></div><div><b>2–3 ч</b><span>до первого демо на ваших материалах</span></div><div><b>301</b><span>для каждого адреса, который меняется</span></div></div></div>
+  <script>(function(){var r=document.querySelector('[data-ba]');if(!r)return;var cs=${JSON.stringify(cs.map((c) => '/cases/' + c.slug + '/'))};
+  function bind(v){var u=v.parentNode.querySelector('.sba-url'),drag=false;function set(x){var b=v.getBoundingClientRect();var p=Math.max(0,Math.min(100,(x-b.left)/b.width*100));v.style.setProperty('--x',p+'%');u.textContent=p<50?u.dataset.u1:u.dataset.u0}
+  v.addEventListener('pointerdown',function(e){drag=true;v.setPointerCapture(e.pointerId);set(e.clientX)});v.addEventListener('pointermove',function(e){if(drag)set(e.clientX)});v.addEventListener('pointerup',function(){drag=false});
+  var t0=null;function sweep(ts){if(drag)return;if(!t0)t0=ts;var k=(ts-t0)/2600;if(k>1){v.style.setProperty('--x','50%');return}var p=50+40*Math.sin(k*Math.PI*2)*(1-k*.3);v.style.setProperty('--x',p+'%');requestAnimationFrame(sweep)}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();t0=null;setTimeout(function(){requestAnimationFrame(sweep)},500)}});io.observe(v)}}
+  r.querySelectorAll('.sba-view').forEach(bind);
+  r.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){var i=+b.dataset.tab;r.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=+p.dataset.pane!==i});r.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});r.querySelector('[data-case-link]').href=cs[i]}});})();</script>` }
+const SVC_GROUP_NAME = { dev: 'Сайты и движки', infra: 'Перенос и серверы', support: 'Поддержка и защита', seo: 'Поиск', auto: 'Автоматизация и AI' }
+// 05.12: ролик на странице услуги — front matter video: <имя> → /assets/video/<имя>.mp4 + -poster.jpg; video_marks: 0:Подпись|6.5:Подпись… (перемотка)
+const svcReel = (p) => { if (!p.video || !existsSync(path.join(ROOT, 'src/assets/video', p.video + '.mp4'))) return ''; const marks = (p.video_marks || '').split('|').map((x) => { const i = x.indexOf(':'); return i > 0 ? [x.slice(0, i), x.slice(i + 1)] : null }).filter(Boolean)
+  return `<section class="sec reel-sec" id="reel" aria-labelledby="reel-h" style="padding-top:10px"><div class="wrap reel-wrap"><div class="reel-txt"><div class="px-k">${esc(p.video_k || 'Ролик за полминуты')}</div><h2 id="reel-h">${esc(p.video_h || p.crumb || p.title).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</h2>${marks.length ? `<p class="sub">Нажмите на пункт — ролик перемотается к нему.</p><ol class="reel-list">${marks.map(([t, x], i) => `<li><button type="button" data-t="${esc(t)}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(x.trim())}</button></li>`).join('')}</ol>` : ''}</div>
+  <div class="reel-phone"><video class="reel-v" muted loop playsinline preload="none" poster="/assets/video/${p.video}-poster.jpg" aria-label="${esc(p.video_h || p.crumb || p.title).replace(/\*/g, '')}" data-src="/assets/video/${p.video}.mp4"></video><button type="button" class="reel-snd" aria-label="Включить звук">🔈 Со звуком</button><div class="reel-prog"><i></i></div></div></div></section>` }
 for (const p of SVC) {
   const rel = p.related.filter((k) => SVC_ALL[k] && k !== p.slug)
   const h1 = p.h1 ? esc(p.h1).replace(/\*([^*]+)\*/g, '<em>$1</em>') : esc(p.title)
@@ -494,14 +520,15 @@ for (const p of SVC) {
     jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, `/services/${p.slug}/`]]),
       { '@context': 'https://schema.org', '@type': 'Service', name: p.crumb || p.title, description: p.description, serviceType: p.crumb || p.title, areaServed: 'RU', url: `${SITE.url}/services/${p.slug}/`, provider: { '@type': 'Organization', name: 'REBORN LAB', url: SITE.url }, ...(p.img ? { image: SITE.url + p.img.split('?')[0] } : {}) },
       ...(p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }] : [])],
-    body: `<article><div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(SVC_GROUP_NAME[p.group] || 'Услуги')} · ${Math.max(3, Math.round(p.chars / 1100))} мин чтения</div><h1 style="max-width:22ch">${h1}</h1><p class="sub">${esc(p.lead || p.description)}</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a><a class="btn" href="/services/">Все услуги</a></p>${p.img ? `<img src="${p.img}" alt="${esc(p.crumb || p.title)}" width="1200" height="675" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:26px">` : ''}</div>
+    body: `<article><div class="wrap page-hd${p.ba ? ' sba-hero' : ''}">${p.ba ? '<div class="sba-l">' : ''}${crumbs([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(SVC_GROUP_NAME[p.group] || 'Услуги')} · ${Math.max(3, Math.round(p.chars / 1100))} мин чтения</div><h1 style="max-width:22ch">${h1}</h1><p class="sub">${esc(p.lead || p.description)}</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>${p.cta_url ? `<a class="btn" href="${p.cta_url}">${esc(p.cta_text || 'Подробнее')}</a>` : ''}<a class="btn" href="/services/">Все услуги</a></p>${p.ba ? '</div>' + svcBA(p) : ''}${p.img && !svcReel(p) && !p.ba ? `<img src="${p.img}" alt="${esc(p.crumb || p.title)}" width="1200" height="675" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:26px">` : ''}</div>${svcReel(p)}
     <div class="wrap"><div class="prose">${p.toc.length > 2 ? `<nav class="svc-toc" aria-label="Содержание"><b>Содержание</b><ol>${p.toc.map((t) => `<li><a href="#${slugify(t)}">${esc(t.replace(/\*/g, ''))}</a></li>`).join('')}${p.faq.length ? '<li><a href="#voprosy">Частые вопросы</a></li>' : ''}</ol></nav>` : ''}${md(p.main)}
-    ${p.faq.length ? `<h2 id="voprosy">Частые вопросы</h2><div class="svc-faq">${p.faq.map(([q, a]) => `<section><h3>${esc(q)}</h3>${md(a)}</section>`).join('')}</div>` : ''}</div></div></article>
+    ${p.cases ? `</div></div><section class="px-sec" style="padding:30px 0 10px"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры</div><h2>Как было — <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => (p.cases === 'redesign' ? c.redesign : c.type === p.cases) && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section><div class="wrap"><div class="prose">` : ''}${p.faq.length ? `<h2 id="voprosy">Частые вопросы</h2><div class="svc-faq">${p.faq.map(([q, a]) => `<section><h3>${esc(q)}</h3>${md(a)}</section>`).join('')}</div>` : ''}</div></div></article>
     ${rel.length ? `<section class="sec" style="padding-top:20px"><div class="wrap"><div class="kicker rv" style="margin-bottom:14px">Смежные услуги</div><div class="svh-l svh-rel rv">${rel.map(svLink).join('')}</div></div></section>` : ''}
     <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Расскажите, <em>что случилось</em></h2><p class="sub" style="margin:-6px 0 18px">Адрес сайта или сервера и пара слов о задаче — этого достаточно, чтобы начать.</p>${leadForm('f-' + p.slug, 'Отправить заявку', true)}</div></div></section>`,
   }))
 }
 for (const s of SERVICES) {
+  if (SVC.some((p) => p.slug === s.slug)) continue   // 05.12: переписана статьёй в content/services/
   const proofs = []   // 05.11: проекты не показываем
   const x = SERVICE_SEO[s.slug] || {}
   const faq = [...(x.faq || []), ...s.faq]
@@ -747,7 +774,7 @@ const HOSTING_PAGES = existsSync(path.join(ROOT, 'hosting')) ? readdirSync(path.
 const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыто для индексации (страница собирается в ~/WebstormProjects/wb-dossier)
   ['/cases/', today, '0.9'], ...CASES.map((c) => [`/cases/${c.slug}/`, today, '0.7']), ['/instrumenty/', today, '0.6'],
   ['/journal/', POSTS[0]?.date || today, '0.8'], ['/about/', today, '0.5'], ['/contact/', today, '0.6'], ['/beget/', today, '0.9'], ['/beget/server/', today, '0.8'], ['/beget/vosstanovit/', today, '0.8'], ['/beget/voprosy/', today, '0.8'], ['/vosstanovlenie-sajta/', today, '0.8'], ['/monitoring-saitov/', today, '0.9'], ['/servery/', today, '0.9'], ['/hosting/', today, '0.8'], ...HOSTING_PAGES.map((h) => [`/hosting/${h}/`, today, '0.7']), ['/beget/pravila/', today, '0.4'], ['/oferta/', today, '0.3'],
-  ['/services/', today, '0.9'], ...SERVICES.map((s) => [`/services/${s.slug}/`, today, '0.8']), ...SVC.map((p) => [`/services/${p.slug}/`, p.updated || today, '0.8']), ['/karta-sajta/', today, '0.3'], ...POSTS.map((p) => [`/journal/${p.slug}/`, p.updated || p.date, '0.7'])]
+  ['/services/', today, '0.9'], ...SERVICES.map((s) => [`/services/${s.slug}/`, today, '0.8']), ...SVC_NEW.map((p) => [`/services/${p.slug}/`, p.updated || today, '0.8']), ['/karta-sajta/', today, '0.3'], ...POSTS.map((p) => [`/journal/${p.slug}/`, p.updated || p.date, '0.7'])]
 // 09.11 (Ник): поиск по всему сайту — индекс /search.json (страницы, услуги, статьи, вопросы); noindex и закрытое сюда не попадает
 {
   const strip = (s) => String(s || '').replace(/\s+/g, ' ').trim()
@@ -762,7 +789,7 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1] || h; return { t: 'Мониторинг ' + n, u: `/hosting/${h}/`, d: `Работает ли ${n} сейчас: панель, DNS, сайты клиентов — проверка без VPN`, k: 'Хостинги' } }),
     { t: 'Восстановление сайта: тарифы и сроки', u: '/vosstanovlenie-sajta/', d: 'Вернём сайт после сбоя хостинга · демо за 2–3 часа', k: 'Услуги' },
     { t: 'Все услуги', u: '/services/', d: 'Битрикс, WordPress, перенос, серверы, поддержка, SEO', k: 'Услуги' },
-    ...SVC.map((p) => ({ t: p.crumb || p.title, u: `/services/${p.slug}/`, d: p.description, k: 'Услуги' })),
+    ...SVC_NEW.map((p) => ({ t: p.crumb || p.title, u: `/services/${p.slug}/`, d: p.description, k: 'Услуги' })),
     { t: 'Карта сайта', u: '/karta-sajta/', d: 'Все страницы сайта списком', k: 'Страница' },
     { t: 'Кейсы', u: '/cases/', d: 'Проекты студии со ссылками на живые сайты', k: 'Страница' },
     ...CASES.map((c) => ({ t: c.name + ' — ' + c.title, u: `/cases/${c.slug}/`, d: c.lead, k: 'Кейсы' })),
@@ -792,7 +819,7 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d, pr]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${d}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`)
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /demo/\n\n# AI-поисковики приветствуются (GEO)\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: YandexBot\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>REBORN LAB — Журнал</title><link>${SITE.url}/journal/</link><description>AI, автоматизация, сайты, SEO и GEO — практические разборы.</description><language>ru</language>\n${POSTS.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE.url}/journal/${p.slug}/</link><guid>${SITE.url}/journal/${p.slug}/</guid><pubDate>${new Date(p.time ? isoDT(p) : p.date + 'T09:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`)
-write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите задачу — соберём решение: сайты, веб-сервисы, AI-ассистенты и агенты, автоматизация, SEO/GEO, дизайн.\n\n## Услуги\n${SERVICES.map((s) => `- [${s.seoTitle}](${SITE.url}/services/${s.slug}/): ${s.lead}`).join('\n')}\n${SVC.map((p) => `- [${p.title}](${SITE.url}/services/${p.slug}/): ${p.description}`).join('\n')}\n\n## Журнал\n${POSTS.map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}/): ${p.description}`).join('\n')}\n\n## Контакт\n- Telegram: https://t.me/${SITE.telegram}\n`)
+write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите задачу — соберём решение: сайты, веб-сервисы, AI-ассистенты и агенты, автоматизация, SEO/GEO, дизайн.\n\n## Услуги\n${SERVICES.map((s) => `- [${s.seoTitle}](${SITE.url}/services/${s.slug}/): ${s.lead}`).join('\n')}\n${SVC_NEW.map((p) => `- [${p.title}](${SITE.url}/services/${p.slug}/): ${p.description}`).join('\n')}\n\n## Журнал\n${POSTS.map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}/): ${p.description}`).join('\n')}\n\n## Контакт\n- Telegram: https://t.me/${SITE.telegram}\n`)
 {
   const home = readFileSync(path.join(OUT, 'index.html'), 'utf8')
   const foot = home.match(/<footer class="ftr">[\s\S]*?<\/footer>/)[0]

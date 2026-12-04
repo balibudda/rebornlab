@@ -7,6 +7,10 @@ lead: Не каждый сайт стоит переписывать на мод
 crumb: Другие CMS
 group: dev
 related: bitrix, wordpress, tilda-migration, site-migration
+video: svc-cms
+video_k: Ролик · 30 секунд
+video_h: Любой движок *за полминуты*
+video_marks: 4:MODX, Shop-Script, OpenCart, InSales|10:638 товаров вернули|14.4:MODX без базы данных|19.4:Как решаем
 ---
 
 > **Коротко.** Мы работали с MODX, OpenCart, Webasyst Shop-Script и InSales не на демо, а на живых сайтах клиентов. Обычно владельцу привычна своя админка, и менять её незачем. Чиним, переносим, восстанавливаем и делаем новую тему поверх того движка, который уже есть.

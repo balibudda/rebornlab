@@ -1094,3 +1094,34 @@ article .page-hd h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: n
   .prose .tbl table { min-width: 560px; }
   .prose pre { overflow-x: auto; }
 }
+/* 05.12: первый экран «было ↔ стало» (страница редизайна) */
+.sba-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+.sba-hero h1 { font-size: clamp(36px, 4.2vw, 62px) !important; }
+.sba { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 30px 80px -30px rgba(0,0,0,.45); }
+.sba-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.sba-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.sba-url { margin-left: 10px; font: 12.5px/1 var(--mono); color: var(--muted); background: var(--bg, transparent); border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; transition: color .2s; }
+.sba-view { position: relative; aspect-ratio: 16 / 10; cursor: ew-resize; user-select: none; touch-action: pan-y; }
+.sba-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+.sba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.sba-h { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--acc); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.sba-h span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: var(--acc); color: #111; display: grid; place-items: center; font-weight: 700; font-size: 15px; letter-spacing: -1px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.sba-lb { position: absolute; top: 12px; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 8px; background: rgba(10,11,13,.72); color: #edebe6; }
+.sba-lb.l { left: 12px; } .sba-lb.r { right: 12px; background: var(--acc); color: #111; }
+.sba-tabs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--line); }
+.sba-tabs button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.sba-tabs button.on { border-color: var(--acc); color: var(--text); }
+.sba-tabs a { margin-left: auto; font-size: 14px; color: var(--text); }
+.sba-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.sba-facts div { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.sba-facts b { display: block; font-size: 28px; line-height: 1; } .sba-facts span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 980px) { .sba-hero { grid-template-columns: 1fr; gap: 26px; } }
+@media (max-width: 520px) { .sba-facts { grid-template-columns: 1fr 1fr 1fr; gap: 6px; } .sba-facts div { padding: 10px; } .sba-facts b { font-size: 20px; } .sba-facts span { font-size: 11.5px; } .sba-tabs a { margin-left: 0; } }
+/* 05.12: блок «Что сделали технически» на странице кейса */
+.cs-tech { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; padding: 34px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+.cs-tech-h h2 { margin: 8px 0 12px; } .cs-tech-h p { color: var(--muted); font-size: 15px; line-height: 1.6; } .cs-tech-h a { color: var(--text); }
+.cs-tech ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cs-tech li { position: relative; padding: 0 0 12px 30px; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.cs-tech li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cs-tech li::before { content: ''; position: absolute; left: 0; top: 7px; width: 14px; height: 8px; border-left: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: rotate(-45deg); }
+@media (max-width: 860px) { .cs-tech { grid-template-columns: 1fr; gap: 18px; padding: 22px; } }

@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<!-- 05.12.2026 Ролики услуг (Битрикс, WordPress, Тильда, CMS): node drafts/svc-reels/render.mjs [имя]. Сцены — scenes.mjs, звук — sound.py. Только реальные цифры. -->
+<style>
+@font-face{font-family:Onest;font-weight:100 900;src:url(../../src/assets/fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;src:url(../../src/assets/fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:Corm;font-style:italic;font-weight:300 700;src:url(../../src/assets/fonts/cormorant-italic-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:Corm;font-style:italic;font-weight:300 700;src:url(../../src/assets/fonts/cormorant-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0a0b0d}
+body{font-family:Onest,-apple-system,Arial,sans-serif;color:#edebe6;position:relative}
+#bg{position:absolute;inset:0;background-image:linear-gradient(rgba(237,235,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,235,230,.045) 1px,transparent 1px);background-size:48px 48px}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#g1{width:520px;height:520px;background:#c6f24e;opacity:.16}#g2{width:600px;height:600px;background:#3b5bdb;opacity:.18}
+#top{position:absolute;left:44px;right:44px;top:44px;display:flex;justify-content:space-between;font:600 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em}
+#top b{color:#edebe6}#top b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#c6f24e;margin-right:10px;vertical-align:1px}#top span{color:#8d8b85;font-weight:400}
+#line{position:absolute;left:44px;right:44px;top:74px;height:2px;background:rgba(237,235,230,.12)}#line i{display:block;height:2px;background:#c6f24e;width:0}
+#stage{position:absolute;left:56px;right:56px;top:150px;bottom:110px;display:flex;flex-direction:column;justify-content:center}
+.k{font:600 17px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#c6f24e;margin-bottom:26px}
+.h{font-weight:750;font-size:64px;line-height:1.04;letter-spacing:-.02em}
+.h em{font-family:Corm,serif;font-style:italic;font-weight:600;color:#c6f24e;font-size:1.12em;letter-spacing:0}
+.big .h{font-size:84px}
+.sub{margin-top:26px;font-size:26px;line-height:1.4;color:#a9a7a0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.card{background:#15171a;border:1px solid rgba(237,235,230,.1);border-radius:20px;padding:24px 22px;min-height:170px}
+.card .i{font-size:40px;line-height:1}.card b{display:block;margin-top:16px;font-size:25px;line-height:1.22;font-weight:650}.card s{display:block;text-decoration:none;margin-top:8px;font-size:19px;color:#8d8b85;line-height:1.35}
+.num{font-weight:800;font-size:150px;line-height:.95;letter-spacing:-.04em;color:#c6f24e;margin-top:20px}
+.num small{font-size:56px;color:#edebe6;letter-spacing:-.02em;margin-left:10px}
+.cap{margin-top:22px;font-size:30px;line-height:1.3;color:#edebe6}.cap span{color:#8d8b85}
+.bars{margin-top:44px;display:grid;gap:26px}.bar .l{display:flex;justify-content:space-between;font-size:24px;color:#a9a7a0;margin-bottom:10px}.bar .l b{color:#edebe6;font-size:34px}
+.bar .t{height:34px;border-radius:10px;background:rgba(237,235,230,.08);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:10px;background:#e8735a}.bar.ok .t i{background:#c6f24e}.bar.ok .l b{color:#c6f24e}
+.term{margin-top:36px;background:#060708;border:1px solid rgba(237,235,230,.12);border-radius:18px;padding:26px 24px;font:22px/1.65 ui-monospace,Menlo,monospace;color:#c6f24e;white-space:pre-wrap;word-break:break-all;min-height:300px}
+.term .d{display:flex;gap:8px;margin-bottom:16px}.term .d i{width:12px;height:12px;border-radius:50%;background:#33363b}
+.term .c{color:#77756f}.term .r{color:#e8735a}.term .w{color:#edebe6}
+.cur{display:inline-block;width:12px;height:24px;background:#c6f24e;vertical-align:-4px}
+.list{margin-top:40px;display:grid;gap:18px}.li{display:flex;gap:18px;align-items:flex-start;font-size:29px;line-height:1.3}
+.li .ck{flex:0 0 44px;height:44px;border-radius:12px;border:2px solid #c6f24e;display:grid;place-items:center;color:#0a0b0d;font-weight:800;font-size:26px}
+.li.on .ck{background:#c6f24e}.li.warn .ck{border-color:#f0b44c}.li.warn.on .ck{background:#f0b44c}
+.end{align-items:center;text-align:center}
+.ring{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:2px solid rgba(198,242,78,.55)}
+.url{margin-top:34px;display:inline-block;font:600 25px/1 ui-monospace,Menlo,monospace;color:#0a0b0d;background:#c6f24e;padding:16px 22px;border-radius:14px}
+</style></head><body>
+<div id="bg"></div><div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+<div id="top"><b>REBORN LAB</b><span>rebornlab.ru</span></div><div id="line"><i></i></div>
+<div id="stage"></div>
+<script>window.SCENES=[{"type":"title","d":4,"big":true,"k":"Любой движок","lines":["MODX, Shop-Script,","<em>OpenCart,</em>","InSales"]},{"type":"cards","d":6,"k":"Что уже делали","h":"Каждый движок — свой случай","step":0.45,"items":[["🧩","MODX","сайт собран без базы — из кэша страниц"],["🌿","Shop-Script","638 товаров из 703 снимков архива"],["🛒","OpenCart","старый магазин поднят на нужном PHP"],["🍵","InSales","своя тема: 493 страницы"]]},{"type":"stat","d":4.4,"k":"Кейс · Свой мир цветов","h":"Магазин пропал вместе с хостингом — вернули","num":638,"cap":"товаров в 43 разделах · <span>владелица ведёт сама</span>"},{"type":"term","d":5,"k":"MODX без базы данных","h":"Страницы лежат в кэше","cps":48,"lines":["$ ls core/cache/resource/web/resources/","1.cache.php  2.cache.php  7.cache.php …","# достаём тексты и блоки","# собираем на чистом MODX 3"]},{"type":"list","d":4.8,"k":"Как решаем","h":"Без переписывания с нуля","step":0.45,"items":["Оставляем привычную админку","Старый движок — на подходящем PHP","Адреса и SEO сохраняем","!Joomla, Drupal — смотрим по задаче"]},{"type":"end","d":3.8,"h":"Посмотрим <em>ваш</em> движок","url":"rebornlab.ru/services/cms"}]</script><script>
+const SC = window.SCENES || []
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3)
+const clamp = (x) => Math.max(0, Math.min(1, x))
+const TOTAL = SC.reduce((a, s) => a + s.d, 0)
+function inout(lt, d, delay = 0) { const a = ease((lt - delay) / .45); const b = 1 - ease((lt - (d - .35)) / .35); return Math.min(a, b) }
+function appear(lt, d, delay) { const v = inout(lt, d, delay); return `opacity:${v};transform:translateY(${(1 - v) * 36}px)` }
+const R = {
+  title(s, lt) { return `<div class="${s.big ? 'big' : ''}">${s.k ? `<div class="k" style="${appear(lt, s.d, 0)}">${s.k}</div>` : ''}${s.lines.map((l, i) => `<div class="h" style="${appear(lt, s.d, .15 + i * .22)}">${l}</div>`).join('')}${s.sub ? `<div class="sub" style="${appear(lt, s.d, .3 + s.lines.length * .22)}">${s.sub}</div>` : ''}</div>` },
+  cards(s, lt) { return `<div class="k" style="${appear(lt, s.d, 0)}">${s.k}</div><div class="h" style="font-size:54px;${appear(lt, s.d, .12)}">${s.h}</div><div class="cards">${s.items.map((c, i) => { const v = inout(lt, s.d, .6 + i * s.step); return `<div class="card" style="opacity:${v};transform:scale(${.85 + .15 * v}) translateY(${(1 - v) * 30}px)"><div class="i">${c[0]}</div><b>${c[1]}</b>${c[2] ? `<s>${c[2]}</s>` : ''}</div>` }).join('')}</div>` },
+  stat(s, lt) { const p = ease((lt - .5) / 1.3); const n = s.num != null ? Math.round(s.num * p).toLocaleString('ru-RU').replace(/,/g, ' ') : s.big; return `<div class="k" style="${appear(lt, s.d, 0)}">${s.k}</div><div class="h" style="font-size:50px;${appear(lt, s.d, .12)}">${s.h}</div><div class="num" style="${appear(lt, s.d, .35)}">${n}${s.unit ? `<small>${s.unit}</small>` : ''}</div><div class="cap" style="${appear(lt, s.d, 1.6)}">${s.cap}</div>` },
+  bars(s, lt) { const p = ease((lt - 1.1) / 1.4); return `<div class="k" style="${appear(lt, s.d, 0)}">${s.k}</div><div class="h" style="font-size:54px;${appear(lt, s.d, .12)}">${s.h}</div><div class="bars"><div class="bar" style="${appear(lt, s.d, .45)}"><div class="l"><span>${s.a[0]}</span><b>${s.a[1]}</b></div><div class="t"><i style="width:100%"></i></div></div><div class="bar ok" style="${appear(lt, s.d, .8)}"><div class="l"><span>${s.b[0]}</span><b>${s.b[1]}</b></div><div class="t"><i style="width:${100 - (100 - s.ratio) * p}%"></i></div></div></div>${s.cap ? `<div class="cap" style="margin-top:40px;${appear(lt, s.d, 2.6)}">${s.cap}</div>` : ''}` },
+  term(s, lt) { const full = s.lines.join('\n'); const cps = s.cps || 34; const n = Math.max(0, Math.floor((lt - .7) * cps)); let shown = full.slice(0, n); const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); const colored = esc(shown).split('\n').map((l) => /^#/.test(l) ? `<span class="c">${l}</span>` : /^!/.test(l) ? `<span class="r">${l.slice(1)}</span>` : /^\$/.test(l) ? l : `<span class="w">${l}</span>`).join('\n'); const blink = Math.floor(lt * 2.5) % 2 ? '<span class="cur"></span>' : ''; return `<div class="k" style="${appear(lt, s.d, 0)}">${s.k}</div><div class="h" style="font-size:52px;${appear(lt, s.d, .12)}">${s.h}</div><div class="term" style="${appear(lt, s.d, .4)}"><div class="d"><i></i><i></i><i></i></div>${colored}${blink}</div>` },
+  list(s, lt) { return `<div class="k" style="${appear(lt, s.d, 0)}">${s.k}</div><div class="h" style="font-size:54px;${appear(lt, s.d, .12)}">${s.h}</div><div class="list">${s.items.map((it, i) => { const t0 = .7 + i * s.step; const on = lt > t0 + .35; const warn = it.startsWith('!'); return `<div class="li${on ? ' on' : ''}${warn ? ' warn' : ''}" style="${appear(lt, s.d, t0)}"><div class="ck">${on ? (warn ? '!' : '✓') : ''}</div><div>${warn ? it.slice(1) : it}</div></div>` }).join('')}</div>` },
+  end(s, lt) { const r = .9 + .08 * Math.sin(lt * 3.2); const v = ease(lt / .6); return `<div class="ring" style="transform:scale(${r * v});opacity:${v}"></div><div class="end" style="display:flex;flex-direction:column;position:relative"><div class="h" style="font-size:66px;${appear(lt, s.d + 5, .1)}">${s.h}</div>${s.sub ? `<div class="sub" style="${appear(lt, s.d + 5, .5)}">${s.sub}</div>` : ''}<div style="${appear(lt, s.d + 5, .9)}"><span class="url">${s.url}</span></div></div>` },
+}
+window.render = function (t) {
+  let acc = 0, i = 0; while (i < SC.length - 1 && t >= acc + SC[i].d) { acc += SC[i].d; i++ }
+  const s = SC[i], lt = t - acc
+  document.getElementById('stage').innerHTML = R[s.type](s, lt)
+  document.getElementById('stage').className = s.type === 'end' ? 'end' : ''
+  document.querySelector('#line i').style.width = (t / TOTAL * 100) + '%'
+  const g1 = document.getElementById('g1'), g2 = document.getElementById('g2')
+  g1.style.left = (-160 + 120 * Math.sin(t * .35)) + 'px'; g1.style.top = (60 + 200 * Math.cos(t * .27)) + 'px'
+  g2.style.left = (300 + 140 * Math.cos(t * .3)) + 'px'; g2.style.top = (760 + 160 * Math.sin(t * .23)) + 'px'
+}
+// события для звука: смена сцены, карточки, клавиши, цифры, галочки
+window.events = function () {
+  const ev = []; let acc = 0
+  for (const s of SC) {
+    ev.push({ t: acc, k: 'whoosh' })
+    if (s.type === 'cards') s.items.forEach((_, i) => ev.push({ t: acc + .6 + i * s.step, k: 'pop' }))
+    if (s.type === 'list') s.items.forEach((_, i) => ev.push({ t: acc + .7 + i * s.step + .35, k: 'tick' }))
+    if (s.type === 'stat') ev.push({ t: acc + 1.8, k: 'ding' })
+    if (s.type === 'bars') ev.push({ t: acc + 2.5, k: 'ding' })
+    if (s.type === 'term') { const n = s.lines.join('\n').length, cps = s.cps || 34; for (let c = 0; c < n; c += 2) { const tt = acc + .7 + c / cps; if (tt < acc + s.d - .4) ev.push({ t: tt, k: 'key' }) } }
+    if (s.type === 'end') ev.push({ t: acc + .2, k: 'ding' })
+    acc += s.d
+  }
+  return { total: acc, ev }
+}
+</script></body></html>
