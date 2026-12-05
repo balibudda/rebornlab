@@ -184,7 +184,7 @@ ${body}
   </div>
   <div class="ftr2-b"><span>© ${new Date().getFullYear()} REBORN LAB</span><span class="ftr-legal"><a href="/privacy/">Политика конфиденциальности</a><a href="/consent/">Согласие на обработку данных</a><a href="/beget/pravila/">Правила мониторинга</a>${HAS_SELLER ? '<a href="/oferta/">Оферта</a>' : ''}</span></div>
 </div></div><div class="wrap ftr-sh" data-pageshare><b>Поделиться страницей</b><a class="btn-sh" data-sh="tg" target="_blank" rel="noopener">Telegram</a><a class="btn-sh" data-sh="vk" target="_blank" rel="noopener">ВКонтакте</a><a class="btn-sh" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn-sh" data-sh="ok" target="_blank" rel="noopener">Одноклассники</a><button type="button" class="btn-sh" data-sh="copy">Скопировать ссылку</button></div></footer>
-<div class="cookie" id="cookie" hidden><p>Сайт использует cookie и Яндекс Метрику (включая Вебвизор) для статистики посещаемости. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее: в <a href="/privacy/">политике конфиденциальности</a>.</p><button type="button" class="btn btn-acc" id="cookie-ok">Понятно</button></div>
+<div class="cookie" id="cookie" hidden><p>Используем cookie и Яндекс Метрику (с Вебвизором) для статистики. Оставаясь на сайте, вы соглашаетесь. <a href="/privacy/">Подробнее</a></p><button type="button" class="btn btn-acc" id="cookie-ok">Понятно</button></div>
 <script src="/assets/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`
