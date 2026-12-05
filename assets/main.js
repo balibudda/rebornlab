@@ -172,48 +172,136 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
   }).catch(function () {});
 })();
 
+/*SEARCH-CORE:START*/
+// 05.12 (Ник: «умный поиск… прогони как можно сильней»): раскладка (зрз → php), опечатки, латиница, синонимы, начало слова, полный текст (search-x.json)
+var RLS = (function () {
+  var EN = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`", RU = 'йцукенгшщзхъфывапролджэячсмитьбюё';
+  function swap(s) { var lat = /[a-z]/.test(s), a = lat ? EN : RU, b = lat ? RU : EN, o = ''; for (var i = 0; i < s.length; i++) { var j = a.indexOf(s[i]); o += j >= 0 ? b[j] : s[i]; } return o.replace(/ё/g, 'е'); }
+  var TR = [['shch', 'щ'], ['sch', 'щ'], ['yo', 'е'], ['zh', 'ж'], ['kh', 'х'], ['ts', 'ц'], ['ch', 'ч'], ['sh', 'ш'], ['yu', 'ю'], ['ya', 'я'], ['iy', 'ий'], ['yy', 'ый'], ['a', 'а'], ['b', 'б'], ['v', 'в'], ['g', 'г'], ['d', 'д'], ['e', 'е'], ['z', 'з'], ['i', 'и'], ['j', 'й'], ['y', 'ы'], ['k', 'к'], ['l', 'л'], ['m', 'м'], ['n', 'н'], ['o', 'о'], ['p', 'п'], ['r', 'р'], ['s', 'с'], ['t', 'т'], ['u', 'у'], ['f', 'ф'], ['h', 'х'], ['c', 'к'], ['w', 'в'], ['x', 'кс'], ['q', 'к']];
+  function translit(s) { var o = '', i = 0; while (i < s.length) { var ok = 0; for (var k = 0; k < TR.length; k++) if (s.substr(i, TR[k][0].length) === TR[k][0]) { o += TR[k][1]; i += TR[k][0].length; ok = 1; break; } if (!ok) { o += s[i]; i++; } } return o; }
+  var SYN = [['php', 'пхп'], ['wordpress', 'вордпресс', 'вордпрес', 'wp', 'вп'], ['битрикс', 'bitrix', 'битрих'], ['бегет', 'beget', 'багет'], ['хостинг', 'hosting', 'хостер'], ['vps', 'впс', 'vds', 'впс', 'виртуальный сервер'], ['ssl', 'ссл', 'сертификат', 'https'], ['dns', 'днс'], ['seo', 'сео', 'продвижение', 'раскрутка'], ['cms', 'цмс', 'движок'],
+    ['ozon', 'озон'], ['wildberries', 'вайлдберриз', 'вайлдбериз', 'валберис', 'валдберис', 'вб', 'wb'], ['маркетплейс', 'маркетплейсы', 'marketplace', 'мп'], ['яндекс', 'yandex', 'ya'], ['маркет', 'market'], ['нейросеть', 'нейросети', 'ии', 'ai', 'gpt', 'чатгпт', 'chatgpt', 'искусственный интеллект'],
+    ['claude', 'клод', 'клауд'], ['юнит', 'unit'], ['экономика', 'economics', 'economy'], ['timeweb', 'таймвеб', 'тайм веб'], ['regru', 'reg', 'регру', 'рег'], ['sprinthost', 'спринтхост'], ['всплывающие', 'попап', 'popup', 'поп-ап', 'попапы'], ['reels', 'рилс', 'рилсы', 'shorts', 'шортс', 'клипы'], ['macbook', 'макбук', 'мак', 'mac'], ['programmatic', 'программатик'], ['поддержка', 'техподдержка', 'сопровождение', 'обслуживание'], ['разработчик', 'фрилансер', 'программист', 'подрядчик', 'вебмастер'], ['оплата', 'платежи', 'платеж', 'payment', 'эквайринг'], ['архив', 'archive', 'wayback', 'webarchive'], ['вайбкодинг', 'vibe', 'вайб'], ['промпт', 'промт', 'prompt', 'запрос'], ['фз', 'закон'], ['ozon', 'озон'], ['ндс', 'vat', 'налог'], ['усн', 'упрощенка', 'упрощенке'], ['gemini', 'гемини', 'джемини'], ['yandexgpt', 'яндексгпт', 'алиса'], ['telegram', 'телеграм', 'телеграмм', 'тг', 'tg'], ['modx', 'модх', 'модикс'], ['joomla', 'джумла'], ['tilda', 'тильда'], ['домен', 'domain'], ['почта', 'mail', 'email', 'емейл', 'имейл'],
+    ['копия', 'бэкап', 'бекап', 'backup', 'резервная'], ['vpn', 'впн'], ['api', 'апи'], ['сайт', 'site', 'сайты'], ['ошибка', 'error', 'ошибки'], ['лендинг', 'landing', 'одностраничник'], ['магазин', 'shop', 'интернет-магазин'], ['woocommerce', 'вукоммерс'], ['git', 'гит', 'github', 'гитхаб'],
+    ['взлом', 'взломали', 'хакеры', 'вирус', 'троян'], ['цена', 'стоимость', 'сколько стоит', 'цены', 'прайс'], ['метрика', 'metrika', 'аналитика'], ['nginx', 'нджинкс', 'энджинкс'], ['docker', 'докер'], ['node', 'нода', 'nodejs'], ['react', 'реакт'], ['next', 'nextjs'], ['python', 'питон'], ['1с', '1c']];
+  var SYNMAP = {}; SYN.forEach(function (g) { g.forEach(function (w) { SYNMAP[w] = g; SYNMAP[stem(w)] = g; }); });
+  var STOP = ' что как где когда почему зачем делать сделать мой моя мое мои ваш наш это этот эта есть ли или и в на с со к по о об от до у за из для не нет же бы то так уже ещё еще можно нужно надо мне меня я вы мы он она они если чтобы какой какая какое какие каким каком будет был была быть свой своя свое свои своих также тоже очень все весь вся его ее их там тут вот ну да про при через лучше the a an of to for and is are how what ';
+  function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/beget|багет|бегете|бегета|бегету|бегетом/g, 'бегет'); }
+  function stem(x) { if (!/[а-я]/.test(x) || x.length < 4) return x; var r = x.length > 4 ? x.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|ах|ях|ов|ев|ей|ий|ый|ой|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|а|я|о|е|ы|и|у|ю|ь|й)$/, '') : x.replace(/[аяоеыиуюьй]$/, ''); return r.length >= 3 ? r : x; }
+  function loose(x) { if (!/[а-я]/.test(x)) return x; var n = x.length >= 9 ? x.length - 3 : x.length >= 7 ? x.length - 2 : x.length; return x.slice(0, Math.max(5, n)); }   // раскрутка ↔ раскрутить, восстановить ↔ восстановление
+  var C2L = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'j', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  function c2l(x) { return x.replace(/[а-я]/g, function (c) { return C2L[c]; }); }   // как у нас пишутся адреса страниц
+  function words(s) { return norm(s).split(/[^a-zа-я0-9+#]+/).filter(Boolean); }
+  function dl(a, b, max) {   // расстояние Дамерау — Левенштейна с ранним выходом
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var p2 = null, p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var c = [i], mn = i; for (j = 1; j <= b.length; j++) { var v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1); c[j] = v; if (v < mn) mn = v; } if (mn > max) return max + 1; p2 = p; p = c; }
+    return p[b.length];
+  }
+  var idx = null;
+  function prep(data, X) {
+    var docs = data.map(function (x) { return { x: x, t: words(x.t + ' ' + (x.h || '')), tc: words(x.t).filter(function (w) { return STOP.indexOf(' ' + w + ' ') < 0; }).join(' '), d: words((x.d || '') + ' ' + (x.w || '') + ' ' + (x.k || '')), tn: norm(x.t), sl: x.u.split('?')[0].split('/').filter(Boolean).pop() ? x.u.split('?')[0].split('/').filter(Boolean).pop().split('-') : [] }; });
+    var V = {}, VT = {}; docs.forEach(function (o) { o.t.concat(o.d).forEach(function (w) { if (w.length >= 3) { V[w] = (V[w] || 0) + 1; VT[w] = 1; } }); });
+    var xv = X && X.v ? X.v.split(' ') : [], xp = X && X.p ? X.p : [], cache = {};
+    xv.forEach(function (w, i) { if (!(w in V)) V[w] = xp[i].split('.').length; }); SYN.forEach(function (g) { g.forEach(function (w) { if (w.indexOf(' ') < 0 && w.length >= 3 && !(w in V)) V[w] = 1; }); });
+    return { docs: docs, V: V, VT: VT, VL: Object.keys(V), xv: xv, xp: xp, cache: cache, hasX: !!xv.length };
+  }
+  function xdocs(I, i) { if (I.cache[i]) return I.cache[i]; var o = {}, prev = -1; I.xp[i].split('.').forEach(function (d) { prev += parseInt(d, 36) + 1; o[prev] = 1; }); return (I.cache[i] = o); }
+  function xhit(I, tk) {   // документы, в тексте которых есть слово с началом tk
+    if (!I.hasX || tk.length < 3) return null; var k = tk.slice(0, 7), lo = 0, hi = I.xv.length, o = {}, n = 0;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (I.xv[m] < k) lo = m + 1; else hi = m; }
+    for (var i = lo; i < I.xv.length && I.xv[i].indexOf(k) === 0 && n < 400; i++, n++) { var d = xdocs(I, i); for (var key in d) o[key] = 1; }
+    return o;
+  }
+  function has(arr, tk) { var exact = tk.length <= 2 || /^\d+$/.test(tk), r = 0; for (var i = 0; i < arr.length; i++) { if (exact ? arr[i] === tk : arr[i].indexOf(tk) === 0) return 1; if (!exact && tk.length >= 6 && arr[i].indexOf(tk) > 0) r = 0.8; } return r; }   // 0.8 — внутри слова: поддержка ↔ техподдержка
+  function known(I, tk) { if (I.V[tk]) return true; var k = tk.slice(0, 7); for (var i = 0; i < I.VL.length; i++) { var w = I.VL[i]; if ((w.length === 7 && w === k) || (tk.length >= 3 && w.indexOf(tk) === 0)) return true; } return false; }
+  function fuzzy(I, tk) {
+    var max = tk.length <= 3 ? 0 : tk.length <= 5 ? 1 : 2; if (!max) return [];
+    var best = [], bd = max + 1, k = tk.slice(0, 7);
+    for (var i = 0; i < I.VL.length; i++) { var w = I.VL[i], cmp = w.length === 7 && tk.length > 7 ? k : tk; if (Math.abs(w.length - cmp.length) > bd) continue; var d = dl(cmp, w, bd); if (d < bd) { bd = d; best = [w]; } else if (d === bd && d <= max) best.push(w); }
+    return bd <= max ? best.sort(function (a, b) { return I.V[b] - I.V[a]; }).slice(0, 3) : [];
+  }
+  // варианты одного слова: [{w, k: вес}]
+  function alts(I, raw) {
+    var out = [], seen = {}, fixed = null;
+    function add(w, k) { if (!w || seen[w]) return; seen[w] = 1; var st = stem(w); out.push({ w: st, k: k }); var lo = loose(st); if (lo !== st) out.push({ w: lo, k: k * 0.7 }); var g = SYNMAP[w] || SYNMAP[st]; if (g) g.forEach(function (s) { if (!seen[s]) { seen[s] = 1; s.split(' ').length === 1 && out.push({ w: stem(s), k: k * 0.9 }); } }); }
+    add(raw, 1);
+    if (raw.length >= 3 && !SYNMAP[raw]) { var np = 0; for (var sk in SYNMAP) if (sk.length > raw.length && sk.indexOf(raw) === 0 && sk.indexOf(' ') < 0 && np++ < 3) add(sk, 0.85); }   // недонабранное: вордп → вордпресс
+    if (!known(I, stem(raw)) && !SYNMAP[raw] && !SYNMAP[stem(raw)]) {
+      var sw = swap(raw); if (sw !== raw && (known(I, stem(sw)) || SYNMAP[sw])) { add(sw, 1); fixed = sw; }
+      if (!fixed && /^[a-z]+$/.test(raw)) { var tr = translit(raw); if (known(I, stem(tr))) { add(tr, 0.9); fixed = tr; } }
+      if (!fixed) { var fz = fuzzy(I, raw); if (!fz.length && sw !== raw) fz = fuzzy(I, sw); fz.forEach(function (f, i) { add(f, 0.75 - i * 0.05); }); if (fz.length) fixed = fz[0]; }
+    }
+    return { a: out, fixed: fixed };
+  }
+  var BOOST = [[/^бегет$/, '/beget/'], [/статус|мониторинг бегет|ситуаци|что с бегет|очеред/, '/beget/'], [/\bip\b|айпи|ping|пинг|работает ли сервер|сервер бегет/, '/beget/server/'], [/восстанов|вернуть сайт|пропал сайт|веб.?архив|вебархив/, '/beget/vosstanovit/'], [/бот\b|уведом|сообщит|оповещ/, 'https://t.me/rebornlab_bot']];
+  function search(data, X, rawQ) {
+    if (!idx || idx.data !== data || idx.X !== X) { idx = prep(data, X); idx.data = data; idx.X = X; }
+    var I = idx, q = norm(rawQ).trim(), layout = '';
+    if (/[a-z]/.test(q) && /[a-z,.;'\[\]`]{2,}/.test(q)) {   // вся фраза в английской раскладке: ,trfg → бекап, ghbdtn → привет
+      var sq = swap(q), wq = q.split(/\s+/), ws = sq.split(/\s+/), good = 0, bad = 0;
+      ws.forEach(function (w, i) { var c = w.replace(/[^а-я0-9]/g, ''), o = wq[i].replace(/[^a-z0-9]/g, ''); var kc = c.length > 1 && (known(I, stem(c)) || SYNMAP[c] || SYNMAP[stem(c)]), ko = o.length > 1 && (I.V[o] || SYNMAP[o]); if (kc && !ko) good++; else if (!kc && o.length > 1) bad++; });
+      if (good && good >= bad) { q = sq; layout = sq; }
+    }
+    var toks = q.replace(/[^a-zа-я0-9+#\s.-]/g, ' ').split(/[\s.\-]+/).filter(function (x, i, a) { return x.length > 1 && STOP.indexOf(' ' + x + ' ') < 0 && a.indexOf(x) === i; });
+    var multi = []; SYN.forEach(function (g) { g.forEach(function (s) { if (s.indexOf(' ') > 0 && q.indexOf(s) >= 0) multi.push(g); }); });
+    if (!toks.length) return { list: [], fixed: '' };
+    toks = [].concat.apply([], toks.map(function (t) {   // слитно набранное: вебархив → веб архив
+      if (t.length < 7 || SYNMAP[t] || SYNMAP[stem(t)]) return [t]; var st = stem(t); for (var w in I.VT) if (w.indexOf(st) === 0) return [t];
+      for (var i = 3; i <= t.length - 3; i++) { var a = t.slice(0, i), b = t.slice(i); if ((I.VT[a] || SYNMAP[a]) && (I.VT[b] || I.VT[stem(b)] || SYNMAP[b] || Object.keys(I.VT).some(function (w) { return w.indexOf(stem(b)) === 0; }))) return [a, b]; }
+      return [t]; }));
+    var groups = toks.map(function (t) { return alts(I, t.replace(/-/g, '') === t ? t : t); });
+    var fixedQ = layout && !groups.some(function (g) { return g.fixed; }) ? toks.join(' ') : groups.some(function (g) { return g.fixed; }) ? groups.map(function (g, i) { return g.fixed || toks[i]; }).join(' ') : '';
+    var xh = groups.map(function (g) { return g.a.map(function (a) { return xhit(I, a.w); }); });
+    var qq = fixedQ || q, res = [], N = I.docs.length;
+    var M = I.docs.map(function (o, di) { return groups.map(function (g, gi) { var best = 0; g.a.forEach(function (a, ai) {
+      var v = 0, h1 = has(o.t, a.w), h2; if (h1) v = 10 * h1; else if ((h2 = has(o.d, a.w))) v = 4 * h2; else if (xh[gi][ai] && xh[gi][ai][di]) v = 1.5; v *= a.k; if (v > best) best = v; }); return best; }); });
+    var idf = groups.map(function (g, gi) { var df = 0; M.forEach(function (m) { if (m[gi] >= 3) df++; }); return 0.35 + Math.log(1 + N / (df + 1)) / Math.log(1 + N); });   // редкое слово весит больше, «сайт» — меньше
+    I.docs.forEach(function (o, di) {
+      var s = 0, hit = 0, tHit = 0;
+      groups.forEach(function (g, gi) { var best = M[di][gi]; if (best) { s += best * idf[gi]; hit++; if (best >= 7) tHit++;
+        if (o.sl.length && g.a.some(function (a) { var l = c2l(a.w); if (l.length < 3) return false; var p = l.slice(0, Math.max(3, l.length - 1)); return o.sl.some(function (w) { return w.indexOf(p) === 0; }); })) s += 4 * idf[gi]; } });   // слово есть в адресе страницы
+      if (!hit) return;
+      s += hit === groups.length ? 25 + (tHit === groups.length ? 10 : 0) : hit * 6;
+      var qj = toks.join(' '), fj = fixedQ ? groups.map(function (g, i) { return g.fixed || toks[i]; }).join(' ') : qj; if (o.tc.indexOf(fj) === 0 || o.tc.indexOf(qj) === 0) s += 8; else if (o.tc.indexOf(fj) > 0 || o.tc.indexOf(qj) > 0) s += 5; else if (toks.length > 1 && o.tn.replace(/[\s-]/g, '').indexOf(fj.replace(/\s/g, '')) >= 0) s += 5;
+      if (o.x.k === 'Вопрос') s -= 2; if (tHit) s += 4 * tHit / Math.max(3, o.t.length);
+      res.push({ x: o.x, s: s, all: hit === groups.length });
+    });
+    BOOST.forEach(function (b) { if (b[0].test(q) || b[0].test(qq)) { var r = res.filter(function (r) { return r.x.u === b[1]; })[0]; if (r) r.s += 30; else { var d = data.filter(function (x) { return x.u === b[1]; })[0]; if (d) res.push({ x: d, s: 30, all: false }); } } });
+    if (res.some(function (r) { return r.all; }) && groups.length > 1) res = res.filter(function (r) { return r.all || r.s >= 30; });
+    res.sort(function (a, b) { return b.s - a.s; }); var nq = 0, nh = 0, hq = /хостинг|hosting|мониторинг|vps|впс|vds/.test(qq); res = res.filter(function (r) { if (r.x.k === 'Вопрос') return ++nq <= 2; if (r.x.k === 'Хостинги' && !hq) return ++nh <= 2; return true; });
+    return { list: res.slice(0, 10).map(function (r) { return r.x; }), fixed: fixedQ, scores: res.slice(0, 10).map(function (r) { return Math.round(r.s); }) };
+  }
+  return { search: search, swap: swap, translit: translit };
+})();
+/*SEARCH-CORE:END*/
+
 // 09.11: поиск по всему сайту (кнопка-лупа в шапке, индекс /search.json грузится при первом открытии)
 (function () {
   var btn = document.querySelector('[data-search]'); if (!btn) return;
   var box = document.createElement('div'); box.className = 'srch'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Поиск по сайту');
   box.innerHTML = '<div class="srch-box"><div class="srch-top"><input type="search" placeholder="Что ищете: почта, сервер, 502, копия…" aria-label="Поиск по сайту" autocomplete="off"><button class="srch-x" type="button" aria-label="Закрыть">×</button></div><div class="srch-r"></div></div>';
   document.body.appendChild(box);
-  var input = box.querySelector('input'), res = box.querySelector('.srch-r'), data = null, sel = -1;
-  function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[?!%,;:«»"()]/g, ' ').replace(/\s+/g, ' ').trim().replace(/beget|багет|бегете|бегета|бегету|бегетом/g, 'бегет'); }
+  var input = box.querySelector('input'), res = box.querySelector('.srch-r'), data = null, X = null, sel = -1;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function row(x) { return '<a href="' + esc(x.u) + '"><i>' + esc(x.k) + '</i><b>' + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</a>'; }
   function hint() { res.innerHTML = '<div class="srch-e">Введите слово, адрес сайта или IP сервера.</div>'; }
   function run() {
     sel = -1;
-    var raw = input.value.trim(), q = norm(raw); if (!q) return hint();
+    var raw = input.value.trim(); if (!raw) return hint();
     var out = '', v = raw.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0];
     if (/^\d{1,3}(\.\d{1,3}){3}$/.test(v) || /^[a-zа-яё0-9-]+(\.[a-zа-яё0-9-]+)+$/i.test(v)) out = row({ u: '/beget/server/#' + encodeURIComponent(v), k: 'Проверка', t: 'Проверить сервер: ' + v, d: 'Покажем, включён ли сервер' });
-    // 10.11: запросы по смыслу — сразу нужная страница первой строкой
-    var I = [[/мониторинг|статус|ситуаци|какие сайты работа|что с бегет|онлайн|восстановлен.*хостинг|очеред/, { u: '/beget/', k: 'Бегет', t: 'Статус и мониторинг серверов Бегет', d: 'Что работает прямо сейчас: серверы, сайты, VPS' }],
-             [/сервер|айпи|\bip\b|ping|пинг|доступност|проверить|проверка|работа(ет)? ли/, { u: '/beget/server/', k: 'Проверка', t: 'Мониторинг серверов Бегет по IP', d: 'Включён ли ваш сервер, имя сервера, соседи по сети' }],
-             [/восстанов|архив|копи|вернуть сайт|пропал/, { u: '/beget/vosstanovit/', k: 'Проверка', t: 'Можно ли восстановить сайт без копии', d: 'Проверим веб-архив и Яндекс Картинки' }],
-             [/бот|уведом|отслежива|сообщит/, { u: 'https://t.me/rebornlab_bot', k: 'Бот', t: 'Бот @rebornlab_bot — напишет, когда сайт заработает', d: 'Бесплатно, проверка каждые 10 минут' }]];
-    for (var ii = 0; ii < I.length; ii++) if (I[ii][0].test(q)) { out += row(I[ii][1]); break; }
     if (!data) { res.innerHTML = out || '<div class="srch-e">Загружаем…</div>'; return; }
-    // 10.11: служебные слова не нужны, окончания срезаем, совпадение не всех слов — тоже результат (ранжируем по числу совпадений)
-    var STOP = ' что как где когда почему зачем делать сделать мой моя мое мои ваш наш это этот эта есть ли или и в на с со к по о об от до у за из для не нет же бы то так уже ещё еще можно нужно надо мне меня я вы мы он она они ';
-    function stem(x) { return x.length > 4 ? x.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|ах|ях|ов|ев|ей|ий|ый|ой|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|а|я|о|е|ы|и|у|ю|ь)$/, '') : x; }
-    var w = q.replace(/[^a-zа-я0-9.\s-]/g, ' ').split(/\s+/).filter(function (x) { return x && STOP.indexOf(' ' + x + ' ') < 0; }).map(stem);
-    var list = w.length ? data.map(function (x) {
-      var t = norm(x.t), d = norm(x.d) + ' ' + norm(x.w || ''), s = 0, hit = 0;   // 05.12: w — скрытые слова (полный title, H1, вопросы страницы)
-      for (var i = 0; i < w.length; i++) { if (t.indexOf(w[i]) >= 0) { s += 3; hit++; } else if (d.indexOf(w[i]) >= 0) { s += 1; hit++; } }
-      if (!hit) return null;
-      if (t.indexOf(q) === 0) s += 3;
-      return { x: x, s: s + hit * 10 };
-    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 8) : [];
-    out += list.map(function (r) { return row(r.x); }).join('');
-    if (!out) {   // ничего не совпало — показываем самое нужное, а не тупик
+    var r = RLS.search(data, X, raw), list = r.list.slice(0, 8);   // 05.12: движок RLS выше — раскладка, опечатки, синонимы, полный текст
+    if (r.fixed && list.length) out = '<div class="srch-f">Показаны результаты для «<span class="srch-fq">' + esc(r.fixed) + '</span>»</div>' + out;
+    out += list.map(row).join('');
+    if (!list.length && !/href/.test(out)) {   // ничего не совпало — показываем самое нужное, а не тупик
       out = '<div class="srch-e">Точного ответа не нашли. Возможно, поможет это:</div>' + [
-        { u: '/beget/voprosy/', k: 'Ответы', t: 'Сайт не работает: вопросы и ответы', d: '61 вопрос — что делать с сайтом, почтой, доменом' },
-        { u: '/beget/server/', k: 'Проверка', t: 'Мониторинг серверов Бегет по IP', d: 'Включён ли ваш сервер' },
-        { u: '/beget/vosstanovit/', k: 'Проверка', t: 'Можно ли восстановить сайт без копии', d: 'Проверим веб-архив' },
-        { u: '/journal/pochemu-sajt-ne-otkryvaetsya-v-rossii/', k: 'Журнал', t: 'Почему сайт не открывается в России или с VPN', d: 'Частые причины и что проверить самому' }
-      ].map(row).join('') + '<div class="srch-e">Не нашли ответ — напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="nofollow noopener">@Reborn_Lab</a>.</div>';
+        { u: '/beget/voprosy/', k: 'Ответы', t: 'Сайт не работает: вопросы и ответы', d: 'Что делать с сайтом, почтой, доменом' },
+        { u: '/monitoring-saitov/', k: 'Проверка', t: 'Проверка сайта: открывается ли он у всех', d: 'Хостинг, сертификат, домен, почта' },
+        { u: '/journal/', k: 'Журнал', t: 'Все статьи журнала', d: 'Разборы, кейсы и инструкции' },
+        { u: '/services/', k: 'Услуги', t: 'Все услуги', d: 'Сайты, перенос, серверы, поддержка, SEO' }
+      ].map(row).join('') + '<div class="srch-e">Не нашли ответ? Напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="nofollow noopener">@Reborn_Lab</a></div>';
     }
     res.innerHTML = out;
     logQ(raw, list.length);
@@ -230,7 +318,8 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
     }, 1500);
   }
   function open(q) { if (typeof q === 'string') input.value = q; box.classList.add('on'); document.body.classList.add('srch-lock'); run(); setTimeout(function () { input.focus(); }, 30);
-    if (!data) fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { data = d; run(); }).catch(function () { data = []; }); }
+    if (!data) fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { data = d; run();
+      fetch('/search-x.json').then(function (r) { return r.json(); }).then(function (x) { X = x; if (box.classList.contains('on')) run(); }).catch(function () {}); }).catch(function () { data = []; }); }   // полный текст страниц — в фоне
   function close() { box.classList.remove('on'); document.body.classList.remove('srch-lock'); btn.focus(); }
   btn.addEventListener('click', function () { open(); });
   window.RL_SEARCH = open;

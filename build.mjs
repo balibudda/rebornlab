@@ -822,7 +822,22 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
   for (const it of items) { const c = CASES.find((x) => it.u === `/cases/${x.slug}/`); if (c) it.w = [c.domain, c.industry, (c.stack || []).join(' '), (c.tech || []).join(' ')].join(' ') }
   const vp = path.join(ROOT, 'beget/voprosy/index.html')
   if (existsSync(vp)) for (const m of readFileSync(vp, 'utf8').matchAll(/<summary>([^<]+)<\/summary>/g)) items.push({ t: strip(m[1]), u: '/beget/voprosy/?q=' + encodeURIComponent(strip(m[1])), d: 'Вопросы и ответы', k: 'Вопрос' })
-  write('search.json', JSON.stringify(items.map((x) => ({ ...x, t: strip(x.t), d: strip(x.d).slice(0, 140), ...(x.w ? { w: strip(x.w).toLowerCase() } : {}) }))))
+  items.push({ t: 'Бот @rebornlab_bot: напишет, когда сайт заработает', u: 'https://t.me/rebornlab_bot', d: 'Бесплатно, проверка каждые 10 минут', k: 'Бот', w: 'телеграм telegram бот уведомления оповещение мониторинг отслеживание сообщит' })
+  // 05.12 (Ник: «умный поиск, чтобы чётко работал»): заголовки страницы (h1–h3, вопросы) — в скрытые слова; полный текст — отдельный индекс search-x.json (грузится в фоне)
+  const pageText = (u) => { if (/^https?:|\?/.test(u)) return null; const f = path.join(OUT, u, 'index.html'); if (!existsSync(f)) return null
+    const h = readFileSync(f, 'utf8'); const m = h.match(/<main[^>]*>([\s\S]*?)<\/main>/) || h.match(/<!--HDR:END-->([\s\S]*?)<footer/) || h.match(/<body[^>]*>([\s\S]*)<\/body>/); return m ? m[1] : null }
+  const untag = (s) => s.replace(/<(script|style|svg|nav)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z#0-9]+;/g, ' ')
+  const LISTS = new Set(['/', '/journal/', '/karta-sajta/', '/cases/', '/services/', '/instrumenty/', '/hosting/'])   // страницы-списки содержат заголовки всех статей — в полный текст не берём
+  const XW = items.map((it) => { const html = LISTS.has(it.u) ? null : pageText(it.u); if (!html) return null
+    if (!it.w) it.w = [...html.matchAll(/<(h1|h2|h3|summary)[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => untag(m[2])).join(' ')
+    const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]; if (h1) it.h = untag(h1).replace(/\s+/g, ' ').trim()
+    const words = untag(html).toLowerCase().replace(/ё/g, 'е').match(/[a-zа-я0-9][a-zа-я0-9.+#-]*[a-zа-я0-9+#]/g) || []
+    const set = new Set(); for (const w of words) for (const x of [w, ...(/[-.]/.test(w) ? w.split(/[-.]/) : [])]) if (x.length >= 3 && !/^\d+$/.test(x) || /^\d{3,4}$/.test(x)) set.add(x.slice(0, 7))
+    return set })
+  const inv = new Map(); XW.forEach((s, i) => s && s.forEach((w) => { if (!inv.has(w)) inv.set(w, []); inv.get(w).push(i) }))
+  const nDocs = XW.filter(Boolean).length, vocab = [...inv.keys()].filter((w) => inv.get(w).length <= nDocs * 0.6).sort()
+  write('search-x.json', JSON.stringify({ n: items.length, v: vocab.join(' '), p: vocab.map((w) => { let prev = -1; return inv.get(w).map((i) => { const d = (i - prev - 1).toString(36); prev = i; return d }).join('.') }) }))
+  write('search.json', JSON.stringify(items.map((x) => ({ ...x, t: strip(x.t), d: strip(x.d).slice(0, 140), ...(x.h && strip(x.h) !== strip(x.t) ? { h: strip(x.h) } : {}), ...(x.w ? { w: strip(x.w).toLowerCase().slice(0, 1500) } : {}) }))))
 }
 // 05.12.2026 (Ник: «карта сайта человеческая, а не xml»): /karta-sajta/ — все адреса из XML-карты, названия берём из h1 готовых страниц
 {
@@ -837,7 +852,7 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
   }))
 }
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d, pr]) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${d}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`)
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /demo/\nDisallow: /admin/\n\n# AI-поисковики приветствуются (GEO)\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: YandexBot\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
+write('robots.txt', `User-agent: *\nDisallow: /admin/\nDisallow: /demo/\nDisallow: /api/\nDisallow: /go/\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&q\n\nSitemap: ${SITE.url}/sitemap.xml\n`)   // 05.12 (Ник: «сделай человечный»): обычный robots без перечня ИИ-роботов — всё открыто, кроме служебного
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>REBORN LAB — Журнал</title><link>${SITE.url}/journal/</link><description>AI, автоматизация, сайты, SEO и GEO — практические разборы.</description><language>ru</language>\n${POSTS.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE.url}/journal/${p.slug}/</link><guid>${SITE.url}/journal/${p.slug}/</guid><pubDate>${new Date(p.time ? isoDT(p) : p.date + 'T09:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`)
 write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите задачу — соберём решение: сайты, веб-сервисы, AI-ассистенты и агенты, автоматизация, SEO/GEO, дизайн.\n\n## Услуги\n${SERVICES.map((s) => `- [${s.seoTitle}](${SITE.url}/services/${s.slug}/): ${s.lead}`).join('\n')}\n${SVC_NEW.map((p) => `- [${p.title}](${SITE.url}/services/${p.slug}/): ${p.description}`).join('\n')}\n\n## Журнал\n${POSTS.map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}/): ${p.description}`).join('\n')}\n\n## Контакт\n- Telegram: https://t.me/${SITE.telegram}\n`)
 {

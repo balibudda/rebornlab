@@ -1,18 +1,8 @@
 User-agent: *
-Allow: /
-Disallow: /demo/
 Disallow: /admin/
-
-# AI-поисковики приветствуются (GEO)
-User-agent: GPTBot
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: YandexBot
-Allow: /
+Disallow: /demo/
+Disallow: /api/
+Disallow: /go/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&q
 
 Sitemap: https://rebornlab.ru/sitemap.xml
