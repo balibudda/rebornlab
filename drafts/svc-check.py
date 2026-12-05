@@ -17,4 +17,9 @@ for f in files:
     meta = dict(l.split(':', 1) for l in fm.split('\n') if ':' in l)
     low = t.lower()
     bad = [b for b in BAN if b in low]
-    print(f"{os.path.basename(f):28} текст {len(clean(main).strip()):6}  вопросов {len(qs):2}  ответы {min(ans) if ans else 0}-{max(ans) if ans else 0} (сумма {sum(ans)})  title {len(meta.get('title','').strip())}  desc {len(meta.get('description','').strip())}  {'СТОП: '+', '.join(bad) if bad else 'ok'}")
+    # 05.12 ПРАВИЛО Ника: между заголовками минимум 2000 знаков (живые блоки и код не считаются текстом)
+    segs = re.split(r'^#{2,3} .*$', main, flags=re.M)[1:]   # основной текст до «Частые вопросы»
+    short = [len(clean(re.sub(r'<div[\s\S]*?</div>\s*$', '', x, flags=re.M)).strip()) for x in segs]
+    sh = [n for n in short if n < 2000]
+    rule = f"разделы<2000: {len(sh)} из {len(short)} (мин {min(short) if short else 0})" if sh else "разделы ок"
+    print(f"{os.path.basename(f):28} текст {len(clean(main).strip()):6}  вопросов {len(qs):2}  ответы {min(ans) if ans else 0}-{max(ans) if ans else 0} (сумма {sum(ans)})  title {len(meta.get('title','').strip())}  desc {len(meta.get('description','').strip())}  {'СТОП: '+', '.join(bad) if bad else 'ok'}  {rule}")

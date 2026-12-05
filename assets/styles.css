@@ -1148,3 +1148,11 @@ article .page-hd h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: n
 [data-w="calc"] .wco { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; } [data-w="calc"] .wco div { padding: 14px; border-radius: 12px; background: rgba(198,242,78,.08); } [data-w="calc"] .wco b { display: block; font-size: 26px; } [data-w="calc"] .wco span { color: var(--muted); font-size: 13px; }
 @media (max-width: 560px) { [data-w="bars"] [data-v] { grid-template-columns: 1fr auto; } [data-w="bars"] .wb-t { grid-column: 1 / -1; order: 3; } }
 [data-w="bars"] [data-v] { font-style: normal; }
+.svc-faq .faq-q { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+/* 05.12: вопросы — раскрывающийся список (не заголовки) */
+.svc-faq details { border-top: 1px solid var(--line); padding: 4px 0; } .svc-faq details:last-child { border-bottom: 1px solid var(--line); }
+.svc-faq summary { cursor: pointer; list-style: none; position: relative; padding: 14px 36px 14px 0; font-weight: 650; font-size: 17.5px; line-height: 1.4; }
+.svc-faq summary::-webkit-details-marker { display: none; }
+.svc-faq summary::after { content: '+'; position: absolute; right: 4px; top: 10px; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+.svc-faq details[open] summary::after { transform: rotate(45deg); }
+.svc-faq .faq-a { padding: 0 0 12px; }

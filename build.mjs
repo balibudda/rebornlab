@@ -45,6 +45,15 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(
 
 const BOT_BOX = `<div class="bot-box" style="margin:0 0 28px;padding:18px 20px;border:1px solid var(--acc);border-radius:16px;background:rgba(198,242,78,.06)"><b>🔔 Ждёте свой сайт на Бегет (Beget)?</b><br>Бесплатный Telegram-бот <a href="https://t.me/rebornlab_bot" style="color:var(--acc)">@rebornlab_bot</a> проверяет ваш сайт каждые 10 минут и пишет, когда включится сервер и когда сайт откроется. Живая статистика восстановления — <a href="/beget/" style="color:var(--acc)">rebornlab.ru/beget</a>.</div>`
 
+// 05.12: вопросы FAQ — из «### вопрос» или из абзаца, целиком набранного жирным (так их делает админка); на сайте — раскрывающийся список, НЕ заголовки (правило Ника: между заголовками ≥2000 знаков)
+function parseFaq(src) {
+  src = (src || '').replace(/\r/g, '')
+  if (/^### /m.test(src)) return src.split(/^### /m).slice(1).map((ch) => { const i = ch.indexOf('\n'); return [ch.slice(0, i).trim(), ch.slice(i + 1).trim()] })
+  const out = []
+  for (const b of src.trim().split(/\n\s*\n/)) { const m = b.trim().match(/^\*\*([^*\n]+)\*\*$/); if (m) out.push([m[1].trim(), '']); else if (out.length) out[out.length - 1][1] += (out[out.length - 1][1] ? '\n\n' : '') + b.trim() }
+  return out.filter(([q, a]) => q && a)
+}
+function faqHtml(faq) { return faq.length ? `<h2 id="voprosy">Частые вопросы</h2><div class="svc-faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><div class="faq-a">${md(a)}</div></details>`).join('')}</div>` : '' }
 // tiny markdown → html (headings, paragraphs, lists, quotes, bold/italic/code/links)
 function md(src) {
   const inline = (t) => esc(t)
@@ -220,7 +229,9 @@ const POSTS = (existsSync(JDIR) ? readdirSync(JDIR).filter((f) => f.endsWith('.m
   const imgF = path.join(ROOT, 'src/assets/journal', slug + '.jpg')
   // 06.11: обложка статьи. 12.11: + ?v=<хеш файла> — браузеры и мессенджеры держат картинку 7 дней; новая обложка видна сразу, адрес статьи тот же
   const img = existsSync(imgF) ? `/assets/journal/${slug}.jpg?v=${createHash('md5').update(readFileSync(imgF)).digest('hex').slice(0, 8)}` : ''
-  return { ...meta, slug, image: meta.image || img, html: md(body), words: body.split(/\s+/).length }
+  const [jMain, jFaqSrc = ''] = body.split(/\n## Частые вопросы\s*\n/)   // 05.12: вопросы — раскрывающимся списком, не заголовками
+  const faq = parseFaq(jFaqSrc)
+  return { ...meta, slug, image: meta.image || img, faq, html: md(jMain) + (faq.length ? faqHtml(faq) : jFaqSrc ? md('## Частые вопросы\n\n' + jFaqSrc) : ''), words: body.split(/\s+/).length }
 }).filter((p) => p.date <= new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10) && p.draft !== 'true').sort((a, b) => (isoDT(a) < isoDT(b) ? 1 : -1))   // 11.11: дата статьи — по Москве (было по UTC: статьи после 00:00 МСК прятались до 03:00); сортировка — новые сверху (комментарий не ставить перед .sort!)
 const postCard = (p) => `<a class="post rv" href="/journal/${p.slug}/">${p.image ? `<img src="${p.image}" alt="" loading="lazy" width="1200" height="630" style="display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px">` : ''}<div class="meta">${esc(JOURNAL_CATEGORIES[p.category] || p.category)} · ${ruDT(p)}</div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`
 
@@ -455,7 +466,7 @@ const SVC = (existsSync(SDIR) ? readdirSync(SDIR).filter((f) => f.endsWith('.md'
   const { meta, body } = frontMatter(readFileSync(path.join(SDIR, f), 'utf8'))
   const slug = meta.slug || f.replace(/\.md$/, '')
   const [main, faqSrc = ''] = body.split(/\n## Частые вопросы\s*\n/)
-  const faq = faqSrc.split(/^### /m).slice(1).map((ch) => { const i = ch.indexOf('\n'); return [ch.slice(0, i).trim(), ch.slice(i + 1).trim()] })
+  const faq = parseFaq(faqSrc)
   const imgF = path.join(ROOT, 'src/assets/services', slug + '.jpg')
   const img = existsSync(imgF) ? `/assets/services/${slug}.jpg?v=${createHash('md5').update(readFileSync(imgF)).digest('hex').slice(0, 8)}` : ''
   const toc = [...main.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
@@ -524,7 +535,7 @@ for (const p of SVC) {
       ...(p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }] : [])],
     body: `<article><div class="wrap page-hd${p.ba ? ' sba-hero' : ''}">${p.ba ? '<div class="sba-l">' : ''}${crumbs([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(SVC_GROUP_NAME[p.group] || 'Услуги')} · ${Math.max(3, Math.round(p.chars / 1100))} мин чтения</div><h1 style="max-width:22ch">${h1}</h1><p class="sub">${esc(p.lead || p.description)}</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>${p.cta_url ? `<a class="btn" href="${p.cta_url}">${esc(p.cta_text || 'Подробнее')}</a>` : ''}<a class="btn" href="/services/">Все услуги</a></p>${p.ba ? '</div>' + svcBA(p) : ''}${p.img && !svcReel(p) && !p.ba ? `<img src="${p.img}" alt="${esc(p.crumb || p.title)}" width="1200" height="675" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:26px">` : ''}</div>${svcReel(p)}
     <div class="wrap"><div class="prose">${p.toc.length > 2 ? `<nav class="svc-toc" aria-label="Содержание"><b>Содержание</b><ol>${p.toc.map((t) => `<li><a href="#${slugify(t)}">${esc(t.replace(/\*/g, ''))}</a></li>`).join('')}${p.faq.length ? '<li><a href="#voprosy">Частые вопросы</a></li>' : ''}</ol></nav>` : ''}${md(p.main)}
-    ${p.cases ? `</div></div><section class="px-sec" style="padding:30px 0 10px"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры</div><h2>Как было — <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => (p.cases === 'redesign' ? c.redesign : c.type === p.cases) && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section><div class="wrap"><div class="prose">` : ''}${p.faq.length ? `<h2 id="voprosy">Частые вопросы</h2><div class="svc-faq">${p.faq.map(([q, a]) => `<section><h3>${esc(q)}</h3>${md(a)}</section>`).join('')}</div>` : ''}</div></div></article>
+    ${p.cases ? `</div></div><section class="px-sec" style="padding:30px 0 10px"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры</div><h2>Как было — <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => (p.cases === 'redesign' ? c.redesign : c.type === p.cases) && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section><div class="wrap"><div class="prose">` : ''}${faqHtml(p.faq)}</div></div></article>
     ${rel.length ? `<section class="sec" style="padding-top:20px"><div class="wrap"><div class="kicker rv" style="margin-bottom:14px">Смежные услуги</div><div class="svh-l svh-rel rv">${rel.map(svLink).join('')}</div></div></section>` : ''}
     <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Расскажите, <em>что случилось</em></h2><p class="sub" style="margin:-6px 0 18px">Адрес сайта или сервера и пара слов о задаче — этого достаточно, чтобы начать.</p>${leadForm('f-' + p.slug, 'Отправить заявку', true)}</div></div></section>`,
   }))
@@ -584,7 +595,8 @@ for (const p of POSTS) {
     description: p.description,
     canonical: `/journal/${p.slug}/`, current: '/journal/', ogType: 'article', ...(p.image ? { image: p.image } : {}),
     jsonLd: [crumbsLd([['Главная', '/'], ['Журнал', '/journal/'], [p.title, `/journal/${p.slug}/`]]),
-      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: isoDT(p), dateModified: p.updated || isoDT(p), inLanguage: 'ru', author: { '@type': 'Organization', name: 'REBORN LAB', url: SITE.url }, publisher: { '@type': 'Organization', name: 'REBORN LAB', logo: { '@type': 'ImageObject', url: SITE.url + '/assets/logo.png' } }, mainEntityOfPage: SITE.url + `/journal/${p.slug}/`, image: SITE.url + (p.image || '/assets/og.jpg'), articleSection: JOURNAL_CATEGORIES[p.category] || p.category, wordCount: p.words }],
+      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: isoDT(p), dateModified: p.updated || isoDT(p), inLanguage: 'ru', author: { '@type': 'Organization', name: 'REBORN LAB', url: SITE.url }, publisher: { '@type': 'Organization', name: 'REBORN LAB', logo: { '@type': 'ImageObject', url: SITE.url + '/assets/logo.png' } }, mainEntityOfPage: SITE.url + `/journal/${p.slug}/`, image: SITE.url + (p.image || '/assets/og.jpg'), articleSection: JOURNAL_CATEGORIES[p.category] || p.category, wordCount: p.words },
+      ...(p.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/```[\s\S]*?```/g, ' ').replace(/[*`>#|]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim() } })) }] : [])],
     body: `<article><div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/'], [p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(JOURNAL_CATEGORIES[p.category] || p.category)} · ${ruDT(p)} · ${Math.max(1, Math.round(p.words / 180))} мин</div><h1 style="max-width:20ch">${p.h1 ? esc(p.h1).replace(/\*([^*]+)\*/g, '<span style="color:var(--acc)">$1</span>') : esc(p.title)}</h1><p class="sub">${esc(p.description)}</p>${p.image ? `<img src="${p.image}" alt="${esc(p.title)}" width="1200" height="630" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:22px">` : ''}</div>
     <div class="wrap"><div class="prose">${p.slug.startsWith('beget') ? BOT_BOX : ''}${p.html}${SHARE_COMMENTS(p)}</div></div></article>
     <section class="sec"><div class="wrap"><div class="final-box rv"><div class="kicker">Восстановление и создание сайтов</div><h2 style="font-size:clamp(30px,4vw,52px)">Нужно вернуть сайт или сделать новый? <em>Сделаем быстро.</em></h2>${leadForm('f-post')}</div></div></section>
