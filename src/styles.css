@@ -1175,3 +1175,10 @@ article .page-hd h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: n
 @media (max-width: 560px) { .rlc-btn.rlc-g { padding: 8px 15px 8px 12px; } .rlc-face { width: 48px; height: 48px; } .rlc-face.big { width: 48px; height: 48px; } }
 @media (prefers-reduced-motion: reduce) { .rlc-face::after { animation: none; } }
 .rlc-hd span a { color: var(--acc-ink); text-decoration: none; white-space: nowrap; } .rlc-hd span a:hover { text-decoration: underline; }
+/* 05.12 (Ник): кнопка — только голова покрупнее, без надписи */
+.rlc-btn.rlc-g { padding: 0; width: 76px; height: 76px; border-radius: 50%; background: transparent; box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 26px rgba(90,215,255,.25); justify-content: center; transition: transform .2s; }
+html[data-theme="light"] .rlc-btn.rlc-g { background: transparent; }
+.rlc-btn.rlc-g:hover { transform: scale(1.06); }
+.rlc-btn.rlc-g .rlc-face { width: 76px; height: 76px; margin: 0; box-shadow: inset 0 0 0 1.5px rgba(143,232,255,.4), 0 0 0 3px rgba(198,242,78,.35); }
+.rlc-gt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .rlc-btn.rlc-g { width: 64px; height: 64px; padding: 0; } .rlc-btn.rlc-g .rlc-face { width: 64px; height: 64px; } }

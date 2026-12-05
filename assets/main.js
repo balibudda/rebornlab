@@ -464,7 +464,7 @@ var RL_GOLOS = (function () {
   var log = box.querySelector('.rlc-log'), form = box.querySelector('.rlc-in'), inp = form.querySelector('input'), busy = false;
   var G = null, GH = null, voiceOn = false, SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (RL_GOLOS) {
-    btn.classList.add('rlc-g'); btn.querySelector('svg').outerHTML = '<span class="rlc-face"><canvas></canvas></span>';
+    btn.classList.add('rlc-g'); btn.title = 'Николя Аи — спросить'; btn.innerHTML = '<span class="rlc-face"><canvas></canvas></span><span class="rlc-gt">Николя Аи</span>';
     G = RL_GOLOS.make(btn.querySelector('canvas'), { zoom: .95 });
     var hd = box.querySelector('.rlc-hd > div'); hd.insertAdjacentHTML('beforebegin', '<span class="rlc-face big"><canvas></canvas></span>'); box.querySelector('.rlc-hd').classList.add('g');
     GH = RL_GOLOS.make(box.querySelector('.rlc-hd canvas'), { zoom: .95 });
