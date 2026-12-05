@@ -466,6 +466,7 @@ var RL_GOLOS = (function () {
   if (RL_GOLOS) {
     btn.classList.add('rlc-g'); btn.title = 'Николя Аи — спросить'; btn.innerHTML = '<span class="rlc-face"><canvas></canvas></span><span class="rlc-gt">Николя Аи</span>';
     G = RL_GOLOS.make(btn.querySelector('canvas'), { zoom: .95 });
+    try { if (!sessionStorage.getItem('rl_golos_intro')) { sessionStorage.setItem('rl_golos_intro', '1'); setTimeout(function () { btn.classList.add('intro'); setTimeout(function () { btn.classList.remove('intro'); }, 4500); }, 2500); } } catch (e) {}
     var hd = box.querySelector('.rlc-hd > div'); hd.insertAdjacentHTML('beforebegin', '<span class="rlc-face big"><canvas></canvas></span>'); box.querySelector('.rlc-hd').classList.add('g');
     GH = RL_GOLOS.make(box.querySelector('.rlc-hd canvas'), { zoom: .95 });
         try { voiceOn = sessionStorage.getItem('rl_golos_voice') === '1'; } catch (e) {}

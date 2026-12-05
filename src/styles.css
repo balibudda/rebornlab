@@ -1182,3 +1182,29 @@ html[data-theme="light"] .rlc-btn.rlc-g { background: transparent; }
 .rlc-btn.rlc-g .rlc-face { width: 76px; height: 76px; margin: 0; box-shadow: inset 0 0 0 1.5px rgba(143,232,255,.4), 0 0 0 3px rgba(198,242,78,.35); }
 .rlc-gt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .rlc-btn.rlc-g { width: 64px; height: 64px; padding: 0; } .rlc-btn.rlc-g .rlc-face { width: 64px; height: 64px; } }
+/* 05.12 вечер (Ник: «магически, чтобы голова была видна и статно») — сфера Николя Аи, одинаковая в обеих темах */
+.rlc-btn.rlc-g { width: 84px; height: 84px; padding: 0; border-radius: 50%; background: transparent !important; box-shadow: none; overflow: visible; isolation: isolate; }
+.rlc-btn.rlc-g::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; z-index: -1; padding: 3px;
+  background: conic-gradient(from 0deg, #c6f24e, #5ad7ff, #ff3d8b, #8fe8ff, #c6f24e);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: rlc-spin 7s linear infinite; filter: drop-shadow(0 0 6px rgba(143,232,255,.55)); }
+.rlc-btn.rlc-g::after { content: ''; position: absolute; inset: -16px; border-radius: 50%; z-index: -2; pointer-events: none;
+  background: radial-gradient(circle, rgba(90,215,255,.38) 0%, rgba(198,242,78,.18) 45%, rgba(0,0,0,0) 70%); animation: rlc-aura 3.6s ease-in-out infinite; }
+html[data-theme="light"] .rlc-btn.rlc-g::after { background: radial-gradient(circle, rgba(40,150,210,.32) 0%, rgba(150,200,40,.16) 45%, rgba(0,0,0,0) 70%); }
+@keyframes rlc-spin { to { transform: rotate(360deg); } }
+@keyframes rlc-aura { 50% { transform: scale(1.12); opacity: .65; } }
+.rlc-btn.rlc-g .rlc-face { width: 84px; height: 84px; margin: 0; background: radial-gradient(circle at 50% 42%, #10264a 0%, #070d1c 55%, #010208 100%);
+  box-shadow: inset 0 0 18px rgba(90,215,255,.28), 0 12px 34px rgba(4,10,25,.55); }
+html[data-theme="light"] .rlc-btn.rlc-g .rlc-face { box-shadow: inset 0 0 18px rgba(90,215,255,.28), 0 12px 30px rgba(20,30,50,.35); }
+.rlc-btn.rlc-g .rlc-face::after { animation: none; inset: 0; box-shadow: none; background: radial-gradient(ellipse 55% 32% at 38% 16%, rgba(255,255,255,.28), rgba(255,255,255,0) 70%); }
+.rlc-btn.rlc-g:hover { transform: translateY(-3px) scale(1.04); }
+.rlc-btn.rlc-g .rlc-gt { position: absolute; right: calc(100% + 14px); top: 50%; width: auto; height: auto; clip: auto; overflow: visible;
+  transform: translate(8px, -50%); opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s;
+  padding: 8px 14px; border-radius: 999px; font: 600 14px/1 var(--font); letter-spacing: .02em; color: #e9f3ff;
+  background: rgba(8,14,30,.88); border: 1px solid rgba(143,232,255,.35); box-shadow: 0 8px 24px rgba(0,0,0,.3), 0 0 14px rgba(90,215,255,.18); backdrop-filter: blur(6px); }
+.rlc-btn.rlc-g .rlc-gt::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #c6f24e; box-shadow: 0 0 8px #c6f24e; vertical-align: 1px; }
+.rlc-btn.rlc-g:hover .rlc-gt, .rlc-btn.rlc-g.intro .rlc-gt { opacity: 1; transform: translate(0, -50%); }
+.rlc-hd .rlc-face.big { box-shadow: 0 0 0 2px rgba(143,232,255,.35), 0 0 16px rgba(90,215,255,.3); background: radial-gradient(circle at 50% 42%, #10264a 0%, #070d1c 55%, #010208 100%); }
+.rlc-hd .rlc-face.big::after { animation: none; box-shadow: none; background: radial-gradient(ellipse 55% 32% at 38% 16%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%); }
+@media (max-width: 560px) { .rlc-btn.rlc-g, .rlc-btn.rlc-g .rlc-face { width: 68px; height: 68px; } .rlc-btn.rlc-g .rlc-gt { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rlc-btn.rlc-g::before, .rlc-btn.rlc-g::after { animation: none; } }
