@@ -143,7 +143,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 .dr{font-size:12px;padding:2px 8px;border-radius:8px;background:#fde7c2;color:#7a4b00;margin-left:6px}.mut{color:#6b6a64;font-size:13px}
 .ed{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.card{background:#fff;border:1px solid #e3e1d9;border-radius:14px;padding:16px}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tb button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid #d9d7cf;background:#fff;cursor:pointer}
-.pv{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.pv h2{font-size:22px;margin:22px 0 8px}.pv h3{font-size:18px;margin:18px 0 6px}.pv img{max-width:100%;border-radius:10px}.pv blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid #9ac21c;background:#f7f9ee}.pv pre{background:#111;color:#c6f24e;padding:12px;border-radius:10px;overflow:auto;font-size:13px}.pv table{font-size:13px}.pv .w{padding:10px;border:1px dashed #9ac21c;border-radius:10px;color:#3a6b00;font-size:13px;margin:12px 0}
+.ed.one{grid-template-columns:1fr}.seg{display:inline-flex;border:1px solid #d9d7cf;border-radius:9px;overflow:hidden;margin-left:12px}.seg button{font:inherit;font-size:13px;padding:5px 12px;border:0;background:#fff;cursor:pointer}.seg button.on{background:#16181b;color:#fff}.vis{min-height:560px;max-height:75vh;overflow:auto;padding:14px 18px;border:1px solid #d9d7cf;border-radius:10px;background:#fff;font-size:16px;line-height:1.65;outline:none}.vis:focus{border-color:#9ac21c;box-shadow:0 0 0 3px rgba(198,242,78,.25)}.vis h2{font-size:24px;margin:24px 0 8px}.vis h3{font-size:19px;margin:18px 0 6px}.vis p{margin:0 0 12px}.vis blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid #9ac21c;background:#f7f9ee}.vis blockquote p{margin:0}.vis a{color:#3a6b00;text-decoration:underline}.vis .imgp{text-align:center;cursor:pointer}.vis .imgp img{max-width:100%;max-height:340px;border-radius:10px;display:block;margin:0 auto}.vis .cap{display:block;font-size:13px;color:#6b6a64;margin-top:4px}.raw{margin:12px 0;padding:10px 12px;border:1px dashed #b7b4a8;border-radius:10px;background:#f4f3ef;font-size:13px;color:#6b6a64;user-select:none}.raw .rawl{display:block;font-weight:600;color:#3a6b00;margin-bottom:6px}.raw table{font-size:12px;width:100%}.raw pre{background:#111;color:#c6f24e;padding:8px;border-radius:8px;overflow:auto;font-size:12px}.pv{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.pv h2{font-size:22px;margin:22px 0 8px}.pv h3{font-size:18px;margin:18px 0 6px}.pv img{max-width:100%;border-radius:10px}.pv blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid #9ac21c;background:#f7f9ee}.pv pre{background:#111;color:#c6f24e;padding:12px;border-radius:10px;overflow:auto;font-size:13px}.pv table{font-size:13px}.pv .w{padding:10px;border:1px dashed #9ac21c;border-radius:10px;color:#3a6b00;font-size:13px;margin:12px 0}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}.imgs div{border:1px solid #e3e1d9;border-radius:10px;overflow:hidden;background:#fafaf6;font-size:12px}.imgs img{display:block;width:100%;height:90px;object-fit:cover}.imgs span{display:block;padding:5px 7px;word-break:break-all}.imgs button{margin:0 7px 7px;font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid #d9d7cf;background:#fff;cursor:pointer}
 #log{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:#101113;color:#c6f24e;border-radius:10px;padding:12px;display:none;margin-top:12px}
 .login{max-width:380px;margin:12vh auto;background:#fff;padding:28px;border-radius:16px;border:1px solid #e3e1d9}.err{color:#b3261e;margin:8px 0}
@@ -164,41 +164,82 @@ def list_items(t):
     return out
 
 EDIT_JS = r'''
-const ta=document.getElementById('body'),pv=document.getElementById('pv'),T=document.body.dataset.t,S=document.body.dataset.s;
-function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function il(s){return e(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,'<img src="$2" alt="$1">').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank">$1</a>')}
-function md(src){const imgsrc=(u)=>u;return src.trim().split(/\n\s*\n/).map(b=>{const L=b.split('\n');
- if(/^```/.test(b))return '<pre>'+e(L.filter(l=>!/^```/.test(l)).join('\n'))+'</pre>';
- if(/^<(div|section|figure|details|aside)\b/.test(b.trim()))return '<div class="w">⚡ живой блок (график, тест, чек-лист или калькулятор) — на сайте он работает</div>';
- if(L.length>1&&L.every(l=>/^\s*\|/.test(l))){const c=l=>l.trim().replace(/^\||\|$/g,'').split('|');const R=L.filter(l=>!/^\s*\|?\s*:?-{2,}/.test(l));return '<table><tr>'+c(R[0]).map(x=>'<th>'+il(x)+'</th>').join('')+'</tr>'+R.slice(1).map(r=>'<tr>'+c(r).map(x=>'<td>'+il(x)+'</td>').join('')+'</tr>').join('')+'</table>'}
- const im=b.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);if(im)return '<p><img src="'+im[2]+'"><br><span style="font-size:12px;color:#6b6a64">'+e(im[1])+'</span></p>';
- if(/^#{2,3} /.test(b)){const n=b.match(/^#+/)[0].length;return '<h'+n+'>'+il(b.replace(/^#+ /,''))+'</h'+n+'>'}
+// 05.12: визуальный редактор (как в Word/WordPress) + режим «Код» (markdown). Источник правды — textarea#body, перед сохранением заполняется из визуального.
+const ta=document.getElementById('body'),vis=document.getElementById('vis'),pv=document.getElementById('pv'),T=document.body.dataset.t,S=document.body.dataset.s;
+let mode='vis';
+function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+const asrc=u=>u.replace(/^\/assets\/(journal|services|cases)\//,'/admin/img?p=$1/');
+function il(s){return e(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(«])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>')}
+function raw(b,label,inner){return '<div class="raw" contenteditable="false" data-md="'+encodeURIComponent(b)+'"><span class="rawl">'+label+'</span>'+(inner||'')+'</div>'}
+function md(src){return src.replace(/\r/g,'').trim().split(/\n\s*\n/).map(b=>{const L=b.split('\n');
+ if(/^```/.test(b))return raw(b,'Код (правится в режиме «Код»)','<pre>'+e(L.filter(l=>!/^```/.test(l)).join('\n'))+'</pre>');
+ if(/```/.test(b))return raw(b,'Текст с кодом внутри (правится в режиме «Код»)','<p>'+il(L.filter(l=>!/^```/.test(l)).join(' ')).slice(0,400)+'…</p>');
+ if(/^<(div|section|figure|details|aside)\b/.test(b.trim()))return raw(b,'⚡ Живой блок — график, тест или калькулятор. На сайте работает, правится в режиме «Код»');
+ if(L.length>1&&L.every(l=>/^\s*\|/.test(l))){const c=l=>l.trim().replace(/^\||\|$/g,'').split('|');const R=L.filter(l=>!/^\s*\|?\s*:?-{2,}/.test(l));return raw(b,'Таблица (правится в режиме «Код»)','<table><tr>'+c(R[0]).map(x=>'<th>'+il(x.trim())+'</th>').join('')+'</tr>'+R.slice(1).map(r=>'<tr>'+c(r).map(x=>'<td>'+il(x.trim())+'</td>').join('')+'</tr>').join('')+'</table>')}
+ const im=b.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);if(im)return '<p class="imgp"><img src="'+asrc(im[2])+'" data-src="'+e(im[2])+'" alt="'+e(im[1])+'"><span class="cap">'+e(im[1]||'без подписи')+'</span></p>';
+ if(/^#{2,3} /.test(b)){const n=b.match(/^#+/)[0].length;return '<h'+n+'>'+il(b.replace(/^#+ /,'').replace(/\n/g,' '))+'</h'+n+'>'}
  if(L.every(l=>/^\s*[-*] /.test(l)))return '<ul>'+L.map(l=>'<li>'+il(l.replace(/^\s*[-*] /,''))+'</li>').join('')+'</ul>';
- if(L.every(l=>/^\s*\d+\. /.test(l)))return '<ol>'+L.map(l=>'<li>'+il(l.replace(/^\s*\d+\. /,''))+'</li>').join('')+'</ol>';
- if(L.every(l=>/^> ?/.test(l)))return '<blockquote>'+il(L.map(l=>l.replace(/^> ?/,'')).join(' '))+'</blockquote>';
- return '<p>'+il(L.join(' '))+'</p>'}).join('').replace(/src="\/assets\/(journal|services)\//g,'src="/admin/img?p=$1/')}
-function upd(){pv.innerHTML=md(ta.value);document.getElementById('cnt').textContent=ta.value.replace(/```[\s\S]*?```|<[^>]+>|[#*>|`\-]/g,'').length+' знаков'}
-ta.addEventListener('input',upd);upd();
-function wrap(a,b,ph){const s=ta.selectionStart,en=ta.selectionEnd,sel=ta.value.slice(s,en)||ph;ta.setRangeText(a+sel+b,s,en,'select');ta.focus();upd()}
-function line(p,ph){const s=ta.selectionStart;const ls=ta.value.lastIndexOf('\n',s-1)+1;ta.setRangeText(p,ls,ls,'end');if(ta.selectionStart===ta.selectionEnd&&ph){}ta.focus();upd()}
-function ins(t){const s=ta.selectionStart;ta.setRangeText('\n\n'+t+'\n\n',s,s,'end');ta.focus();upd()}
+ if(L.every(l=>/^\s*\d+\. /.test(l)))return '<ol start="'+parseInt(L[0])+'">'+L.map(l=>'<li>'+il(l.replace(/^\s*\d+\. /,''))+'</li>').join('')+'</ol>';
+ if(L.every(l=>/^> ?/.test(l)))return '<blockquote><p>'+il(L.map(l=>l.replace(/^> ?/,'')).join(' '))+'</p></blockquote>';
+ return '<p>'+il(L.join(' '))+'</p>'}).join('')}
+// обратно: визуальный → markdown
+function inl(n){let o='';n.childNodes.forEach(c=>{if(c.nodeType===3){o+=c.textContent.replace(/\s+/g,' ');return}if(c.nodeType!==1)return;const t=c.tagName;const x=inl(c);
+ if(t==='B'||t==='STRONG')o+=x.trim()?'**'+x.trim()+'**'+(/\s$/.test(x)?' ':''):x;else if(t==='I'||t==='EM')o+=x.trim()?'*'+x.trim()+'*'+(/\s$/.test(x)?' ':''):x;
+ else if(t==='A')o+='['+x.trim()+']('+(c.getAttribute('href')||'')+')';else if(t==='CODE')o+='`'+c.textContent+'`';else if(t==='BR')o+=' ';else if(t==='IMG'||(c.classList&&c.classList.contains('cap')))return;else o+=x});return o.replace(/\*\*\*\*/g,'')}
+function toMd(root){const out=[];root.childNodes.forEach(n=>{if(n.nodeType===3){if(n.textContent.trim())out.push(n.textContent.trim());return}if(n.nodeType!==1)return;const t=n.tagName;
+ if(n.classList.contains('raw')){out.push(decodeURIComponent(n.dataset.md));return}
+ const imgs=n.querySelectorAll?[...n.querySelectorAll('img')]:[];
+ if(t==='H1'||t==='H2'){const x=inl(n).trim();if(x)out.push('## '+x);return}
+ if(/^H[3-6]$/.test(t)){const x=inl(n).trim();if(x)out.push('### '+x);return}
+ if(t==='UL'||t==='OL'){const li=[...n.querySelectorAll('li')].map(l=>inl(l).trim()).filter(Boolean);if(li.length)out.push(li.map((x,i)=>(t==='UL'?'- ':(i+(parseInt(n.getAttribute('start'))||1))+'. ')+x).join('\n'));return}
+ if(t==='BLOCKQUOTE'){const x=inl(n).trim();if(x)out.push('> '+x);return}
+ imgs.forEach(im=>out.push('!['+(im.getAttribute('alt')||'').replace(/[\[\]]/g,'')+']('+(im.dataset.src||im.getAttribute('src'))+')'));
+ const x=inl(n).trim();if(x)out.push(x)});return out.join('\n\n')}
+function cnt(){document.getElementById('cnt').textContent=ta.value.replace(/```[\s\S]*?```|<[^>]+>|[#*>|`\-]/g,'').length+' знаков'}
+function syncFromVis(){ta.value=toMd(vis);cnt()}
+function render(){vis.innerHTML=md(ta.value)||'<p><br></p>';pv.innerHTML=md(ta.value);cnt()}
+document.execCommand('defaultParagraphSeparator',false,'p');
+vis.addEventListener('input',syncFromVis);
+vis.addEventListener('paste',ev=>{ev.preventDefault();const t=(ev.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+ta.addEventListener('input',()=>{pv.innerHTML=md(ta.value);cnt()});
+function setMode(m){mode=m;if(m==='vis'){render()}else{syncFromVis();pv.innerHTML=md(ta.value)}
+ document.getElementById('wv').hidden=m!=='vis';document.getElementById('wc').hidden=m==='vis';document.querySelector('.pv').hidden=m==='vis';document.querySelector('.ed').classList.toggle('one',m==='vis');
+ document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+// кнопки: в визуальном — как в Word, в «Коде» — вставляют разметку
+function wrap(a,b,ph){const s=ta.selectionStart,en=ta.selectionEnd,sel=ta.value.slice(s,en)||ph;ta.setRangeText(a+sel+b,s,en,'select');ta.focus();pv.innerHTML=md(ta.value)}
+function line(p){const s=ta.selectionStart;const ls=ta.value.lastIndexOf('\n',s-1)+1;ta.setRangeText(p,ls,ls,'end');ta.focus();pv.innerHTML=md(ta.value)}
+function fmt(tag){vis.focus();document.execCommand('formatBlock',false,tag);syncFromVis()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onmousedown=ev=>ev.preventDefault());
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+ if(a==='img'){up('image');return}
+ if(mode==='vis'){vis.focus();
+  if(a==='h2')fmt('H2');if(a==='h3')fmt('H3');if(a==='p')fmt('P');if(a==='q')fmt('BLOCKQUOTE');
+  if(a==='b')document.execCommand('bold');if(a==='i')document.execCommand('italic');
+  if(a==='ul')document.execCommand('insertUnorderedList');if(a==='ol')document.execCommand('insertOrderedList');
+  if(a==='a'){const u=prompt('Адрес ссылки (например /services/bitrix/ или https://…). Сначала выделите слова.');if(u)document.execCommand('createLink',false,u)}
+  if(a==='un')document.execCommand('unlink');
+  syncFromVis();return}
  if(a==='b')wrap('**','**','жирный');if(a==='i')wrap('*','*','курсив');if(a==='h2')line('## ');if(a==='h3')line('### ');if(a==='ul')line('- ');if(a==='ol')line('1. ');if(a==='q')line('> ');
- if(a==='a'){const u=prompt('Адрес ссылки (например /services/bitrix/ или https://…)');if(u)wrap('[','](' + u + ')','текст ссылки')}
- if(a==='img')document.getElementById('upf').click()});
+ if(a==='a'){const u=prompt('Адрес ссылки');if(u)wrap('[','](' + u + ')','текст ссылки')}});
 const log=document.getElementById('log');
 function say(t){log.style.display='block';log.textContent=t}
+function insImg(url,cap){if(mode==='vis'){vis.focus();document.execCommand('insertHTML',false,'<p class="imgp"><img src="'+asrc(url)+'" data-src="'+e(url)+'" alt="'+e(cap)+'"><span class="cap">'+e(cap||'без подписи')+'</span></p><p><br></p>');syncFromVis()}
+ else{const s=ta.selectionStart;ta.setRangeText('\n\n!['+cap+']('+url+')\n\n',s,s,'end');pv.innerHTML=md(ta.value)}}
 async function up(kind,target){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(!f.files[0])return;const fd=new FormData();fd.append('t',T);fd.append('s',document.getElementById('slug').value);fd.append('kind',kind);fd.append('target',target||'');fd.append('file',f.files[0]);say('Загружаю картинку…');
  const r=await fetch('/admin/upload',{method:'POST',body:fd});const j=await r.json();if(!j.ok){say('Ошибка: '+j.error);return}
- if(kind==='image'){const cap=prompt('Подпись к картинке (что на ней):','')||'';ins('!['+cap+']('+j.url+')')}say('Картинка сохранена: '+j.name+'. Не забудьте «Опубликовать».');loadImgs()};f.click()}
-document.getElementById('upf').onclick=e=>{e.preventDefault();up('image')};
-document.getElementById('cov').onclick=e=>{e.preventDefault();up('cover')};
-async function loadImgs(){const r=await fetch('/admin/imgs?t='+T+'&s='+encodeURIComponent(document.getElementById('slug').value)+'&body='+encodeURIComponent((ta.value.match(/\/assets\/[a-z]+\/[^)\s"]+/g)||[]).join(',')));const j=await r.json();
- document.getElementById('imgs').innerHTML=j.items.map(x=>'<div><img src="'+x.thumb+'" loading="lazy"><span>'+x.name+(x.cover?' · обложка':'')+'</span>'+(x.can?'<button data-r="'+x.name+'">Заменить</button>':'<span class="mut">картинка кейса</span>')+'</div>').join('')||'<span class="mut">Картинок пока нет</span>';
+ if(kind==='image'){const cap=prompt('Подпись к картинке (что на ней):','')||'';insImg(j.url,cap)}
+ else{document.querySelectorAll('img').forEach(i=>{if(i.src.includes(j.name))i.src=i.src.split('&v=')[0]+'&v='+Date.now()})}
+ say('Картинка сохранена: '+j.name+'. Нажмите «Сохранить и опубликовать», чтобы она появилась на сайте.');loadImgs()};f.click()}
+document.getElementById('cov').onclick=ev=>{ev.preventDefault();up('cover')};
+async function loadImgs(){if(mode==='vis')syncFromVis();const r=await fetch('/admin/imgs?t='+T+'&s='+encodeURIComponent(document.getElementById('slug').value)+'&body='+encodeURIComponent((ta.value.match(/\/assets\/[a-z]+\/[^)\s"]+/g)||[]).join(',')));const j=await r.json();
+ document.getElementById('imgs').innerHTML=j.items.map(x=>'<div><img src="'+x.thumb+'&v='+Date.now()+'" loading="lazy"><span>'+x.name+(x.cover?' · обложка':'')+'</span>'+(x.can?'<button type="button" data-r="'+x.name+'">Заменить</button>':'<span class="mut">картинка кейса</span>')+'</div>').join('')||'<span class="mut">Картинок пока нет</span>';
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>up(b.dataset.r===S+'.jpg'?'cover':'replace',b.dataset.r))}
-loadImgs();
-document.getElementById('f').onsubmit=async e=>{e.preventDefault();const btn=document.getElementById('go');btn.disabled=true;say('Сохраняю, собираю сайт и отправляю… это 30–90 секунд.');
- const r=await fetch('/admin/save',{method:'POST',body:new URLSearchParams(new FormData(e.target))});const j=await r.json();btn.disabled=false;
+// подпись картинки — по клику
+vis.addEventListener('click',ev=>{const p=ev.target.closest('.imgp');if(!p||ev.target.tagName==='A')return;const im=p.querySelector('img');const c=prompt('Подпись к картинке (пусто — оставить; «-» — удалить картинку):',im.getAttribute('alt')||'');if(c===null)return;if(c==='-'){p.remove()}else if(c){im.setAttribute('alt',c);p.querySelector('.cap').textContent=c}syncFromVis()});
+render();setMode('vis');loadImgs();
+document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();if(mode==='vis')syncFromVis();const btn=document.getElementById('go');btn.disabled=true;say('Сохраняю, собираю сайт и отправляю… это 30–90 секунд.');
+ const r=await fetch('/admin/save',{method:'POST',body:new URLSearchParams(new FormData(ev.target))});const j=await r.json();btn.disabled=false;
  say((j.ok?'✓ Готово. ':'✗ ')+(j.log||j.error||'')+(j.url?'\n\nНа сайте через 1–2 минуты: '+location.origin+j.url:''));if(j.ok&&j.slug&&j.slug!==S)location.href='/admin/edit?t='+T+'&s='+j.slug};
 '''
 
@@ -261,10 +302,10 @@ class H(BaseHTTPRequestHandler):
             <div class="card"><label>Заголовок для поиска (title, до 70 знаков)</label><input type="text" name="title" value="{g("title")}" required maxlength="140">
             <label>Заголовок на странице (H1) — слова в *звёздочках* выделяются цветом</label><input type="text" name="h1" value="{g("h1")}">
             <label>Описание (description, до 160 знаков)</label><input type="text" name="description" value="{g("description")}" maxlength="300">{extra}</div>
-            <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>Текст</b><span class="mut" id="cnt"></span></div>
-            <div class="tb"><button type="button" data-a="h2">Заголовок</button><button type="button" data-a="h3">Подзаголовок</button><button type="button" data-a="b"><b>Ж</b></button><button type="button" data-a="i"><i>К</i></button><button type="button" data-a="ul">• Список</button><button type="button" data-a="ol">1. Список</button><button type="button" data-a="q">❝ Цитата</button><button type="button" data-a="a">🔗 Ссылка</button><button type="button" id="upf">🖼 Картинка в текст</button></div>
-            <textarea id="body" name="body" spellcheck="true">{esc(body)}</textarea>
-            <p class="mut">Пустая строка — новый абзац. <b>**жирный**</b>, *курсив*, «## » — заголовок, «- » — список. Блоки &lt;div data-w…&gt; — живые графики и тесты, их лучше не трогать.</p></div>
+            <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div class="row"><b>Текст</b><span class="seg"><button type="button" data-m="vis" class="on">Визуально</button><button type="button" data-m="code">Код</button></span></div><span class="mut" id="cnt"></span></div>
+            <div class="tb"><button type="button" data-a="h2">Заголовок</button><button type="button" data-a="h3">Подзаголовок</button><button type="button" data-a="p">Обычный текст</button><button type="button" data-a="b"><b>Ж</b></button><button type="button" data-a="i"><i>К</i></button><button type="button" data-a="ul">• Список</button><button type="button" data-a="ol">1. Список</button><button type="button" data-a="q">❝ Цитата</button><button type="button" data-a="a">🔗 Ссылка</button><button type="button" data-a="un">Убрать ссылку</button><button type="button" data-a="img">🖼 Картинка в текст</button></div>
+            <div id="wv"><div id="vis" class="vis" contenteditable="true" spellcheck="true"></div><p class="mut">Пишите как в Word: выделите слова и нажмите кнопку. Клик по картинке — поменять подпись или удалить её (напишите «-»). Серые блоки — живые графики, тесты и таблицы: здесь они защищены от случайной правки, менять их можно в режиме «Код».</p></div>
+            <div id="wc" hidden><textarea id="body" name="body" spellcheck="true">{esc(body)}</textarea><p class="mut">Режим для тонкой правки: пустая строка — новый абзац, **жирный**, *курсив*, «## » — заголовок, «- » — список.</p></div></div>
             <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>Картинки</b><button class="btn g" id="cov">Загрузить обложку</button></div><p class="mut">Обложка обрезается до {TYPES[t][3][0]}×{TYPES[t][3][1]}. Картинки в текст — до 1600 px по ширине.</p><div class="imgs" id="imgs"></div></div>
             </div><div class="card pv"><b>Предпросмотр</b><div id="pv"></div></div></div></form><script>{EDIT_JS}</script>'''
             return self.send(200, page(mget(meta, 'title') or 'Новая запись', body_html.replace('<body>', '')).replace('<body>', f'<body data-t="{t}" data-s="{esc(s)}">', 1))
