@@ -509,3 +509,18 @@ v.addEventListener('click',()=>v.paused?v.play():v.pause());
     function run(){var v={};ins.forEach(function(x){v[x.name]=parseFloat(String(x.value).replace(',','.'))||0});outs.forEach(function(o){try{var r=Function.apply(null,Object.keys(v).concat('return ('+o.dataset.f+')')).apply(null,Object.keys(v).map(function(k){return v[k]}));var d=+(o.dataset.d||0);o.textContent=isFinite(r)?fmt(r.toFixed(d)).replace('.',','):'—'}catch(e){o.textContent='—'}})}
     ins.forEach(function(x){x.addEventListener('input',run)});run()});
 })();
+
+// 05.12.2026 (Ник): журнал — первые 15 статей, дальше кнопка «Показать ещё» (+15). Без JS видны все — ссылки для поиска остаются в HTML.
+(function () {
+  var box = document.getElementById('jr-posts'), btn = document.getElementById('jr-more');
+  if (!box || !btn) return;
+  var step = +box.getAttribute('data-step') || 15, items = Array.prototype.slice.call(box.children), shown = step;
+  function show() {
+    items.forEach(function (el, i) { el.style.display = i < shown ? '' : 'none'; });
+    var left = items.length - shown;
+    if (left <= 0) btn.parentNode.style.display = 'none';
+    else btn.firstChild.nodeValue = 'Показать ещё ' + Math.min(step, left) + ' из ' + left + ' ';
+  }
+  btn.addEventListener('click', function () { shown += step; show(); });
+  show();
+})();

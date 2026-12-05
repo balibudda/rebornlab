@@ -585,7 +585,7 @@ write('journal/index.html', shell({
   canonical: '/journal/', current: '/journal/',
   jsonLd: [crumbsLd([['Главная', '/'], ['Журнал', '/journal/']])],
   body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/']])}<div class="kicker" style="margin-top:18px">Lab notes</div><h1>Журнал <span style="color:var(--acc)">лаборатории</span></h1><p class="sub">Разборы, кейсы и инструкции: то, что сами применяем в проектах.</p></div>
-  <div class="wrap"><h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Все статьи</h2><div class="posts">${POSTS.map(postCard).join('') || '<p class="muted">Скоро здесь появятся первые материалы.</p>'}</div></div>
+  <div class="wrap"><h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Все статьи</h2><div class="posts" id="jr-posts" data-step="15">${POSTS.map(postCard).join('') || '<p class="muted">Скоро здесь появятся первые материалы.</p>'}</div>${POSTS.length > 15 ? `<p style="text-align:center;margin:30px 0 0"><button class="btn" id="jr-more" type="button">Показать ещё <span class="arrow">↓</span></button></p>` : ''}</div>
   <section class="sec"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Сайт не открывается или нужен новый? <em>Поможем.</em></h2>${leadForm('f-jr')}</div></div></section>`,
 }))
 for (const p of POSTS) {
