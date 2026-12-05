@@ -2,7 +2,7 @@
 1. Опубликовать готовые черновики: baza-znanij-ii-pomoshchnik-na-dokumentah, kak-stavit-zadachu-nejroseti-rezultat-s-pervogo-raza (`python3 -I drafts/pub.py <slug…>`).
 2. Дописать 10 остановленных (проверить, что уже лежит в content/journal и src/assets/journal): calm-web-navyazchivye-okna-ubivayut-konversiyu, ustalost-ot-podpisok-svoe-vmesto-arendy, zakrytyj-klub-platnyj-dostup-na-sajte, priem-platezhej-i-podpiski-na-sajte-2027, claude-code-v-rabote-nash-opyt, claude-chatgpt-gemini-chto-vybrat-2027, s-marketplejsa-na-svoj-sajt-bez-narushenij, yunit-ekonomika-sellera-2027-kalkulyator, trendy-ii-2027-ot-chat-botov-k-agentam, mify-i-puzyri-2027-sajty-seo-nejroseti.
 3. Оставшиеся темы ниже: headless CMS, бесплатные способы продвижения, контент-маркетинг с заявками, права на ИИ-контент, ИИ-инструменты для селлеров, Build in Public; обновить хаб glavnye-problemy-vladelcev-sajtov-2027 ссылками на новые статьи; «Читайте также» по теме, а не по рубрике.
-4. Обложка «8 правил работы с данными в ИИ» (reglament-ii-dlya-biznesa-dannye) — ждём исправленную от Ника (искажены буквы «цены»).
+4. Обложка «Аналитика врёт» (dark-social-analitika-vret-2027) — ждём исправленную от Ника: «88 человек, 113 переходов» вместо «88 переходов из 113». Обложки Ника берутся из ~/Downloads (порядок — CLAUDE.md, «ОБЛОЖКИ ОТ НИКА»).
 5. IndexNow — всё накопленное за 05.12 (≈80 адресов) одним пакетом, только по команде Ника.
 6. Голосовой помощник /demo/draft-golos/ — дальше только по решению Ника (SpeechKit платно, своё лицо, постоянный адрес).
 
