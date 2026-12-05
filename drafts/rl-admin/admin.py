@@ -76,6 +76,23 @@ def mset(meta, k, v):
         if row[0] == k: row[1] = v; return
     meta.append([k, v])
 
+def style_check(t, slug, meta, body):
+    """05.12 правила Ника (drafts/svc-check.py из репо): разделы ≥2000, тире, жирные начала, короткие фразы, вопросы 5–9. Возвращает список замечаний."""
+    d = f'/tmp/rl-admin-check/{t}'; os.makedirs(d, exist_ok=True); fp = f'{d}/{slug}.md'
+    write_md(fp, [r[:] for r in meta], body)
+    try:
+        out = subprocess.run(['python3', '-I', os.path.join(SITE, 'drafts/svc-check.py'), fp], capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return []
+    probs = []
+    m = re.search(r'разделы<2000: (\d+) из (\d+) \(мин (\d+)\)', out)
+    if m: probs.append(f'разделов короче 2000 знаков: {m.group(1)} из {m.group(2)} (самый короткий {m.group(3)})')
+    m = re.search(r'СТИЛЬ: (.+)$', out.strip(), re.M)
+    if m: probs += [x.strip() for x in m.group(1).split(',')]
+    m = re.search(r'СТОП: ([^ ].*?)  ', out)
+    if m: probs.append('ИИ-штампы: ' + m.group(1))
+    return probs
+
 def run(cmd, timeout=240):
     r = subprocess.run(cmd, cwd=SITE, capture_output=True, text=True, timeout=timeout, env={**os.environ, 'HOME': '/root'})
     return r.returncode, (r.stdout + r.stderr).strip()
@@ -196,7 +213,9 @@ function toMd(root){const out=[];root.childNodes.forEach(n=>{if(n.nodeType===3){
  imgs.forEach(im=>out.push('!['+(im.getAttribute('alt')||'').replace(/[\[\]]/g,'')+']('+(im.dataset.src||im.getAttribute('src'))+')'));
  const x=inl(n).trim();if(x)out.push(x)});return out.join('\n\n')}
 function cnt(){const clean=x=>x.replace(/```[\s\S]*?```|<[^>]+>|[#*>|`\-]/g,'').replace(/\s+/g,' ').trim().length;const main=ta.value.split(/\n## Частые вопросы\s*\n/)[0];const segs=main.split(/^#{2,3} .*$/m).slice(1).map(clean);const sh=segs.filter(n=>n<2000).length;
- document.getElementById('cnt').innerHTML=clean(ta.value)+' знаков · заголовков: '+segs.length+(sh?' · <span class="secw" title="Правило: между заголовками минимум 2000 знаков">короче 2000 знаков: '+sh+'</span>':' · разделы ок')}
+ const plain=main.replace(/```[\s\S]*?```|<div[\s\S]*?<\/div>/g,' ');const dash=(plain.match(/\s—\s/g)||[]).length,dmax=Math.max(1,Math.floor(clean(plain)/1500)),leads=(plain.match(/^\*\*[^*\n]{2,80}\*\*/gm)||[]).length;const sents=plain.split(/\n\s*\n/).filter(p=>p.trim()&&!/^\s*(#|-|>|1\.|\||!\[)/.test(p)).flatMap(p=>p.replace(/[*`]/g,'').split(/(?<=[.!?…])\s+/)).filter(x=>x.trim().length>1);const shortp=Math.round(100*sents.filter(x=>(x.toLowerCase().match(/[а-яёa-z0-9]+/g)||[]).length<=5).length/Math.max(1,sents.length));
+ const w=(ok,t)=>ok?t:'<span class="secw">'+t+'</span>';
+ document.getElementById('cnt').innerHTML=clean(ta.value)+' знаков · заголовков: '+segs.length+' · '+w(!sh,sh?'короче 2000: '+sh:'разделы ок')+' · '+w(dash<=dmax,'тире '+dash+'/'+dmax)+' · '+w(leads<=4,'жирных начал '+leads+'/4')+' · '+w(shortp>=12,'коротких фраз '+shortp+'%')}
 function syncFromVis(){ta.value=toMd(vis);cnt()}
 function render(){vis.innerHTML=md(ta.value)||'<p><br></p>';pv.innerHTML=md(ta.value);cnt()}
 document.execCommand('defaultParagraphSeparator',false,'p');
@@ -240,7 +259,8 @@ async function loadImgs(){if(mode==='vis')syncFromVis();const r=await fetch('/ad
 vis.addEventListener('click',ev=>{const p=ev.target.closest('.imgp');if(!p||ev.target.tagName==='A')return;const im=p.querySelector('img');const c=prompt('Подпись к картинке (пусто — оставить; «-» — удалить картинку):',im.getAttribute('alt')||'');if(c===null)return;if(c==='-'){p.remove()}else if(c){im.setAttribute('alt',c);p.querySelector('.cap').textContent=c}syncFromVis()});
 render();setMode('vis');loadImgs();
 document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();if(mode==='vis')syncFromVis();const btn=document.getElementById('go');btn.disabled=true;say('Сохраняю, собираю сайт и отправляю… это 30–90 секунд.');
- const r=await fetch('/admin/save',{method:'POST',body:new URLSearchParams(new FormData(ev.target))});const j=await r.json();btn.disabled=false;
+ const fd=new FormData(ev.target);if(window.FORCE){fd.append('force','1');window.FORCE=false}const r=await fetch('/admin/save',{method:'POST',body:new URLSearchParams(fd)});const j=await r.json();btn.disabled=false;
+ if(j.check){say('⚠ '+j.error);const b=document.createElement('button');b.type='button';b.className='btn g';b.style.marginTop='10px';b.textContent='Опубликовать всё равно';b.onclick=()=>{window.FORCE=true;document.getElementById('go').click()};log.appendChild(document.createElement('br'));log.appendChild(b);return}
  say((j.ok?'✓ Готово. ':'✗ ')+(j.log||j.error||'')+(j.url?'\n\nНа сайте через 1–2 минуты: '+location.origin+j.url:''));if(j.ok&&j.slug&&j.slug!==S)location.href='/admin/edit?t='+T+'&s='+j.slug};
 '''
 
@@ -380,6 +400,11 @@ class H(BaseHTTPRequestHandler):
                     if f.get('category') in CATS: mset(meta, 'category', f['category'])
                     mset(meta, 'draft', 'true' if f.get('draft') else 'false')
                     if not mget(meta, 'time') and f.get('draft') != '1': mset(meta, 'time', '"' + msk_now().strftime('%H:%M') + '"')
+                is_draft = t == 'journal' and mget(meta, 'draft') == 'true'
+                if not is_draft and f.get('force') != '1':
+                    probs = style_check(t, s, meta, f.get('body', ''))
+                    if probs:
+                        return self.json({'ok': False, 'check': True, 'error': 'Перед публикацией текст не прошёл проверку (правила: между заголовками ≥2000 знаков, тире «—» не чаще раза на 1500 знаков, жирных начал абзаца ≤4, коротких фраз ≥12 %, вопросов 5–9):\n• ' + '\n• '.join(probs) + '\n\nИсправьте или нажмите «Опубликовать всё равно».'})
                 write_md(os.path.join(d, s + '.md'), meta, f.get('body', ''))
                 ok, log = publish(t, s, title)
                 url = f'/{"journal" if t == "journal" else "services"}/{s}/'
