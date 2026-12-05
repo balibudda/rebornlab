@@ -7,7 +7,7 @@ for s in slugs:
     p = f'content/journal/{s}.md'
     out = subprocess.run(['python3', '-I', 'drafts/svc-check.py', p], capture_output=True, text=True).stdout
     imgs = [f for f in os.listdir('src/assets/journal') if f.startswith(s)]
-    if 'разделы ок' in out and 'стиль ок' in out and len(imgs) >= 3: ok.append(s)
+    if 'разделы ок' in out and 'СТОП' not in out and len(imgs) >= 3: ok.append(s)  # 06.12: стиль — подсказка, не запрет
     else: print('НЕ ПРОШЛА:', s, out.strip()[-160:], 'картинок', len(imgs))
 if not ok: sys.exit(1)
 msk = datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=3); D, T = msk.strftime('%Y-%m-%d'), msk.strftime('%H:%M')

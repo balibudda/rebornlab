@@ -1,4 +1,5 @@
-# Проверка md-страниц услуг (05.12.2026): объём текста, число вопросов, стоп-фразы ИИ-штампов.
+# Проверка md-страниц (услуги и журнал): стоп-фразы, пустые разделы, подсказки по стилю (06.12 — гибко, без порогов в знаках).
+# «разделы ок» и отсутствие «СТОП» — обязательны; «СТИЛЬ: …» — подсказки, публикацию не блокируют.
 import re, sys, glob, os
 BAN = ['комплексный подход','индивидуальный подход','под ключ','команда профессионалов','надёжный партнёр','надежный партнер',
  'в современном мире','в наше время','не просто','играет ключевую роль','важно отметить','стоит отметить','следует отметить','давайте',
@@ -17,27 +18,36 @@ for f in files:
     meta = dict(l.split(':', 1) for l in fm.split('\n') if ':' in l)
     low = t.lower()
     bad = [b for b in BAN if b in low]
-    # 05.12 ПРАВИЛО Ника: между заголовками минимум 2000 знаков (живые блоки и код не считаются текстом)
-    segs = re.split(r'^#{2,3} .*$', main, flags=re.M)[1:]   # основной текст до «Частые вопросы»
-    short = [len(clean(re.sub(r'<div[\s\S]*?</div>\s*$', '', x, flags=re.M)).strip()) for x in segs]
-    sh = [n for n in short if n < 2000]
-    rule = f"разделы<2000: {len(sh)} из {len(short)} (мин {min(short) if short else 0})" if sh else "разделы ок"
-    # 05.12 ПРАВИЛА СТИЛЯ Ника (признаки ИИ): тире ≤1 на 1500 знаков, жирных начал абзаца ≤4, коротких предложений (≤5 слов) ≥12 %, вопросов 5–9, «Коротко» только в журнале, «честно» ≤2
+    # 06.12 Ник: «норму сделай гибкой и удобной, не привязывайся к количеству знаков». Никаких порогов в знаках:
+    # ловим только явные узоры, а не длину. Разделы: плохо, если под заголовком почти пусто (меньше 3 предложений).
+    nosent = lambda s: [x for x in re.split(r'(?<=[.!?…])\s+', clean(re.sub(r'<div[\s\S]*?</div>', ' ', s))) if len(x.strip()) > 2]
+    segs = re.split(r'^#{2,3} .*$', main, flags=re.M)[1:]
+    thin = [k for k, x in enumerate(segs) if len(nosent(x)) < 3]
+    rule = f"пустые разделы: {len(thin)} из {len(segs)}" if thin else "разделы ок"
+    # Стиль — подсказки, а не запрет: доли от числа предложений/абзацев, без привязки к знакам.
     txt = re.sub(r'```[\s\S]*?```|<div[\s\S]*?</div>|^\|.*$|^!\[.*$', ' ', main, flags=re.M)
-    clean_main = len(clean(txt))
-    dashes = len(re.findall(r'\s—\s', txt)); dash_max = max(1, clean_main // 1500)
-    leads = len(re.findall(r'(?m)^\*\*[^*\n]{2,80}\*\*', txt))
     paras = [x for x in re.split(r'\n\s*\n', txt) if x.strip() and not x.lstrip().startswith(('#', '-', '>', '1.', '|'))]
     sents = [x for pp in paras for x in re.split(r'(?<=[.!?…])\s+', re.sub(r'[*`]', '', pp)) if len(x.strip()) > 1]
-    short = sum(1 for x in sents if len(re.findall(r'[а-яёa-z0-9]+', x.lower())) <= 5) / max(1, len(sents))
+    ns = max(1, len(sents))
+    dashes = len(re.findall(r'\s—\s', txt))
+    leads = len(re.findall(r'(?m)^\*\*[^*\n]{2,80}\*\*', txt))
+    short = sum(1 for x in sents if len(re.findall(r'[а-яёa-z0-9]+', x.lower())) <= 5) / ns
+    lens = [len(re.findall(r'[а-яёa-z0-9]+', x.lower())) for x in sents]
+    avg = sum(lens) / ns; sd = (sum((l - avg) ** 2 for l in lens) / ns) ** .5 if lens else 0
     honest = len(re.findall(r'(?i)честн', body))
+    LINKS = ['начнём с того', 'теперь о ', 'отдельно про', 'что из этого следует', 'таким образом', 'ниже разбираем', 'причин несколько',
+             'разберём по', 'и последнее', 'где тогда', 'парадоксально', 'самое важное собрано', 'подведём итог', 'в заключение']
+    starts = [x.strip().lower() for x in sents]   # связки ищем только в начале предложения
+    links = [w.strip() for w in LINKS if any(s.startswith(w) for s in starts)]
     is_svc = '/services/' in f
     st = []
-    if dashes > dash_max: st.append(f'тире {dashes}>{dash_max}')
-    if leads > 4: st.append(f'жирных начал {leads}>4')
-    if short < 0.12: st.append(f'коротких {short:.0%}<12%')
-    if qs and not 5 <= len(qs) <= 9: st.append(f'вопросов {len(qs)} (нужно 5–9)')
+    if dashes / ns > 0.2: st.append(f'тире часто: {dashes} на {len(sents)} предложений')
+    if leads > 4 and leads / max(1, len(paras)) > 0.2: st.append(f'жирные начала у {leads} абзацев из {len(paras)}')
+    if len(sents) > 30 and short < 0.05: st.append(f'почти нет коротких фраз ({short:.0%})')
+    if len(sents) > 30 and sd < 4: st.append('предложения одной длины')
+    if qs and not 3 <= len(qs) <= 10: st.append(f'вопросов в конце {len(qs)}')
     if is_svc and re.search(r'^>\s*\*\*Коротко', main.lstrip(), re.M): st.append('«Коротко» на услуге')
-    if honest > 2: st.append(f'«честно» {honest}>2')
+    if honest > 3: st.append(f'«честно» {honest} раз')
+    if links: st.append('служебные связки: ' + '; '.join(links))
     style = 'стиль ок' if not st else 'СТИЛЬ: ' + ', '.join(st)
     print(f"{os.path.basename(f):28} текст {len(clean(main).strip()):6}  вопросов {len(qs):2}  ответы {min(ans) if ans else 0}-{max(ans) if ans else 0} (сумма {sum(ans)})  title {len(meta.get('title','').strip())}  desc {len(meta.get('description','').strip())}  {'СТОП: '+', '.join(bad) if bad else 'ok'}  {rule}  {style}")

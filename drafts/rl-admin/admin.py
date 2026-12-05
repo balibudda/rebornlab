@@ -77,7 +77,7 @@ def mset(meta, k, v):
     meta.append([k, v])
 
 def style_check(t, slug, meta, body):
-    """05.12 правила Ника (drafts/svc-check.py из репо): разделы ≥2000, тире, жирные начала, короткие фразы, вопросы 5–9. Возвращает список замечаний."""
+    """06.12 гибкая проверка (drafts/svc-check.py из репо): пустые разделы, частые тире, жирные начала, служебные связки, штампы — без порогов в знаках. Возвращает список подсказок."""
     d = f'/tmp/rl-admin-check/{t}'; os.makedirs(d, exist_ok=True); fp = f'{d}/{slug}.md'
     write_md(fp, [r[:] for r in meta], body)
     try:
@@ -85,8 +85,8 @@ def style_check(t, slug, meta, body):
     except Exception:
         return []
     probs = []
-    m = re.search(r'разделы<2000: (\d+) из (\d+) \(мин (\d+)\)', out)
-    if m: probs.append(f'разделов короче 2000 знаков: {m.group(1)} из {m.group(2)} (самый короткий {m.group(3)})')
+    m = re.search(r'пустые разделы: (\d+) из (\d+)', out)
+    if m: probs.append(f'разделов почти без текста (меньше 3 предложений): {m.group(1)} из {m.group(2)}')
     m = re.search(r'СТИЛЬ: (.+)$', out.strip(), re.M)
     if m: probs += [x.strip() for x in m.group(1).split(',')]
     m = re.search(r'СТОП: ([^ ].*?)  ', out)
@@ -212,10 +212,10 @@ function toMd(root){const out=[];root.childNodes.forEach(n=>{if(n.nodeType===3){
  if(t==='BLOCKQUOTE'){const x=inl(n).trim();if(x)out.push('> '+x);return}
  imgs.forEach(im=>out.push('!['+(im.getAttribute('alt')||'').replace(/[\[\]]/g,'')+']('+(im.dataset.src||im.getAttribute('src'))+')'));
  const x=inl(n).trim();if(x)out.push(x)});return out.join('\n\n')}
-function cnt(){const clean=x=>x.replace(/```[\s\S]*?```|<[^>]+>|[#*>|`\-]/g,'').replace(/\s+/g,' ').trim().length;const main=ta.value.split(/\n## Частые вопросы\s*\n/)[0];const segs=main.split(/^#{2,3} .*$/m).slice(1).map(clean);const sh=segs.filter(n=>n<2000).length;
+function cnt(){const clean=x=>x.replace(/```[\s\S]*?```|<[^>]+>|[#*>|`\-]/g,'').replace(/\s+/g,' ').trim().length;const main=ta.value.split(/\n## Частые вопросы\s*\n/)[0];const segs=main.split(/^#{2,3} .*$/m).slice(1).map(clean);const sh=main.split(/^#{2,3} .*$/m).slice(1).filter(s=>s.replace(/<div[\s\S]*?<\/div>/g,' ').split(/(?<=[.!?…])\s+/).filter(x=>x.replace(/[#*>|`\-\s]/g,'').length>2).length<3).length;
  const plain=main.replace(/```[\s\S]*?```|<div[\s\S]*?<\/div>/g,' ');const dash=(plain.match(/\s—\s/g)||[]).length,dmax=Math.max(1,Math.floor(clean(plain)/1500)),leads=(plain.match(/^\*\*[^*\n]{2,80}\*\*/gm)||[]).length;const sents=plain.split(/\n\s*\n/).filter(p=>p.trim()&&!/^\s*(#|-|>|1\.|\||!\[)/.test(p)).flatMap(p=>p.replace(/[*`]/g,'').split(/(?<=[.!?…])\s+/)).filter(x=>x.trim().length>1);const shortp=Math.round(100*sents.filter(x=>(x.toLowerCase().match(/[а-яёa-z0-9]+/g)||[]).length<=5).length/Math.max(1,sents.length));
  const w=(ok,t)=>ok?t:'<span class="secw">'+t+'</span>';
- document.getElementById('cnt').innerHTML=clean(ta.value)+' знаков · заголовков: '+segs.length+' · '+w(!sh,sh?'короче 2000: '+sh:'разделы ок')+' · '+w(dash<=dmax,'тире '+dash+'/'+dmax)+' · '+w(leads<=4,'жирных начал '+leads+'/4')+' · '+w(shortp>=12,'коротких фраз '+shortp+'%')}
+ document.getElementById('cnt').innerHTML=clean(ta.value)+' знаков · заголовков: '+segs.length+' · '+w(!sh,sh?'пустых разделов: '+sh:'разделы ок')+' · '+w(dash<=Math.max(2,sents.length*0.2),'тире '+dash+' на '+sents.length+' предл.')+' · '+w(leads<=4,'жирных начал '+leads)+' · '+w(sents.length<30||shortp>=5,'коротких фраз '+shortp+'%')}
 function syncFromVis(){ta.value=toMd(vis);cnt()}
 function render(){vis.innerHTML=md(ta.value)||'<p><br></p>';pv.innerHTML=md(ta.value);cnt()}
 document.execCommand('defaultParagraphSeparator',false,'p');
@@ -404,7 +404,7 @@ class H(BaseHTTPRequestHandler):
                 if not is_draft and f.get('force') != '1':
                     probs = style_check(t, s, meta, f.get('body', ''))
                     if probs:
-                        return self.json({'ok': False, 'check': True, 'error': 'Перед публикацией текст не прошёл проверку (правила: между заголовками ≥2000 знаков, тире «—» не чаще раза на 1500 знаков, жирных начал абзаца ≤4, коротких фраз ≥12 %, вопросов 5–9):\n• ' + '\n• '.join(probs) + '\n\nИсправьте или нажмите «Опубликовать всё равно».'})
+                        return self.json({'ok': False, 'check': True, 'error': 'Подсказки перед публикацией (не запрет — посмотрите, нет ли машинного узора: пустые разделы, частые тире, жирные начала, служебные связки, штампы):\n• ' + '\n• '.join(probs) + '\n\nИсправьте или нажмите «Опубликовать всё равно».'})
                 write_md(os.path.join(d, s + '.md'), meta, f.get('body', ''))
                 ok, log = publish(t, s, title)
                 url = f'/{"journal" if t == "journal" else "services"}/{s}/'

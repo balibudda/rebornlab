@@ -416,7 +416,7 @@ CASES.forEach((c, i) => {
     body: `<section class="cs-hero"><div class="px-wrap">
   <div class="cs-crumbs"><a href="/">Главная</a> / <a href="/cases/">Кейсы</a> / ${esc(c.name)}</div>
   <h1>${esc(c.title)}</h1>
-  <div class="cs-meta"><div><span>Клиент</span><b>${esc(c.name)}</b></div><div><span>Отрасль</span><b>${esc(c.industry)}</b></div><div><span>Работа</span><b>${CASE_TYPES[c.type]}</b></div><div><span>${live ? 'Сайт' : c.type === 'concept' ? 'Концепт' : 'Наша версия'}</span><b><a href="${c.url}" target="_blank" rel="${'nofollow noopener'}" data-goal="case_open">${esc(c.domain)} ↗</a></b></div></div>
+  <div class="cs-meta"><div><span>Клиент</span><b>${esc(c.name)}</b></div><div><span>Отрасль</span><b>${esc(c.industry)}</b></div><div><span>Работа</span><b>${CASE_TYPES[c.type]}</b></div><div><span>${live ? 'Сайт' : c.type === 'concept' ? 'Концепт' : 'Наша версия'}</span><b><a href="${c.url}" target="_blank" rel="${c.nofollow ? 'nofollow noopener' : 'noopener'}"${c.nofollow ? ' data-nf' : ''} data-goal="case_open">${esc(c.domain)} ↗</a></b></div></div>
 </div></section>
 <section><div class="px-wrap"><div class="cs-shot">${bframe(c, false)}${hasFile(`${c.img}-m.jpg`) ? `<div class="phone"><img src="/assets/cases/${c.img}-m.jpg" alt="${esc(c.name)}: мобильная версия" width="390" height="844" loading="lazy"></div>` : ''}</div></div></section>
 ${c.before && hasFile(`${c.before.img}.jpg`) ? `<section class="px-sec" style="padding-bottom:0"><div class="px-wrap"><div class="px-k rv" style="margin-bottom:22px">Было → стало</div><div class="cs-ba rv"><figure><figcaption><b>Было</b> · ${esc(c.before.domain)}</figcaption><div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.before.domain)}</span></div><img src="/assets/cases/${c.before.img}.jpg" alt="${esc(c.name)}: сайт до нас" width="1440" height="900" loading="lazy"></div></figure><figure><figcaption><b>Стало</b> · ${esc(c.domain)}</figcaption>${bframe(c)}</figure></div>${c.before.note ? `<p class="cs-ba-n">${esc(c.before.note)}</p>` : ''}</div></section>` : ''}
@@ -424,7 +424,7 @@ ${c.before && hasFile(`${c.before.img}.jpg`) ? `<section class="px-sec" style="p
 ${c.metrics?.length ? `<div class="cs-nums rv" style="margin-top:50px">${c.metrics.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}</div></section>
 <section class="px-sec"><div class="px-wrap cs-g">
   <div class="rv"><h2>Задача</h2><p class="cs-task">${esc(c.task)}</p><h2>Технологии</h2><div class="cs-stack">${c.stack.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-  <p style="margin-top:30px"><a class="btn btn-ghost" href="${c.url}" target="_blank" rel="${'nofollow noopener'}" data-goal="case_open">Открыть ${live ? 'сайт' : 'проект'} ↗</a></p></div>
+  <p style="margin-top:30px"><a class="btn btn-ghost" href="${c.url}" target="_blank" rel="${c.nofollow ? 'nofollow noopener' : 'noopener'}"${c.nofollow ? ' data-nf' : ''} data-goal="case_open">Открыть ${live ? 'сайт' : 'проект'} ↗</a></p></div>
   <div class="rv"><h2>Что сделали</h2><ol>${c.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ol></div>
 </div></section>
 ${c.tech?.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="cs-tech rv"><div class="cs-tech-h"><div class="px-k">Под капотом</div><h2>Что сделали <em>технически</em></h2>${caseSvc(c).length ? `<p>Подробнее об услугах: ${caseSvc(c).map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>` : ''}</div><ul>${c.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div></section>` : ''}
@@ -884,24 +884,31 @@ writeFileSync(path.join(OUT, 'CNAME'), 'rebornlab.ru\n')
 writeFileSync(path.join(OUT, '.nojekyll'), '')
 console.log(`built: ${urls.length} urls · ${POSTS.length} posts · ${PROJECTS.length} projects · ${SERVICES.length} services`)
 
-// 05.12.2026 (Ник: «все внешние ссылки в постах и прочих — через nofollow»): после сборки — по всем страницам сайта, включая ручные
-// (beget, hosting, servery…). Свои адреса — только rebornlab.ru и www (поддомены тоже nofollow); у кого rel уже есть — добавляем nofollow.
+// 06.12.2026 (Ник согласился с рецензентом: «согласен, делай»): обычные внешние ссылки на источники — БЕЗ nofollow (rel="noopener");
+// партнёрские /go/… — rel="sponsored nofollow"; nofollow остаётся только там, где в теге стоит data-nf (кейсы с nofollow: true и т. п.).
+// Проход идёт по всем страницам, включая ручные (beget, hosting, servery…), и убирает nofollow, который туда записал проход от 05.12.
 {
   const SKIP = new Set(['demo', '_live', 'node_modules', '.git', 'drafts', 'src', 'content', '__pycache__'])
-  const extA = /<a\b([^>]*?)\bhref="(https?:\/\/[^"]+|\/go\/[^"]*)"([^>]*)>/g   // + партнёрские переходы /go/… (Ник 05.12)
-  let files = 0, links = 0
+  const extA = /<a\b([^>]*?)\bhref="(https?:\/\/[^"]+|\/go\/[^"]*)"([^>]*)>/g
+  let files = 0, sp = 0, freed = 0
   const fix = (html) => html.replace(extA, (m, a, href, b) => {
     const go = /^(https?:\/\/(www\.)?rebornlab\.ru)?\/go\//i.test(href)
-    if (!go && /^https?:\/\/(www\.)?rebornlab\.ru(\/|$|:)/i.test(href)) return m   // 05.12 Ник: поддомены тоже nofollow
+    if (!go && /^https?:\/\/(www\.)?rebornlab\.ru(\/|$|:)/i.test(href)) return m
     const attrs = a + b, rm = attrs.match(/\brel="([^"]*)"/)
-    const need = go ? ['sponsored', 'nofollow'] : ['nofollow']
-    if (rm && need.every((w) => new RegExp('\\b' + w + '\\b').test(rm[1]))) return m
-    links++
-    if (rm) return m.replace(/\brel="([^"]*)"/, (x, v) => `rel="${[v, ...need.filter((w) => !new RegExp('\\b' + w + '\\b').test(v))].join(' ').trim()}"`)
-    return m.replace(/>$/, ` rel="${need.join(' ')} noopener">`)
+    if (go) {
+      const need = ['sponsored', 'nofollow']
+      if (rm && need.every((w) => new RegExp('\\b' + w + '\\b').test(rm[1]))) return m
+      sp++
+      if (rm) return m.replace(/\brel="([^"]*)"/, (x, v) => `rel="${[v, ...need.filter((w) => !new RegExp('\\b' + w + '\\b').test(v))].join(' ').trim()}"`)
+      return m.replace(/>$/, ` rel="sponsored nofollow noopener">`)
+    }
+    if (/\bdata-nf\b/.test(attrs) || /\bsponsored\b|\bugc\b/.test(rm ? rm[1] : '')) return m
+    if (!rm || !/\bnofollow\b/.test(rm[1])) return m
+    freed++
+    return m.replace(/\brel="([^"]*)"/, (x, v) => { const r = v.split(/\s+/).filter((w) => w && w !== 'nofollow'); return r.length ? `rel="${r.join(' ')}"` : '' }).replace(/\s+>$/, '>')
   })
   const walk = (d) => { for (const n of readdirSync(d, { withFileTypes: true })) { if (SKIP.has(n.name)) continue; const p = path.join(d, n.name)
     if (n.isDirectory()) walk(p); else if (n.name.endsWith('.html')) { const h = readFileSync(p, 'utf8'), h2 = fix(h); if (h2 !== h) { writeFileSync(p, h2); files++ } } } }
   walk(OUT)
-  console.log(`nofollow: ${links} внешних ссылок в ${files} файлах`)
+  console.log(`ссылки: партнёрских sponsored +${sp}, nofollow снят с ${freed} обычных внешних, файлов ${files}`)
 }
