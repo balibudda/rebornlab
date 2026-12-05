@@ -451,10 +451,10 @@ var RL_GOLOS = (function () {
   function save() { try { sessionStorage.setItem('rl_chat_hist', JSON.stringify(hist.slice(-20))); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmt(s) { return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g, '<a href="$1" target="_blank" rel="nofollow noopener">$1</a>').replace(/@rebornlab_bot\b/g, '<a href="https://t.me/rebornlab_bot" target="_blank" rel="nofollow noopener">@rebornlab_bot</a>').replace(/\binfo@rebornlab\.ru\b/g, '<a href="mailto:info@rebornlab.ru">info@rebornlab.ru</a>').replace(/@Reborn_Lab/g, '<a href="https://t.me/Reborn_Lab" target="_blank" rel="nofollow noopener">@Reborn_Lab</a>').replace(/\n/g, '<br>'); }
-  var btn = document.createElement('button'); btn.className = 'rlc-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'RebornLab на связи — спросить');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg><span>RebornLab на связи</span>';
-  var box = document.createElement('div'); box.className = 'rlc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'RebornLab на связи — помощник REBORN LAB');
-  box.innerHTML = '<div class="rlc-hd"><div><b>RebornLab на связи</b><span>Отвечает ИИ-помощник · лично напишет Николай</span></div><button type="button" class="rlc-x" aria-label="Закрыть">×</button></div>' +
+  var btn = document.createElement('button'); btn.className = 'rlc-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Николя Аи — ИИ-помощник REBORN LAB');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg><span>Николя Аи</span>';
+  var box = document.createElement('div'); box.className = 'rlc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Николя Аи — помощник REBORN LAB');
+  box.innerHTML = '<div class="rlc-hd"><div><b>Николя Аи</b><span>ИИ-помощник · <a href="/nikolya-ai/">поговорить голосом →</a></span></div><button type="button" class="rlc-x" aria-label="Закрыть">×</button></div>' +
     '<div class="rlc-log" aria-live="polite"></div>' +
     '<div class="rlc-chips"><button type="button">Восстановить сайт</button><button type="button">Сайт не открывается</button><button type="button">Нужен новый сайт</button><button type="button" data-lead="1">Связаться с Николаем</button></div>' +
     '<div class="rlc-lead" hidden><div class="rlc-lh"><b>Написать Николаю</b><button type="button" class="rlc-back">← к чату</button></div><input type="text" name="site" placeholder="Адрес сайта, если есть" autocomplete="off"><textarea name="q" rows="3" placeholder="Ваш вопрос или задача"></textarea><div class="rlc-ct"><select name="ct" aria-label="Как связаться"><option>Почта</option><option>Telegram</option><option>WhatsApp</option></select><input type="text" name="c" placeholder="name@mail.ru" autocomplete="off"></div><label><input type="checkbox" name="a"> Согласен на <a href="/consent/" target="_blank">обработку данных</a></label><div class="rlc-bt"><button type="button" class="btn btn-acc rlc-send-lead">Отправить Николаю</button></div><span class="rlc-note">Мы не звоним — Николай посмотрит сайт и напишет на почту, в Telegram или WhatsApp.</span></div>' +
@@ -468,8 +468,7 @@ var RL_GOLOS = (function () {
     G = RL_GOLOS.make(btn.querySelector('canvas'), { zoom: .95 });
     var hd = box.querySelector('.rlc-hd > div'); hd.insertAdjacentHTML('beforebegin', '<span class="rlc-face big"><canvas></canvas></span>'); box.querySelector('.rlc-hd').classList.add('g');
     GH = RL_GOLOS.make(box.querySelector('.rlc-hd canvas'), { zoom: .95 });
-    box.querySelector('.rlc-hd > div span').textContent = 'ИИ-помощник · умеет голосом';
-    try { voiceOn = sessionStorage.getItem('rl_golos_voice') === '1'; } catch (e) {}
+        try { voiceOn = sessionStorage.getItem('rl_golos_voice') === '1'; } catch (e) {}
     var vb = document.createElement('button'); vb.type = 'button'; vb.className = 'rlc-v'; vb.setAttribute('aria-label', 'Озвучивать ответы');
     function vbSet() { vb.classList.toggle('on', voiceOn); vb.title = voiceOn ? 'Голос включён' : 'Включить голос'; vb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (voiceOn ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>'; }
     vbSet(); box.querySelector('.rlc-x').insertAdjacentElement('beforebegin', vb);
@@ -504,7 +503,7 @@ var RL_GOLOS = (function () {
     } else GH.speak(Math.min(5000, 900 + plain.length * 18));
   }
   function add(role, text) { var d = document.createElement('div'); d.className = 'rlc-m ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = fmt(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-  function render() { log.innerHTML = ''; if (!hist.length) add('assistant', 'Здравствуйте! Я ИИ-помощник REBORN LAB. Помогу разобраться с сайтом, хостингом или сервером: что случилось, можно ли вернуть и как следить, чтобы не падал. Нужен новый сайт или редизайн — расскажу, как мы работаем. Напишите вопрос или адрес сайта. Удобнее с человеком — Николай в Telegram @Reborn_Lab или на почте info@rebornlab.ru.'); hist.forEach(function (m) { add(m.role, m.content); }); }
+  function render() { log.innerHTML = ''; if (!hist.length) add('assistant', 'Здравствуйте! Я Николя Аи, ИИ-помощник REBORN LAB. Помогу разобраться с сайтом, хостингом или сервером: что случилось, можно ли вернуть и как следить, чтобы не падал. Нужен новый сайт или редизайн — расскажу, как мы работаем. Напишите вопрос или адрес сайта. Удобнее с человеком — Николай в Telegram @Reborn_Lab или на почте info@rebornlab.ru.'); hist.forEach(function (m) { add(m.role, m.content); }); }
   function ask(text) {
     if (busy || !text.trim()) return; busy = true;
     hist.push({ role: 'user', content: text.trim() }); save(); add('user', text.trim());
