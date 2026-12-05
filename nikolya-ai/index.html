@@ -56,7 +56,7 @@ form.txt button{font:inherit;font-weight:600;padding:0 18px;border-radius:14px;b
 </head>
 <body>
 <div class="top"><b>REBORN <i>LAB</i></b><span>Николя Аи · голосовой помощник</span><a href="/">← на сайт</a></div>
-<div class="start" id="start"><div><h1>Николя <em>Аи</em></h1><p>Голосовой помощник REBORN LAB. Слушает и отвечает вслух. Спросите про ваш сайт.</p><span class="go">Нажмите, чтобы начать разговор</span></div></div>
+<div class="start" id="start"><div><h1>Николя <em>Аи</em></h1><p>Голосовой помощник REBORN LAB. Слушает и отвечает вслух. Расскажите про вашу задачу.</p><span class="go">Нажмите, чтобы начать разговор</span></div></div>
 <div class="sub" id="sub"></div>
 <div class="ui">
   <div class="state" id="state">ожидание</div>
@@ -265,7 +265,7 @@ function startListen() {
 mic.onclick = () => { audioInit(); au.pause(); playing = false; startListen() }
 $('kb').onclick = () => { $('txt').classList.toggle('show'); if ($('txt').classList.contains('show')) $('q').focus() }
 $('txt').onsubmit = (e) => { e.preventDefault(); audioInit(); const v = $('q').value; $('q').value = ''; ask(v) }
-$('start').onclick = () => { audioInit(); goal('nikolya_start'); $('start').classList.add('hide'); say('Здравствуйте. Я Николя Аи, голосовой помощник REBORN LAB. Спросите про ваш сайт: почему не открывается, как ускорить или перенести. Нажмите на кнопку и говорите.') }
+$('start').onclick = () => { audioInit(); goal('nikolya_start'); $('start').classList.add('hide'); say('Здравствуйте. Я Николя Аи, голосовой помощник REBORN LAB. Расскажите, какая у вас задача: новый сайт, редизайн, перенос, продвижение, ИИ-помощник или бот. Нажмите на кнопку и говорите.') }
 </script>
 </body>
 </html>

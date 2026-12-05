@@ -536,7 +536,7 @@ var RL_GOLOS = (function () {
   function openLead() {
     var l = box.querySelector('.rlc-lead'), sf = l.querySelector('input[name=site]'), qf = l.querySelector('textarea[name=q]');
     if (!sf.value) hist.forEach(function (m) { if (m.role === 'user') { var x = m.content.match(/([a-zа-яё0-9-]+\.)+(ru|рф|com|net|org|su|info|pro|online|site|shop|store|biz|me|io|by|kz|ua)\b/i); if (x) sf.value = x[0]; } });
-    if (!qf.value) { var us = hist.filter(function (m) { return m.role === 'user' && !/^(Восстановить сайт|Сайт не открывается)$/.test(m.content); }).map(function (m) { return m.content; }); qf.value = us.slice(-2).join('\n'); }
+    if (!qf.value) { var us = hist.filter(function (m) { return m.role === 'user' && !/^(Восстановить сайт|Сайт не открывается|Нужен новый сайт|ИИ или бот для бизнеса)$/.test(m.content); }).map(function (m) { return m.content; }); qf.value = us.slice(-2).join('\n'); }
     l.hidden = false; form.hidden = true; box.querySelector('.rlc-ft').hidden = true; box.querySelector('.rlc-chips').hidden = true;
     setTimeout(function () { (sf.value ? (qf.value ? ctIn : qf) : sf).focus(); }, 30);
   }
