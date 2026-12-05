@@ -19,7 +19,8 @@ for s in ok:
 subprocess.run(['node', 'build.mjs'], check=True, stdout=subprocess.DEVNULL)
 for s in ok:
     if not os.path.exists(f'journal/{s}/index.html'): print('нет страницы', s); sys.exit(1)
-subprocess.run(['git', 'add', '-A'], check=True)
+subprocess.run(['git', 'add', '-A', '--', '.', ':!content/journal', ':!demo'], check=True)  # недописанные md и черновики demo/ не уносим
+subprocess.run(['git', 'add', '--'] + [f'content/journal/{s}.md' for s in ok], check=True)
 subprocess.run(['git', 'commit', '-q', '-m', 'Журнал: ' + ', '.join(ok) + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
 subprocess.run(['git', 'pull', '-q', '--rebase', '--autostash'], check=True); subprocess.run(['git', 'push', '-q'], check=True)
 print('опубликовано', len(ok), D, T, ok)
