@@ -21,5 +21,5 @@ for s in ok:
     if not os.path.exists(f'journal/{s}/index.html'): print('нет страницы', s); sys.exit(1)
 subprocess.run(['git', 'add', '-A'], check=True)
 subprocess.run(['git', 'commit', '-q', '-m', 'Журнал: ' + ', '.join(ok) + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
-subprocess.run(['git', 'pull', '-q', '--rebase'], check=True); subprocess.run(['git', 'push', '-q'], check=True)
+subprocess.run(['git', 'pull', '-q', '--rebase', '--autostash'], check=True); subprocess.run(['git', 'push', '-q'], check=True)
 print('опубликовано', len(ok), D, T, ok)
