@@ -49,7 +49,7 @@ form.txt button{font:inherit;font-weight:600;padding:0 18px;border-radius:14px;b
 .start .go{display:inline-block;margin-top:26px;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#c6f24e;border:1px solid rgba(198,242,78,.6);border-radius:30px;padding:14px 22px;animation:pulse 2.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 30px rgba(198,242,78,.35)}}
 .note{position:fixed;right:20px;bottom:18px;z-index:3;font-size:12px;color:#5f7397;max-width:260px;text-align:right}
-@media (max-width:820px){.sub{top:auto;bottom:150px;right:14px;left:14px;width:auto;transform:none;max-height:24vh;font-size:14px;padding:12px 14px}}
+@media (max-width:820px){.sub{top:auto;bottom:150px;right:14px;left:14px;width:auto;transform:none;max-height:21vh;font-size:13.5px;line-height:1.45;padding:10px 13px;background:rgba(6,12,24,.72)}.sub::before{margin-bottom:5px}.top span{display:none}}
 @media (max-width:640px){.note{display:none}.ui{bottom:18px}}
 </style>
 <script>window.RL_METRIKA=113418511;window.RL_LOAD_METRIKA=function(){if(window.RL_YM_ON)return;window.RL_YM_ON=1;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113418511','ym');ym(113418511,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})};</script><script>window.RL_LOAD_METRIKA()</script>
@@ -143,11 +143,17 @@ const mkHead = (color, alpha, shift) => new THREE.Points(hg, new THREE.ShaderMat
 const head = new THREE.Group()
 const hMain = mkHead(0x8fe8ff, 0.9, 0), hR = mkHead(0xff3d8b, 0.28, 0.025), hG = mkHead(0xc6f24e, 0.22, -0.025)
 head.add(hMain, hR, hG); head.position.set(0, 0.62, 0); head.scale.setScalar(0.8); scene.add(head)
+// 06.12 Ник: на телефоне текст закрывал лицо — голова меньше и выше
+function fitHead() { const m = innerWidth <= 820; head.scale.setScalar(m ? (innerHeight < 700 ? 0.56 : 0.64) : 0.8); headY = m ? (innerHeight < 700 ? 1.55 : 1.35) : 0.62 }
+let headY = 0.62
+fitHead(); addEventListener('resize', fitHead)
 // кольца-«проектор» под головой
 const rings = new THREE.Group()
 for (let i = 0; i < 4; i++) { const r = 0.55 + i * 0.22, pts = []; for (let k = 0; k <= 128; k++) { const a = k / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)) }
   const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: i % 2 ? 0x5ad7ff : 0xc6f24e, transparent: true, opacity: 0.35 - i * 0.06, blending: THREE.AdditiveBlending })); rings.add(l) }
 rings.position.y = -0.72; scene.add(rings)
+function fitRings() { const k = head.scale.x / 0.8; rings.scale.setScalar(k); rings.position.y = headY - 1.34 * k }
+fitRings(); addEventListener('resize', fitRings)
 
 // ---------- нейронный космос: узлы, связи, бегущие импульсы, пыль ----------
 const N = mob ? 380 : 720, nodes = []
@@ -179,7 +185,7 @@ function frame() {
   else ampT *= 0.85
   amp += (ampT - amp) * 0.35; listen += (listenT - listen) * 0.1
   U.uTime.value = t; U.uAmp.value = amp; U.uListen.value = listen; U.uGlitch.value = 0.3 + amp * 0.6 + (Math.sin(t * 0.7) > 0.96 ? 1.2 : 0)
-  head.rotation.y = Math.sin(t * 0.35) * 0.35 + mx * 0.6; head.rotation.x = my * 0.25 + Math.sin(t * 0.5) * 0.04; head.position.y = 0.62 + Math.sin(t * 0.8) * 0.04
+  head.rotation.y = Math.sin(t * 0.35) * 0.35 + mx * 0.6; head.rotation.x = my * 0.25 + Math.sin(t * 0.5) * 0.04; head.position.y = headY + Math.sin(t * 0.8) * 0.04
   rings.rotation.y = t * 0.4; rings.children.forEach((r, i) => { r.material.opacity = (0.35 - i * 0.06) * (0.7 + 0.5 * amp + 0.3 * Math.sin(t * 3 + i)) })
   const sp = 1 + amp * 3 + listen * 1.5
   pst.forEach((s, i) => { s.t += s.v * dt * sp; if (s.t > 1) { s.t = 0; s.e = Math.floor(Math.random() * edges.length) } const [a, b] = edges[s.e]; const A = nodes[a], B = nodes[b]; pulse[i * 3] = A.x + (B.x - A.x) * s.t; pulse[i * 3 + 1] = A.y + (B.y - A.y) * s.t; pulse[i * 3 + 2] = A.z + (B.z - A.z) * s.t })
@@ -250,20 +256,34 @@ async function micLevel(on) {
   try { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); const ac = new AudioContext(), src = ac.createMediaStreamSource(micStream); an = ac.createAnalyser(); an.fftSize = 256; src.connect(an); const buf = new Uint8Array(an.frequencyBinCount)
     const tick = () => { if (!micStream) return; an.getByteFrequencyData(buf); let s = 0; for (const v of buf) s += v; listenT = Math.min(1, s / buf.length / 60); requestAnimationFrame(tick) }; tick() } catch (e) { listenT = 0.5 }
 }
+// 06.12 Ник: «с телефона голосом не вышло». На телефоне второй захват микрофона (getUserMedia для анимации) ломает
+// распознавание (iOS), Safari часто не помечает фразу как финальную — берём последний распознанный текст; любые ошибки — понятным текстом
+const isMob = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1100)
+function micFail(msg) { show(msg); $('txt').classList.add('show'); placeSub(); setState('ожидание') }
 function startListen() {
-  if (!SR) { $('txt').classList.add('show'); $('q').focus(); show('В этом браузере нет распознавания речи — напишите вопрос текстом.'); return }
+  if (!SR) { micFail('В этом браузере нет распознавания речи (так бывает в Chrome и Firefox на iPhone). Откройте страницу в Safari или Chrome на Android — или напишите вопрос текстом.'); return }
   if (rec) { rec.stop(); return }
   speechSynthesis.cancel(); speaking = false
   rec = new SR(); rec.lang = 'ru-RU'; rec.interimResults = true; rec.maxAlternatives = 1
-  let final = ''
-  rec.onstart = () => { mic.classList.add('on'); setState('слушает', true); micLevel(true) }
-  rec.onresult = (e) => { let s = ''; for (const r of e.results) { s += r[0].transcript; if (r.isFinal) final = s } show(s, 'you') }
-  rec.onerror = (e) => { if (e.error === 'not-allowed') show('Нет доступа к микрофону — разрешите его в настройках браузера или напишите текстом.'); else if (e.error === 'network') show('Распознавание речи недоступно в этом браузере из вашей сети — напишите вопрос текстом.') }
-  rec.onend = () => { mic.classList.remove('on'); micLevel(false); rec = null; if (final.trim()) ask(final); else setState('ожидание') }
-  rec.start()
+  let final = '', last = '', err = ''
+  rec.onstart = () => { mic.classList.add('on'); setState('слушает', true); if (isMob) listenT = 0.5; else micLevel(true) }
+  rec.onresult = (e) => { let s = ''; for (const r of e.results) { s += r[0].transcript; if (r.isFinal) final = s } last = s; show(s, 'you') }
+  rec.onerror = (e) => { err = e.error
+    if (e.error === 'not-allowed') micFail('Нет доступа к микрофону. Разрешите его для rebornlab.ru в настройках браузера (на iPhone: Настройки → Safari → Микрофон) или напишите текстом.')
+    else if (e.error === 'service-not-allowed') micFail('Распознавание речи выключено. На iPhone включите Диктовку: Настройки → Основные → Клавиатура → Включение диктовки. Или напишите текстом.')
+    else if (e.error === 'network') micFail('Распознавание речи в этом браузере сейчас недоступно (сервис браузера не отвечает из вашей сети). Напишите вопрос текстом — отвечу так же.')
+    else if (e.error === 'audio-capture') micFail('Микрофон занят другим приложением или не найден. Закройте звонок или запись и попробуйте снова — или напишите текстом.')
+    else if (e.error === 'no-speech') show('Не расслышал. Нажмите на кнопку и начните говорить сразу.')
+    else if (e.error !== 'aborted') micFail('Не получилось распознать речь (' + e.error + '). Напишите вопрос текстом.') }
+  rec.onend = () => { mic.classList.remove('on'); listenT = 0; micLevel(false); rec = null; const q = (final || last).trim(); if (q) ask(q); else if (!err) { show('Не расслышал. Нажмите на кнопку и начните говорить сразу.'); setState('ожидание') } else setState('ожидание') }
+  try { rec.start() } catch (e) { rec = null; micFail('Не получилось включить микрофон. Напишите вопрос текстом.') }
 }
 mic.onclick = () => { audioInit(); au.pause(); playing = false; startListen() }
-$('kb').onclick = () => { $('txt').classList.toggle('show'); if ($('txt').classList.contains('show')) $('q').focus() }
+// 06.12: на телефоне субтитры — сразу над кнопками (и над полем ввода, когда оно открыто)
+const ui = document.querySelector('.ui')
+function placeSub() { sub.style.bottom = innerWidth <= 820 ? (innerHeight - ui.getBoundingClientRect().top + 10) + 'px' : '' }
+addEventListener('resize', placeSub); if (window.visualViewport) visualViewport.addEventListener('resize', placeSub); placeSub()
+$('kb').onclick = () => { $('txt').classList.toggle('show'); if ($('txt').classList.contains('show')) $('q').focus(); placeSub() }
 $('txt').onsubmit = (e) => { e.preventDefault(); audioInit(); const v = $('q').value; $('q').value = ''; ask(v) }
 $('start').onclick = () => { audioInit(); goal('nikolya_start'); $('start').classList.add('hide'); say('Здравствуйте. Я Николя Аи, голосовой помощник REBORN LAB. Расскажите, какая у вас задача: новый сайт, редизайн, перенос, продвижение, ИИ-помощник или бот. Нажмите на кнопку и говорите.') }
 </script>
