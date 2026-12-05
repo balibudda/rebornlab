@@ -202,12 +202,28 @@ function show(text, who) {
   const html = esc(text).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>').replace(/(https?:\/\/(?:www\.)?([^\s<\/]+)(\/[^\s<]*?)?)([.,;)]?)(?=\s|$)/g, (m, u, host, path, tail) => '<a href="' + u + '" target="_blank">' + (host === 'rebornlab.ru' ? (path && path !== '/' ? path.replace(/\/$/, '') : 'rebornlab.ru') : host) + '</a>' + (tail || '')).replace(/@(Reborn_Lab|rebornlab_bot)/g, '<a href="https://t.me/$1" target="_blank" rel="nofollow noopener">@$1</a>')
   sub.innerHTML = html
 }
-function forSpeech(t) { return t.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/https?:\/\/\S+/g, 'ссылка на экране').replace(/@Reborn_Lab/g, 'Реборн Лаб в телеграме').replace(/@rebornlab_bot/g, 'наш бот в телеграме').replace(/[^\p{L}\p{N}\s.,!?:;()«»—–-]/gu, ' ') }
+function forSpeech(t) { return t.replace(/info@rebornlab\.ru/gi, 'инфо собака реборнлаб точка ру').replace(/\brebornlab\.ru\b/gi, 'реборнлаб точка ру').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/https?:\/\/\S+/g, 'ссылка на экране').replace(/@Reborn_Lab/g, 'Реборн Лаб в телеграме').replace(/@rebornlab_bot/g, 'наш бот в телеграме').replace(/[^\p{L}\p{N}\s.,!?:;()«»—–-]/gu, ' ') }
 let voice = null
 function pickVoice() { const v = speechSynthesis.getVoices().filter((x) => /^ru/i.test(x.lang)); voice = v.find((x) => /milena|yuri|google|irina|pavel|svetlana|dmitry/i.test(x.name)) || v[0] || null }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice }
+// 05.12: живой голос — ElevenLabs через /api/tts (служба rl-tts на sites); рот двигается по громкости звука. Не вышло — голос браузера
+const au = new Audio(); let ac = null, aAn = null, aBuf = null, playing = false
+function audioInit() { try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(au); aAn = ac.createAnalyser(); aAn.fftSize = 256; aBuf = new Uint8Array(aAn.frequencyBinCount); src.connect(aAn); aAn.connect(ac.destination) } if (ac.state === 'suspended') ac.resume() } catch (e) {} }
+;(function lv() { if (playing && aAn) { aAn.getByteFrequencyData(aBuf); let s = 0; for (let i = 2; i < 40; i++) s += aBuf[i]; ampT = Math.min(1, s / 38 / 110) } requestAnimationFrame(lv) })()
+au.onplaying = () => { playing = true; speaking = !aAn; setState('говорит', true) }
+au.onended = () => { playing = false; speaking = false; ampT = 0; setState('ожидание') }
 function say(text) {
   show(text)
+  if ('speechSynthesis' in window) speechSynthesis.cancel()
+  let done = false
+  const fb = () => { if (done) return; done = true; playing = false; sayBrowser(text) }
+  au.onerror = fb
+  au.src = '/api/tts?t=' + encodeURIComponent(forSpeech(text).slice(0, 700))
+  const pr = au.play(); if (pr && pr.catch) pr.catch(fb)
+  au.addEventListener('playing', () => { done = true }, { once: true })
+  setTimeout(() => { if (!done && au.paused) fb() }, 8000)
+}
+function sayBrowser(text) {
   if (!('speechSynthesis' in window)) return
   speechSynthesis.cancel()
   let parts = forSpeech(text).match(/[^.!?]+[.!?]*/g) || [text]
@@ -246,10 +262,10 @@ function startListen() {
   rec.onend = () => { mic.classList.remove('on'); micLevel(false); rec = null; if (final.trim()) ask(final); else setState('ожидание') }
   rec.start()
 }
-mic.onclick = startListen
+mic.onclick = () => { audioInit(); au.pause(); playing = false; startListen() }
 $('kb').onclick = () => { $('txt').classList.toggle('show'); if ($('txt').classList.contains('show')) $('q').focus() }
-$('txt').onsubmit = (e) => { e.preventDefault(); const v = $('q').value; $('q').value = ''; ask(v) }
-$('start').onclick = () => { goal('nikolya_start'); $('start').classList.add('hide'); say('Здравствуйте. Я Николя Аи, голосовой помощник REBORN LAB. Спросите про ваш сайт: почему не открывается, как ускорить или перенести. Нажмите на кнопку и говорите.') }
+$('txt').onsubmit = (e) => { e.preventDefault(); audioInit(); const v = $('q').value; $('q').value = ''; ask(v) }
+$('start').onclick = () => { audioInit(); goal('nikolya_start'); $('start').classList.add('hide'); say('Здравствуйте. Я Николя Аи, голосовой помощник REBORN LAB. Спросите про ваш сайт: почему не открывается, как ускорить или перенести. Нажмите на кнопку и говорите.') }
 </script>
 </body>
 </html>

@@ -472,7 +472,7 @@ var RL_GOLOS = (function () {
     var vb = document.createElement('button'); vb.type = 'button'; vb.className = 'rlc-v'; vb.setAttribute('aria-label', 'Озвучивать ответы');
     function vbSet() { vb.classList.toggle('on', voiceOn); vb.title = voiceOn ? 'Голос включён' : 'Включить голос'; vb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (voiceOn ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>'; }
     vbSet(); box.querySelector('.rlc-x').insertAdjacentElement('beforebegin', vb);
-    vb.addEventListener('click', function () { voiceOn = !voiceOn; try { sessionStorage.setItem('rl_golos_voice', voiceOn ? '1' : '0'); } catch (e) {} if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); vbSet(); });
+    vb.addEventListener('click', function () { voiceOn = !voiceOn; if (voiceOn) unlock(); else if (au) au.pause(); try { sessionStorage.setItem('rl_golos_voice', voiceOn ? '1' : '0'); } catch (e) {} if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); vbSet(); });
     if (SRc) {
       var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'rlc-mic'; mb.setAttribute('aria-label', 'Сказать голосом');
       mb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -480,6 +480,7 @@ var RL_GOLOS = (function () {
       var rec = null;
       mb.addEventListener('click', function () {
         if (rec) { rec.stop(); return; }
+        unlock();
         if (window.speechSynthesis) speechSynthesis.cancel();
         rec = new SRc(); rec.lang = 'ru-RU'; rec.interimResults = true; var fin = '';
         rec.onstart = function () { mb.classList.add('on'); inp.placeholder = 'Говорите…'; };
@@ -491,16 +492,30 @@ var RL_GOLOS = (function () {
     }
     inp.addEventListener('input', function () { GH.listen(.8); });
   }
+  // 05.12: голос Николя Аи — ElevenLabs через rebornlab.ru/api/tts (служба rl-tts на sites); не вышло — голос браузера
+  var au = null, SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU2LjQxAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//MUZAAAAAGkAAAAAAAAA0gAAAAATEFN//MUZAMAAAGkAAAAAAAAA0gAAAAARTMu//MUZAYAAAGkAAAAAAAAA0gAAAAAOTku//MUZAkAAAGkAAAAAAAAA0gAAAAANVVV';
+  function unlock() { if (!GH) return; if (!au) { au = new Audio(); au.preload = 'auto'; } if (!au.src || au.paused) { au.src = SILENT; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+  function sayBrowser(plain) {
+    if (!window.speechSynthesis) { GH.speak(Math.min(5000, 900 + plain.length * 18)); return; }
+    speechSynthesis.cancel(); var parts = plain.match(/[^.!?]+[.!?]*/g) || [plain];
+    if (parts.length > 3) { parts = parts.slice(0, 3); parts.push('Остальное в чате.'); }
+    var vs = speechSynthesis.getVoices().filter(function (x) { return /^ru/i.test(x.lang); }), v = vs.filter(function (x) { return /milena|yuri|google|irina|pavel|svetlana|dmitry/i.test(x.name); })[0] || vs[0];
+    parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'ru-RU'; if (v) u.voice = v; u.rate = 1.03; u.pitch = .92;
+      u.onstart = function () { GH.speak(60000); }; u.onend = function () { if (i === parts.length - 1) GH.stop(); }; speechSynthesis.speak(u); });
+  }
   function gSay(t) {
     if (!GH) return;
-    var plain = String(t).replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/https?:\/\/\S+/g, 'ссылка в чате').replace(/@Reborn_Lab/g, 'Реборн Лаб в телеграме').replace(/@rebornlab_bot/g, 'наш бот в телеграме');
-    if (voiceOn && window.speechSynthesis) {
-      speechSynthesis.cancel(); var parts = plain.match(/[^.!?]+[.!?]*/g) || [plain];
-      if (parts.length > 3) { parts = parts.slice(0, 3); parts.push('Остальное в чате.'); }
-      var vs = speechSynthesis.getVoices().filter(function (x) { return /^ru/i.test(x.lang); }), v = vs.filter(function (x) { return /milena|yuri|google|irina|pavel|svetlana|dmitry/i.test(x.name); })[0] || vs[0];
-      parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'ru-RU'; if (v) u.voice = v; u.rate = 1.03; u.pitch = .92;
-        u.onstart = function () { GH.speak(60000); }; u.onend = function () { if (i === parts.length - 1) GH.stop(); }; speechSynthesis.speak(u); });
-    } else GH.speak(Math.min(5000, 900 + plain.length * 18));
+    var plain = String(t).replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\n+/g, ' ');
+    if (!voiceOn) { GH.speak(Math.min(5000, 900 + plain.length * 18)); return; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (!au) au = new Audio();
+    var done = false, fb = function () { if (done) return; done = true; sayBrowser(plain); };
+    au.onplaying = function () { done = true; GH.speak(120000); };
+    au.onended = function () { GH.stop(); };
+    au.onerror = fb;
+    au.src = '/api/tts?t=' + encodeURIComponent(plain.slice(0, 700));
+    var pr = au.play(); if (pr && pr.catch) pr.catch(fb);
+    setTimeout(function () { if (!done && au.paused) { au.pause(); fb(); } }, 8000);
   }
   function add(role, text) { var d = document.createElement('div'); d.className = 'rlc-m ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = fmt(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
   function render() { log.innerHTML = ''; if (!hist.length) add('assistant', 'Здравствуйте! Я Николя Аи, ИИ-помощник REBORN LAB. Помогу разобраться с сайтом, хостингом или сервером: что случилось, можно ли вернуть и как следить, чтобы не падал. Нужен новый сайт или редизайн — расскажу, как мы работаем. Напишите вопрос или адрес сайта. Удобнее с человеком — Николай в Telegram @Reborn_Lab или на почте info@rebornlab.ru.'); hist.forEach(function (m) { add(m.role, m.content); }); }
@@ -527,6 +542,7 @@ var RL_GOLOS = (function () {
   function closeLead() { box.querySelector('.rlc-lead').hidden = true; form.hidden = false; box.querySelector('.rlc-ft').hidden = false; setTimeout(function () { inp.focus(); }, 30); }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var t = inp.value.trim(); if (!t) return;
+    if (voiceOn) unlock();
     var em = t.match(/[^\s@]+@[^\s@]+\.[a-zа-я]{2,}/i), tg = t.match(/(?:^|\s)@([a-z0-9_]{4,32})\b/i) || t.match(/t\.me\/([a-z0-9_]{4,32})/i), ph = t.match(/(?:\+7|\b8|\b7)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/);   // только телефон РФ, не IP
     if (em || tg || ph) {   // 11.11: контакт не отправляем в ИИ — в форму, где есть согласие
       inp.value = '';
@@ -536,7 +552,7 @@ var RL_GOLOS = (function () {
     }
     inp.value = ''; ask(t);
   });
-  box.querySelectorAll('.rlc-chips button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lead) { openLead(); } else ask(b.textContent); }); });
+  box.querySelectorAll('.rlc-chips button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lead) { openLead(); } else { if (voiceOn) unlock(); ask(b.textContent); } }); });
   box.querySelector('.rlc-lead-btn').addEventListener('click', openLead);
   box.querySelector('.rlc-back').addEventListener('click', closeLead);
   var ctSel = box.querySelector('select[name=ct]'), ctIn = box.querySelector('input[name=c]');
@@ -566,7 +582,7 @@ var RL_GOLOS = (function () {
   });
   function open() { box.classList.add('on'); btn.classList.add('hide'); if (GH) { RL_GOLOS.kick(); GH.speak(1800); } if (!log.children.length) render(); setTimeout(function () { inp.focus(); }, 50); try { if (window.ym && window.RL_METRIKA) ym(window.RL_METRIKA, 'reachGoal', 'chat_open'); } catch (e) {} }
   btn.addEventListener('click', open);
-  box.querySelector('.rlc-x').addEventListener('click', function () { box.classList.remove('on'); btn.classList.remove('hide'); if (window.speechSynthesis && GH) speechSynthesis.cancel(); if (G) RL_GOLOS.kick(); });
+  box.querySelector('.rlc-x').addEventListener('click', function () { box.classList.remove('on'); btn.classList.remove('hide'); if (window.speechSynthesis && GH) speechSynthesis.cancel(); if (au) au.pause(); if (G) RL_GOLOS.kick(); });
   window.RL_CHAT = function (q) { open(); if (q) ask(q); };
   var pm = location.search.match(/[?&]oplata=([a-f0-9]{6,12})/);   // возврат из ЮKassa
   if (pm) {
