@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /demo/
+Disallow: /admin/
 
 # AI-поисковики приветствуются (GEO)
 User-agent: GPTBot
