@@ -1,3 +1,11 @@
+# ⏸ ПЛАН — ЧТО НЕ СДЕЛАНО (пауза 05.12.2026, Ник: «напишу продолжай»)
+1. Опубликовать готовые черновики: baza-znanij-ii-pomoshchnik-na-dokumentah, kak-stavit-zadachu-nejroseti-rezultat-s-pervogo-raza (`python3 -I drafts/pub.py <slug…>`).
+2. Дописать 10 остановленных (проверить, что уже лежит в content/journal и src/assets/journal): calm-web-navyazchivye-okna-ubivayut-konversiyu, ustalost-ot-podpisok-svoe-vmesto-arendy, zakrytyj-klub-platnyj-dostup-na-sajte, priem-platezhej-i-podpiski-na-sajte-2027, claude-code-v-rabote-nash-opyt, claude-chatgpt-gemini-chto-vybrat-2027, s-marketplejsa-na-svoj-sajt-bez-narushenij, yunit-ekonomika-sellera-2027-kalkulyator, trendy-ii-2027-ot-chat-botov-k-agentam, mify-i-puzyri-2027-sajty-seo-nejroseti.
+3. Оставшиеся темы ниже: headless CMS, бесплатные способы продвижения, контент-маркетинг с заявками, права на ИИ-контент, ИИ-инструменты для селлеров, Build in Public; обновить хаб glavnye-problemy-vladelcev-sajtov-2027 ссылками на новые статьи; «Читайте также» по теме, а не по рубрике.
+4. Обложка «8 правил работы с данными в ИИ» (reglament-ii-dlya-biznesa-dannye) — ждём исправленную от Ника (искажены буквы «цены»).
+5. IndexNow — всё накопленное за 05.12 (≈80 адресов) одним пакетом, только по команде Ника.
+6. Голосовой помощник /demo/draft-golos/ — дальше только по решению Ника (SpeechKit платно, своё лицо, постоянный адрес).
+
 # Темы, которые обсуждали в 2026 → что будет искаться в 2027 (разбор 05.12.2026)
 Источники — Хабр, vc.ru, Searchengines.guru, Коммерсантъ, CNews, Гарант, ComNews, SecurityLab, Хакер (без запрещённых изданий). Перед статьёй каждую цифру сверить по первоисточнику.
 
