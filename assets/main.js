@@ -352,9 +352,9 @@ var RLS = (function () {
 })();
 
 // 05.12.2026 (Ник): «голова из будущего» вместо иконки чата — живая, без three.js (2D canvas, ~1 200 точек).
-// Пока только для показа: включается ссылкой ?golos=1 (держится до закрытия вкладки), ?golos=0 — выключить.
+// С 05.12 вечера — у всех (Ник: «делай на боевой версии»). ?golos=0 — выключить в этой вкладке.
 var RL_GOLOS = (function () {
-  try { var q = location.search.match(/[?&]golos=([01])/); if (q) sessionStorage.setItem('rl_golos', q[1]); if (sessionStorage.getItem('rl_golos') !== '1') return null; } catch (e) { return null; }
+  try { var q = location.search.match(/[?&]golos=([01])/); if (q) sessionStorage.setItem('rl_golos', q[1]); if (sessionStorage.getItem('rl_golos') === '0') return null; } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ell(px, py, pz, cx, cy, cz, rx, ry, rz) { var x = (px - cx) / rx, y = (py - cy) / ry, z = (pz - cz) / rz, k0 = Math.sqrt(x * x + y * y + z * z), k1 = Math.sqrt(x * x / (rx * rx) + y * y / (ry * ry) + z * z / (rz * rz)); return k1 === 0 ? -1 : k0 * (k0 - 1) / k1; }
   function smin(a, b, k) { var h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }
@@ -430,6 +430,7 @@ var RL_GOLOS = (function () {
       var any = false;
       if (ts - last > 33 || reduce) { last = ts; all.forEach(function (st) { if (st.live && st.cv.offsetParent !== null) { any = true; draw(st, reduce ? 1.3 : ts / 1000); } }); } else any = true;
       if (any && !reduce) raf = requestAnimationFrame(f);
+      else if (!any) setTimeout(loop, 700);   // кнопка спрятана (плашка cookie, открыт чат) — проверяем, когда снова появится
     });
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) loop(); });
