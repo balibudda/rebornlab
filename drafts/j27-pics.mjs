@@ -29,7 +29,7 @@ const T = {
   table: (x) => `<div class="c">${top(x.k)}<h1>${x.h}</h1><table><thead><tr>${x.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${x.rows.map((r) => `<tr>${r.map((c) => { const m = String(c).match(/^([+-])\s(.*)$/); return m ? `<td class="${m[1] === '+' ? 'ok' : 'no'}">${m[2]}</td>` : `<td>${c}</td>` }).join('')}</tr>`).join('')}</tbody></table>${x.note ? `<div class="note">${x.note}</div>` : ''}</div>`,
   shot: (x) => `<div class="c">${top(x.k)}<h1>${x.h}</h1><div class="shot"><div class="bb"><i></i><i></i><i></i><span>${x.url}</span></div><img src="file://${x.src}"></div>${x.note ? `<div class="note">${x.note}</div>` : ''}</div>`,
 }
-const C = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', tmp = fs.mkdtempSync('/private/tmp/claude-501/s/464059282471/scratchpad/j27-')
+const C = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', tmp = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'j27-'))
 const ch = spawn(C, ['--headless=new', '--remote-debugging-port=' + PORT, '--user-data-dir=' + tmp, '--disable-gpu', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' })
 const kill = setTimeout(() => { ch.kill('SIGKILL'); process.exit(2) }, 180000); const sl = (ms) => new Promise((r) => setTimeout(r, ms)); await sl(2500)
 const t = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((x) => x.type === 'page')
