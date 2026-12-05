@@ -43,7 +43,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(
 })();</script>`
 }
 
-const BOT_BOX = `<div class="bot-box" style="margin:0 0 28px;padding:18px 20px;border:1px solid var(--acc);border-radius:16px;background:rgba(198,242,78,.06)"><b>🔔 Ждёте свой сайт на Бегет (Beget)?</b><br>Бесплатный Telegram-бот <a href="https://t.me/rebornlab_bot" style="color:var(--acc)">@rebornlab_bot</a> проверяет ваш сайт каждые 10 минут и пишет, когда включится сервер и когда сайт откроется. Живая статистика восстановления — <a href="/beget/" style="color:var(--acc)">rebornlab.ru/beget</a>.</div>`
+const BOT_BOX = `<div class="bot-box" style="margin:0 0 28px;padding:18px 20px;border:1px solid var(--acc);border-radius:16px;background:rgba(198,242,78,.06)"><b>🔔 Ждёте свой сайт на Бегет (Beget)?</b><br>Бесплатный Telegram-бот <a href="https://t.me/rebornlab_bot" style="color:var(--acc)">@rebornlab_bot</a> проверяет ваш сайт каждые 10 минут и пишет, когда включится сервер и когда сайт откроется. Живая статистика восстановления: <a href="/beget/" style="color:var(--acc)">rebornlab.ru/beget</a>.</div>`
 
 // 05.12: вопросы FAQ — из «### вопрос» или из абзаца, целиком набранного жирным (так их делает админка); на сайте — раскрывающийся список, НЕ заголовки (правило Ника: между заголовками ≥2000 знаков)
 function parseFaq(src) {
@@ -100,7 +100,7 @@ function frontMatter(raw) {
 
 // ---------- brand ----------
 const MARK = `<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 15h10" stroke="#edebe6" stroke-width="2" stroke-linecap="round"/><circle cx="14.5" cy="15" r="2" fill="#c6f24e"/><path d="M18 15c4 0 5-9 11-9" stroke="#edebe6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
-const LOGO = `<a class="logo" href="/" aria-label="REBORN LAB — на главную">${MARK}<b>REBORN</b><span>LAB</span></a>`
+const LOGO = `<a class="logo" href="/" aria-label="REBORN LAB: на главную">${MARK}<b>REBORN</b><span>LAB</span></a>`
 
 const svImg = (s) => existsSync(`src/assets/services/${s.slug}.jpg`) ? `<img class="cap-img" src="/assets/services/${s.slug}.jpg" alt="" width="800" height="450" loading="lazy">` : ''   // 10.11: картинки карточек (drafts/services-pics.*)
 const svIcon = (s) => `<svg class="sv-ico" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.icon || ''}</svg>`
@@ -108,7 +108,7 @@ const svPains = (s) => s.pains ? `<div class="sv-pain"><b>Если у вас:</b
 const HAS_SELLER = !!SITE.operator   // 10.11: оферта с ФИО самозанятого; ИНН добавится, когда будет   // оферта и данные продавца — только с реквизитами
 // 05.11.2026 Ник: живые проекты с сайта убраны (чтобы не привлекать к ним внимание) — раздела «Проекты» нет
 // 12.11 (Ник): «Добавить в мониторинг» на главной (тот же блок, что на /monitoring-saitov/ и /hosting/*; логика — src/main.js)
-const WATCH_BOX = "<section class=\"card wbx\" data-watch><div class=\"wbx-h\"><h2>➕ Добавить сайт или сервер на слежение</h2><p class=\"sub\">Любой сайт, IP сервера или подсеть — на любом хостинге в мире. Сразу покажем, что с ним сейчас, а следить будет бесплатный бот @rebornlab_bot и напишет в Telegram, когда упадёт или заработает. Пока сайт не открывается, бот проверяет его каждые 10 минут, работающий — раз в 3 часа, сервер по IP — каждые 5 минут.</p></div><form class=\"wbx-f\" autocomplete=\"off\"><input name=\"a\" type=\"text\" inputmode=\"url\" placeholder=\"mysite.ru, 45.130.41.12 или 45.130.41.0/24\" aria-label=\"Сайт, IP или подсеть\" required><button class=\"btn btn-acc\" type=\"submit\" data-goal=\"watch_site\">Добавить и следить</button></form><div class=\"wbx-r\" hidden></div><details class=\"wbx-how\"><summary>Как узнать IP сервера и как работает слежение?</summary><ul><li><b>Сайт</b> — открываем его как обычный посетитель: открывается ли, нет ли заглушки, ошибки PHP или проблем с сертификатом.</li><li><b>IP сервера</b> — отвечает ли сервер на портах 443 и 80. IP сайта видно в нашей <a href=\"/monitoring-saitov/\">проверке сайта</a> или командой <code>nslookup mysite.ru</code>.</li><li><b>Подсеть</b> (вида <code>45.130.41.0/24</code>) — сколько её первых серверов отвечает: видно, лежит ли вся сеть хостинга.</li><li><b>Постоянное слежение — в Telegram-боте</b>: нажмите «Следить в боте» после проверки — адрес сразу окажется в списке. До 10 сайтов и серверов на человека, бесплатно.</li><li>Хостинги, которые закрывают наши проверки (Timeweb), добавить нельзя — честно об этом скажем.</li></ul></details><div class=\"wbx-feed\"><div class=\"wbx-ft\"><span class=\"dot\"></span>Только что поставили на слежение в боте <span data-wtot></span></div><ul data-wfeed><li class=\"wbx-e\">загружаем…</li></ul></div></section>"
+const WATCH_BOX = "<section class=\"card wbx\" data-watch><div class=\"wbx-h\"><h2>➕ Добавить сайт или сервер на слежение</h2><p class=\"sub\">Любой сайт, IP сервера или подсеть: на любом хостинге в мире. Сразу покажем, что с ним сейчас, а следить будет бесплатный бот @rebornlab_bot и напишет в Telegram, когда упадёт или заработает. Пока сайт не открывается, бот проверяет его каждые 10 минут, работающий, раз в 3 часа, сервер по IP, каждые 5 минут.</p></div><form class=\"wbx-f\" autocomplete=\"off\"><input name=\"a\" type=\"text\" inputmode=\"url\" placeholder=\"mysite.ru, 45.130.41.12 или 45.130.41.0/24\" aria-label=\"Сайт, IP или подсеть\" required><button class=\"btn btn-acc\" type=\"submit\" data-goal=\"watch_site\">Добавить и следить</button></form><div class=\"wbx-r\" hidden></div><details class=\"wbx-how\"><summary>Как узнать IP сервера и как работает слежение?</summary><ul><li><b>Сайт</b> — открываем его как обычный посетитель: открывается ли, нет ли заглушки, ошибки PHP или проблем с сертификатом.</li><li><b>IP сервера</b>: отвечает ли сервер на портах 443 и 80. IP сайта видно в нашей <a href=\"/monitoring-saitov/\">проверке сайта</a> или командой <code>nslookup mysite.ru</code>.</li><li><b>Подсеть</b> (вида <code>45.130.41.0/24</code>) — сколько её первых серверов отвечает: видно, лежит ли вся сеть хостинга.</li><li><b>Постоянное слежение: в Telegram-боте</b>: нажмите «Следить в боте» после проверки — адрес сразу окажется в списке. До 10 сайтов и серверов на человека, бесплатно.</li><li>Хостинги, которые закрывают наши проверки (Timeweb), добавить нельзя: честно об этом скажем.</li></ul></details><div class=\"wbx-feed\"><div class=\"wbx-ft\"><span class=\"dot\"></span>Только что поставили на слежение в боте <span data-wtot></span></div><ul data-wfeed><li class=\"wbx-e\">загружаем…</li></ul></div></section>"
 // 28.11 (Ник: «всё слабое — на задний план, дорогое — вперёд»): меню для бизнеса; Бегет, бот, банки, мониторинг — в «Инструменты»
 // 29.11 (Ник: «верни кнопку Бегет в меню, а то люди могут не найти»)
 const NAV = [['/beget/', 'Бегет'], ['/cases/', 'Кейсы'], ['/services/', 'Услуги'], ['/vosstanovlenie-sajta/', 'Восстановление'], ['/servery/', 'Серверы<span class="nav-x"> и защита</span>'], ['/journal/', 'Журнал'], ['/about/', 'О студии'], ['/instrumenty/', 'Инструменты']]
@@ -184,7 +184,7 @@ ${body}
   </div>
   <div class="ftr2-b"><span>© ${new Date().getFullYear()} REBORN LAB</span><span class="ftr-legal"><a href="/privacy/">Политика конфиденциальности</a><a href="/consent/">Согласие на обработку данных</a><a href="/beget/pravila/">Правила мониторинга</a>${HAS_SELLER ? '<a href="/oferta/">Оферта</a>' : ''}</span></div>
 </div></div><div class="wrap ftr-sh" data-pageshare><b>Поделиться страницей</b><a class="btn-sh" data-sh="tg" target="_blank" rel="noopener">Telegram</a><a class="btn-sh" data-sh="vk" target="_blank" rel="noopener">ВКонтакте</a><a class="btn-sh" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn-sh" data-sh="ok" target="_blank" rel="noopener">Одноклассники</a><button type="button" class="btn-sh" data-sh="copy">Скопировать ссылку</button></div></footer>
-<div class="cookie" id="cookie" hidden><p>Сайт использует cookie и Яндекс Метрику (включая Вебвизор) для статистики посещаемости. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — в <a href="/privacy/">политике конфиденциальности</a>.</p><button type="button" class="btn btn-acc" id="cookie-ok">Понятно</button></div>
+<div class="cookie" id="cookie" hidden><p>Сайт использует cookie и Яндекс Метрику (включая Вебвизор) для статистики посещаемости. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее: в <a href="/privacy/">политике конфиденциальности</a>.</p><button type="button" class="btn btn-acc" id="cookie-ok">Понятно</button></div>
 <script src="/assets/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`
@@ -197,7 +197,7 @@ const crumbs = (items) => `<div class="crumbs">${items.map(([n, u], i) => i < it
 // ---------- reusable blocks ----------
 const byslug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]))
 function projCard(p, big = false) {
-  const shot = p.image ? `<img src="/assets/projects/${p.image}" alt="${esc(p.name)} — скриншот" loading="lazy" width="1200" height="750">` : `<svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="8" width="76" height="64" rx="12" fill="none" stroke="#2a2e33"/><path d="M40 40h14" stroke="#edebe6" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="40" r="3" fill="#c6f24e"/><path d="M66 40c6 0 8-12 16-12" stroke="#edebe6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+  const shot = p.image ? `<img src="/assets/projects/${p.image}" alt="${esc(p.name)}: скриншот" loading="lazy" width="1200" height="750">` : `<svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="8" width="76" height="64" rx="12" fill="none" stroke="#2a2e33"/><path d="M40 40h14" stroke="#edebe6" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="40" r="3" fill="#c6f24e"/><path d="M66 40c6 0 8-12 16-12" stroke="#edebe6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
   return `<a class="proj rv${big ? ' big' : ''}" href="/projects/${p.slug}/" data-goal="project_${p.slug}"${p.private ? ' rel="nofollow" data-nosnippet' : ''}>
     <div class="shot${p.image ? '' : ' empty'}">${p.status ? `<span class="status">${esc(p.status)}</span>` : ''}${shot}</div>
     <div class="body"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p>${esc(p.lead)}</p>
@@ -207,17 +207,17 @@ function projCard(p, big = false) {
 const BIZ_CHIPS = { hot: ['Новый сайт или каталог', 'Редизайн'], rest: ['Восстановить сайт', 'Защита и сервер', 'AI и автоматизация', 'Другая задача'] }   // 28.11: форма для бизнеса (главная, кейсы)
 function leadForm(id, label = 'Отправить заявку', biz = false) {   // 13.11 (Ник): на первом месте — восстановить / создать сайт; biz — 28.11 премиум-вариант
   return `<form data-lead id="${id}" novalidate>
-    ${biz ? '' : `<p class="lf-proof"><b>Что мы делаем каждый день:</b> возвращаем сайты, которые упали вместе с хостингом, — из копии или из веб-архива, и собираем новые. В ноябре так вернули к жизни 10 сайтов клиентов: каталоги, научный журнал, сайты на Битриксе и MODX.</p>`}
+    ${biz ? '' : `<p class="lf-proof"><b>Что мы делаем каждый день:</b> возвращаем сайты, которые упали вместе с хостингом, из копии или из веб-архива, и собираем новые. В ноябре так вернули к жизни 10 сайтов клиентов: каталоги, научный журнал, сайты на Битриксе и MODX.</p>`}
     <div class="chips" data-chips>${(biz ? BIZ_CHIPS.hot : ['🛟 Восстановить сайт', '✨ Создать новый сайт']).map((c) => `<button type="button" class="chip hot">${c}</button>`).join('')}${(biz ? BIZ_CHIPS.rest : ['Сайт не открывается', 'Перенести на другой хостинг', 'Автоматизация и AI', 'Другая задача']).map((c) => `<button type="button" class="chip">${c}</button>`).join('')}</div>
     <label class="sr" for="${id}-t">Опишите задачу</label>
     <textarea class="ym-disable-keys" id="${id}-t" name="text" placeholder="${biz ? 'Коротко о задаче: что за компания, что нужно сделать, есть ли сайт сейчас и к какому сроку' : 'Адрес сайта и что случилось. Например: «мой-сайт.ru не открывается с 4 ноября, копии нет» или «нужен сайт для салона красоты»'}"></textarea>
-    <div class="form-row"><label class="sr" for="${id}-c">Контакт</label><input class="ym-disable-keys" type="text" id="${id}-c" name="contact" placeholder="Почта, Telegram или WhatsApp — мы пишем, не звоним" style="flex:1;min-width:220px"></div>
+    <div class="form-row"><label class="sr" for="${id}-c">Контакт</label><input class="ym-disable-keys" type="text" id="${id}-c" name="contact" placeholder="Почта, Telegram или WhatsApp: мы пишем, не звоним" style="flex:1;min-width:220px"></div>
     <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <label class="agree"><input type="checkbox" name="agree" required> <span>Даю <a href="/consent/" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank">политику конфиденциальности</a></span></label>
     <div class="form-row"><button class="btn btn-acc" type="submit" data-label="${label} →">${label} <span class="arrow">→</span></button><a class="btn btn-ghost" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram</a></div>
     <p class="ok-msg">Получили ✓ Посмотрю сайт и напишу вам лично.</p>
-    <p class="hint">${biz ? 'Ответим лично и письменно в течение дня: вопросы по задаче, план и следующий шаг.' : 'Отвечаю лично и письменно. Сначала смотрю сайт и что сохранилось — потом предлагаю, как вернуть.'}</p>
-    <p class="err-msg">Отметьте согласие на обработку данных — без него мы не можем принять заявку.</p>
+    <p class="hint">${biz ? 'Ответим лично и письменно в течение дня: вопросы по задаче, план и следующий шаг.' : 'Отвечаю лично и письменно. Сначала смотрю сайт и что сохранилось: потом предлагаю, как вернуть.'}</p>
+    <p class="err-msg">Отметьте согласие на обработку данных: без него мы не можем принять заявку.</p>
   </form>`
 }
 
@@ -237,14 +237,14 @@ const postCard = (p) => `<a class="post rv" href="/journal/${p.slug}/">${p.image
 
 // ---------- HOME ----------
 const SYS_NODES = [
-  ['IDEA', 'Идея или проблема — с этого начинается любой проект. Можно прийти даже без ТЗ.'],
+  ['IDEA', 'Идея или проблема: с этого начинается любой проект. Можно прийти даже без ТЗ.'],
   ['UX', 'Сценарии: кто пользователь, что он хочет сделать, где он застрянет.'],
   ['DESIGN', 'Интерфейс и визуальный язык, которые понятны с первого взгляда.'],
   ['FRONTEND', 'Быстрый интерфейс на сайте, в приложении или в Telegram.'],
   ['BACKEND', 'Логика, база данных, оплаты, личные кабинеты, API.'],
   ['AI', 'Интеллект там, где он экономит время: ответы, поиск, обработка данных.'],
   ['AUTOMATION', 'Всё, что повторяется, делается само: заявки, уведомления, отчёты.'],
-  ['SEO / GEO', 'Чтобы продукт находили — в поиске и в ответах AI-ассистентов.'],
+  ['SEO / GEO', 'Чтобы продукт находили: в поиске и в ответах AI-ассистентов.'],
   ['ANALYTICS', 'Цифры, по которым видно, что работает и что улучшать.'],
   ['PRODUCT', 'Работающий продукт, который приносит результат и развивается.'],
 ]
@@ -259,7 +259,7 @@ const caseSvc = (c) => { const t = [c.stack.join(' '), (c.tech || []).join(' '),
 const caseImg = (c) => `/assets/cases/${c.img}.jpg`
 const hasFile = (f) => existsSync(path.join(ROOT, 'src/assets/cases', f))
 const longOk = (c) => hasFile(`${c.img}-long.jpg`) && readFileSync(path.join(ROOT, 'src/assets/cases', `${c.img}-long.jpg`)).length > 80000   // короткие файлы = пустой низ страницы (анимации не успели)
-const bframe = (c, lazy = true) => `<div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.domain)}</span></div><img src="${caseImg(c)}" alt="${esc(c.name)} — ${esc(c.industry)}" width="1440" height="900"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
+const bframe = (c, lazy = true) => `<div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.domain)}</span></div><img src="${caseImg(c)}" alt="${esc(c.name)}: ${esc(c.industry)}" width="1440" height="900"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
 const typeTag = (c) => `<span class="cc-t ${c.type}">${CASE_TYPES[c.type]}</span>${c.redesign ? '<span class="cc-t rd">Редизайн</span>' : ''}`
 function caseCard(c, cls = '') {
   const nums = (c.metrics || []).slice(0, cls === 'big' ? 4 : cls === 'third' ? 2 : 3)
@@ -269,7 +269,7 @@ function caseCard(c, cls = '') {
   <div class="cc-f"><span>Смотреть кейс <span class="arrow">→</span></span><span class="d">${esc(c.domain)}</span></div></div></a>`
 }
 const revCard = (r) => { const c = CASES.find((x) => x.slug === r.case); return `<figure class="rvw rv"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${r.photo ? `<img src="/assets/cases/reviews/${r.photo}" alt="" width="48" height="48" loading="lazy">` : ''}<span><b>${esc(r.who)}</b>${esc(r.role || '')}${c ? ` · <a href="/cases/${c.slug}/">${esc(c.domain)}</a>` : ''}</span></figcaption></figure>` }   // 28.11: отзывы
-const REV_BLOCK = (list) => list.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-hd rv"><div><div class="px-k">Отзывы клиентов</div><h2 class="px-h">Что говорят <em>те, кому мы помогли</em></h2></div><p>Настоящие слова клиентов — со ссылками на их сайты.</p></div><div class="rvws">${list.map(revCard).join('')}</div></div></section>` : ''
+const REV_BLOCK = (list) => list.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-hd rv"><div><div class="px-k">Отзывы клиентов</div><h2 class="px-h">Что говорят <em>те, кому мы помогли</em></h2></div><p>Настоящие слова клиентов: со ссылками на их сайты.</p></div><div class="rvws">${list.map(revCard).join('')}</div></div></section>` : ''
 const LIVE = CASES.filter((c) => c.type !== 'concept' && !c.demo && !c.own)  // own — свой проект Ника, не клиент
 const FEAT = CASES.filter((c) => c.featured).sort((a, b) => a.featured - b.featured)
 const featLayout = ['big', '', '', 'third', 'third', 'third', '', '']
@@ -278,14 +278,14 @@ const DIRS = [
   ['01', 'Сайты, каталоги и редизайн', 'Корпоративные сайты, b2b-каталоги на тысячи товаров, редизайн устаревших сайтов, личные кабинеты и сервисы с оплатой.', ['1С-Битрикс, WordPress, Shop-Script, любая CMS или свой код', 'Редизайн: новый вид, мобильная версия, скорость', 'Перенос без потери адресов и позиций'], '/services/web-development/'],
   ['02', 'Восстановление и переезд', 'Возвращаем сайты, которые пропали вместе с хостингом: из копии, клона или веб-архива — за часы, а не месяцы.', ['Каталоги на десятки тысяч товаров', 'Без базы данных и без бэкапа', 'Переезд на сервер в России'], '/vosstanovlenie-sajta/'],
   ['03', 'Надёжность и защита', 'Настраиваем сервер там, где уже стоит сайт: фильтр ботов без капчи, копии, запасной сервер, сигнал в Telegram.', ['Защита от парсеров и взлома', 'Копии каждую ночь, проверка восстановления', 'Сопровождение и сторожа'], '/servery/'],
-  ['04', 'AI и автоматизация', 'ИИ-помощник на сайте, Telegram-боты, заявки и уведомления, которые доходят до нужного человека сами.', ['Помощник, который отвечает 24/7', 'Бот и сайт — одна система', 'Кабинет заявок со статусами'], '/services/ai/'],
+  ['04', 'AI и автоматизация', 'ИИ-помощник на сайте, Telegram-боты, заявки и уведомления, которые доходят до нужного человека сами.', ['Помощник, который отвечает 24/7', 'Бот и сайт: одна система', 'Кабинет заявок со статусами'], '/services/ai/'],
 ]
 const STEPS = [
   ['Разбор задачи', 'Бесплатно. Смотрим сайт, бизнес и цели, задаём неудобные вопросы.'],
-  ['Демо на вашем контенте', 'За 2–3 часа показываем первый экран с вашими текстами и фото — решение о проекте принимаете, уже видя результат.', 'hl'],
+  ['Демо на вашем контенте', 'За 2–3 часа показываем первый экран с вашими текстами и фото: решение о проекте принимаете, уже видя результат.', 'hl'],
   ['Договор и этапы', 'Фиксируем объём, сроки и этапы оплаты. Акты, NDA по запросу.'],
   ['Запуск', 'Сохраняем адреса и SEO, проверяем каждую страницу и все ширины экрана.'],
-  ['Сопровождение', 'Копии, защита, сторожа и правки — сайт не остаётся без присмотра.'],
+  ['Сопровождение', 'Копии, защита, сторожа и правки: сайт не остаётся без присмотра.'],
 ]
 const home = shell({
   title: 'REBORN LAB — студия разработки и восстановления сайтов для бизнеса',
@@ -297,9 +297,9 @@ const home = shell({
   <div>
     <!-- 29.11 (Ник: «наше качество — быстрота и качество», «сделай красиво»): плашка-слоган под строкой «REBORN LAB · студия цифровой инженерии» (Ник вернул её) -->
     <div class="px-k">REBORN LAB · студия цифровой инженерии</div>
-    <div class="px-fast"><span class="px-fast-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5h4M12 2.5v3M19 6l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path class="px-fast-h" d="M12 13.5V8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Первый результат — через <b>2–3 часа</b>, <s>а&nbsp;не&nbsp;через месяц</s></span></div>
+    <div class="px-fast"><span class="px-fast-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5h4M12 2.5v3M19 6l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path class="px-fast-h" d="M12 13.5V8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Первый результат: через <b>2–3 часа</b>, <s>а&nbsp;не&nbsp;через месяц</s></span></div>
     <h1 id="h1">Сайты и системы для компаний, <em>которым нельзя останавливаться</em></h1>
-    <p class="lead">Разрабатываем сайты, b2b-каталоги и сервисы на 1С-Битрикс, WordPress и собственном коде. Делаем редизайн устаревших сайтов — новый вид и скорость без потери позиций в поиске. Возвращаем к жизни упавшие проекты за часы, а не месяцы. Защищаем, сопровождаем, автоматизируем.</p>
+    <p class="lead">Разрабатываем сайты, b2b-каталоги и сервисы на 1С-Битрикс, WordPress и собственном коде. Делаем редизайн устаревших сайтов: новый вид и скорость без потери позиций в поиске. Возвращаем к жизни упавшие проекты за часы, а не месяцы. Защищаем, сопровождаем, автоматизируем.</p>
     <div class="row"><a class="btn btn-acc" href="#contact" data-goal="cta_hero">Обсудить проект <span class="arrow">→</span></a><a class="btn btn-ghost" href="/cases/" data-goal="cta_cases">Смотреть кейсы</a></div>
     <div class="px-trust"><span>Работаем по договору</span><span>Демо до основного договора</span><span>Адреса и SEO сохраняем</span></div>
   </div>
@@ -307,7 +307,7 @@ const home = shell({
 </div></section>
 
 <div class="px-wrap"><div class="px-proof rv">
-  <div><b>${LIVE.length}</b><span>живых сайтов клиентов — разработаны или возвращены к жизни</span></div>
+  <div><b>${LIVE.length}</b><span>живых сайтов клиентов: разработаны или возвращены к жизни</span></div>
   <div><b>33 325</b><span>товаров в самом большом каталоге, который мы вернули с нуля</span></div>
   <div><b>2–3 ч</b><span>до первого демо на вашем контенте</span></div>
   <div><b>3 469</b><span>запросов в секунду без ошибок на нашем сервере</span></div>
@@ -315,7 +315,7 @@ const home = shell({
 <div class="px-mq" aria-label="Сайты клиентов"><div class="px-mq-t">${MARQUEE}${MARQUEE}</div></div>
 
 <section class="px-sec" id="cases"><div class="px-wrap">
-  <div class="px-hd rv"><div><div class="px-k">Избранные кейсы</div><h2 class="px-h">Работа, за которую <em>не стыдно</em> поставить подпись</h2></div><p>Каждый проект ниже — живой сайт со ссылкой. Открывайте, листайте, проверяйте: адреса, скорость, мобильную версию.</p></div>
+  <div class="px-hd rv"><div><div class="px-k">Избранные кейсы</div><h2 class="px-h">Работа, за которую <em>не стыдно</em> поставить подпись</h2></div><p>Каждый проект ниже: живой сайт со ссылкой. Открывайте, листайте, проверяйте: адреса, скорость, мобильную версию.</p></div>
   <div class="px-cases">${FEAT.map((c, i) => caseCard(c, featLayout[i] || '')).join('\n')}</div>
   <p style="margin-top:40px" class="rv"><a class="btn btn-ghost" href="/cases/">Все ${CASES.length} проектов <span class="arrow">→</span></a></p>
 </div></section>
@@ -333,19 +333,19 @@ const home = shell({
 
 ${REV_BLOCK(REVIEWS.slice(0, 6))}
 <section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-ink rv">
-  <div><div class="px-k">Официально и прозрачно</div><h2>Договор, акты и <em>ваша собственность</em> на всё</h2><p>Работаем как индивидуальный предприниматель: договор, закрывающие документы, оплата по этапам. Код, доступы и данные — ваши с первого дня.</p>
+  <div><div class="px-k">Официально и прозрачно</div><h2>Договор, акты и <em>ваша собственность</em> на всё</h2><p>Работаем как индивидуальный предприниматель: договор, закрывающие документы, оплата по этапам. Код, доступы и данные: ваши с первого дня.</p>
   <div class="px-req">${esc(SITE.sellerShort)}<br>ОГРНИП ${SITE.operatorOgrn} · ИНН ${SITE.operatorInn}</div></div>
   <ul>
-    <li><div><b>Договор и этапы оплаты</b><span>объём, сроки и результат каждого этапа — на бумаге</span></div></li>
+    <li><div><b>Договор и этапы оплаты</b><span>объём, сроки и результат каждого этапа: на бумаге</span></div></li>
     <li><div><b>NDA по запросу</b><span>данные клиентов и коммерческие детали не уходят наружу</span></div></li>
-    <li><div><b>Всё — ваше</b><span>исходный код, админка, доступы к хостингу и домену</span></div></li>
-    <li><div><b>Данные в России</b><span>наш сервер — в России, защита и копии настроены</span></div></li>
+    <li><div><b>Всё: ваше</b><span>исходный код, админка, доступы к хостингу и домену</span></div></li>
+    <li><div><b>Данные в России</b><span>наш сервер: в России, защита и копии настроены</span></div></li>
     <li><div><b>Сопровождение после запуска</b><span>сторожа, копии, обновления и правки</span></div></li>
   </ul>
 </div></div></section>
 
 <section class="px-sec" style="padding-top:0"><div class="px-wrap">
-  <div class="px-hd rv"><div><div class="px-k">Лаборатория</div><h2 class="px-h">Свои продукты, <em>которыми пользуются</em> тысячи людей</h2></div><p>Мы не только делаем сайты клиентам — мы строим инструменты для себя и для всех. Так мы проверяем технологии до того, как ставим их вам.</p></div>
+  <div class="px-hd rv"><div><div class="px-k">Лаборатория</div><h2 class="px-h">Свои продукты, <em>которыми пользуются</em> тысячи людей</h2></div><p>Мы не только делаем сайты клиентам: мы строим инструменты для себя и для всех. Так мы проверяем технологии до того, как ставим их вам.</p></div>
   <div class="px-lab">${LAB.map((l) => `<a class="lb rv" href="${l.url}"><div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>rebornlab.ru${l.url}</span></div><img src="/assets/cases/${l.img}.jpg" alt="${esc(l.name)}" width="1440" height="900" loading="lazy"></div><small>${esc(l.tag)}</small><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p></a>`).join('')}</div>
 </div></section>
 
@@ -353,14 +353,14 @@ ${REV_BLOCK(REVIEWS.slice(0, 6))}
   <div class="reel-txt">
     <div class="px-k">40 секунд о студии</div>
     <h2 id="reel-h">Вдохнём в ваш сайт <em>вторую жизнь</em></h2>
-    <p class="sub">Нажмите на пункт — ролик перемотается к нему.</p>
+    <p class="sub">Нажмите на пункт: ролик перемотается к нему.</p>
     <ol class="reel-list">
-      <li><button type="button" data-t="6.8"><span>01</span>Первый результат — через 2–3 часа</button></li>
+      <li><button type="button" data-t="6.8"><span>01</span>Первый результат: через 2–3 часа</button></li>
       <li><button type="button" data-t="11"><span>02</span>Серверы, переезд, почта, защита от парсинга, автоматизация</button></li>
-      <li><button type="button" data-t="15.4"><span>03</span>Битрикс, WordPress, MODX, Webasyst, Tilda — любой движок</button></li>
+      <li><button type="button" data-t="15.4"><span>03</span>Битрикс, WordPress, MODX, Webasyst, Tilda: любой движок</button></li>
       <li><button type="button" data-t="19.8"><span>04</span>Современный дизайн, продуманная логика, свой кабинет</button></li>
       <li><button type="button" data-t="24"><span>05</span>ИИ-помощник продаёт 24/7 и учится на ваших ответах</button></li>
-      <li><button type="button" data-t="30.2"><span>06</span>Сайт и Telegram-бот — одна система, заявки сразу вам</button></li>
+      <li><button type="button" data-t="30.2"><span>06</span>Сайт и Telegram-бот: одна система, заявки сразу вам</button></li>
     </ol>
   </div>
   <div class="reel-phone">
@@ -378,7 +378,7 @@ ${POSTS.length ? `<section class="px-sec" style="padding-top:0"><div class="px-w
 </div></section>` : ''}
 
 <section class="px-sec" id="contact" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
-  <div class="side"><div><div class="px-k">Новый проект</div><h2>Расскажите о задаче — <em>предложим решение</em></h2></div><p>Ответим лично в течение дня. Сначала разберёмся в задаче, потом назовём сроки и стоимость. Демо — до основного договора.</p>
+  <div class="side"><div><div class="px-k">Новый проект</div><h2>Расскажите о задаче: <em>предложим решение</em></h2></div><p>Ответим лично в течение дня. Сначала разберёмся в задаче, потом назовём сроки и стоимость. Демо: до основного договора.</p>
     <div class="px-contact"><a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Telegram <span>@${SITE.telegram}</span></a><a href="mailto:${SITE.pdEmail}" data-goal="mail">Почта <span>${SITE.pdEmail}</span></a></div></div>
   <div>${leadForm('f-final', 'Обсудить проект', true)}</div>
 </div></div></section>`,
@@ -395,12 +395,12 @@ write('cases/index.html', shell({
   body: `<section class="cs-top"><div class="px-wrap">
   <div class="px-k">Кейсы · ${CASES.length} проектов</div>
   <h1>Проекты, которые <em>работают</em> прямо сейчас</h1>
-  <p>Разработка, редизайн, восстановление и концепты. У каждого живого проекта — ссылка: откройте сайт и проверьте сами. Цифры — из наших замеров, без округлений в большую сторону.</p>
+  <p>Разработка, редизайн, восстановление и концепты. У каждого живого проекта — ссылка: откройте сайт и проверьте сами. Цифры: из наших замеров, без округлений в большую сторону.</p>
   <div class="cs-flt" role="group" aria-label="Фильтр кейсов">${[['', 'Все'], ['build', 'Разработка'], ['concept', 'Концепты']].map(([t, n], i) => `<button type="button" data-f="${t}" aria-pressed="${i ? 'false' : 'true'}">${n}<sup>${cnt(t)}</sup></button>`).join('')}</div>
 </div></section>
 <section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-cases" data-cases>${CASES.map((c, i) => caseCard(c, i === 0 ? 'big' : i < 7 ? '' : 'third')).join('\n')}</div></div></section>
 <section class="px-sec" id="contact" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
-  <div class="side"><div><div class="px-k">Ваш проект — следующий</div><h2>Обсудим, каким <em>может стать</em> ваш сайт</h2></div><p>Покажем демо на вашем контенте до основного договора — решите, когда увидите результат.</p></div>
+  <div class="side"><div><div class="px-k">Ваш проект: следующий</div><h2>Обсудим, каким <em>может стать</em> ваш сайт</h2></div><p>Покажем демо на вашем контенте до основного договора: решите, когда увидите результат.</p></div>
   <div>${leadForm('f-cases', 'Обсудить проект', true)}</div>
 </div></div></section>
 <script>(function(){var b=document.querySelectorAll('.cs-flt button'),c=document.querySelectorAll('[data-cases] .cc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&(f==='redesign'?k.dataset.rd!=='1':k.dataset.type!==f);k.classList.add('in')})}})})();</script>`,
@@ -418,8 +418,8 @@ CASES.forEach((c, i) => {
   <h1>${esc(c.title)}</h1>
   <div class="cs-meta"><div><span>Клиент</span><b>${esc(c.name)}</b></div><div><span>Отрасль</span><b>${esc(c.industry)}</b></div><div><span>Работа</span><b>${CASE_TYPES[c.type]}</b></div><div><span>${live ? 'Сайт' : c.type === 'concept' ? 'Концепт' : 'Наша версия'}</span><b><a href="${c.url}" target="_blank" rel="${'nofollow noopener'}" data-goal="case_open">${esc(c.domain)} ↗</a></b></div></div>
 </div></section>
-<section><div class="px-wrap"><div class="cs-shot">${bframe(c, false)}${hasFile(`${c.img}-m.jpg`) ? `<div class="phone"><img src="/assets/cases/${c.img}-m.jpg" alt="${esc(c.name)} — мобильная версия" width="390" height="844" loading="lazy"></div>` : ''}</div></div></section>
-${c.before && hasFile(`${c.before.img}.jpg`) ? `<section class="px-sec" style="padding-bottom:0"><div class="px-wrap"><div class="px-k rv" style="margin-bottom:22px">Было → стало</div><div class="cs-ba rv"><figure><figcaption><b>Было</b> · ${esc(c.before.domain)}</figcaption><div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.before.domain)}</span></div><img src="/assets/cases/${c.before.img}.jpg" alt="${esc(c.name)} — сайт до нас" width="1440" height="900" loading="lazy"></div></figure><figure><figcaption><b>Стало</b> · ${esc(c.domain)}</figcaption>${bframe(c)}</figure></div>${c.before.note ? `<p class="cs-ba-n">${esc(c.before.note)}</p>` : ''}</div></section>` : ''}
+<section><div class="px-wrap"><div class="cs-shot">${bframe(c, false)}${hasFile(`${c.img}-m.jpg`) ? `<div class="phone"><img src="/assets/cases/${c.img}-m.jpg" alt="${esc(c.name)}: мобильная версия" width="390" height="844" loading="lazy"></div>` : ''}</div></div></section>
+${c.before && hasFile(`${c.before.img}.jpg`) ? `<section class="px-sec" style="padding-bottom:0"><div class="px-wrap"><div class="px-k rv" style="margin-bottom:22px">Было → стало</div><div class="cs-ba rv"><figure><figcaption><b>Было</b> · ${esc(c.before.domain)}</figcaption><div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.before.domain)}</span></div><img src="/assets/cases/${c.before.img}.jpg" alt="${esc(c.name)}: сайт до нас" width="1440" height="900" loading="lazy"></div></figure><figure><figcaption><b>Стало</b> · ${esc(c.domain)}</figcaption>${bframe(c)}</figure></div>${c.before.note ? `<p class="cs-ba-n">${esc(c.before.note)}</p>` : ''}</div></section>` : ''}
 <section class="px-sec" style="padding-bottom:0"><div class="px-wrap"><p class="cs-lead rv">${esc(c.lead)}</p>
 ${c.metrics?.length ? `<div class="cs-nums rv" style="margin-top:50px">${c.metrics.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}</div></section>
 <section class="px-sec"><div class="px-wrap cs-g">
@@ -429,9 +429,9 @@ ${c.metrics?.length ? `<div class="cs-nums rv" style="margin-top:50px">${c.metri
 </div></section>
 ${c.tech?.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="cs-tech rv"><div class="cs-tech-h"><div class="px-k">Под капотом</div><h2>Что сделали <em>технически</em></h2>${caseSvc(c).length ? `<p>Подробнее об услугах: ${caseSvc(c).map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>` : ''}</div><ul>${c.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div></section>` : ''}
 ${REV_BLOCK(REVIEWS.filter((r) => r.case === c.slug))}
-${longOk(c) ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="bf cs-long rv"><img src="/assets/cases/${c.img}-long.jpg" alt="${esc(c.name)} — страница целиком" width="720" height="1800" loading="lazy"></div><p class="cs-long-n">Наведите на снимок — страница прокрутится</p></div></section>` : ''}
+${longOk(c) ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="bf cs-long rv"><img src="/assets/cases/${c.img}-long.jpg" alt="${esc(c.name)}: страница целиком" width="720" height="1800" loading="lazy"></div><p class="cs-long-n">Наведите на снимок: страница прокрутится</p></div></section>` : ''}
 <section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
-  <div class="side"><div><div class="px-k">Похожая задача?</div><h2>Сделаем так же — <em>для вас</em></h2></div><p>Опишите задачу — ответим лично в течение дня и покажем демо до основного договора.</p></div>
+  <div class="side"><div><div class="px-k">Похожая задача?</div><h2>Сделаем так же: <em>для вас</em></h2></div><p>Опишите задачу: ответим лично в течение дня и покажем демо до основного договора.</p></div>
   <div>${leadForm('f-case', 'Обсудить проект', true)}</div>
 </div></div></section>
 <section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-k" style="margin-bottom:22px">Другие кейсы</div><div class="px-cases">${[pv, nx].map((x) => caseCard(x)).join('')}</div></div></section>`,
@@ -440,7 +440,7 @@ ${longOk(c) ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap
 
 // ---------- /instrumenty/ — бесплатные инструменты (с главной и меню убраны 28.11) ----------
 const TOOLS = [
-  ['/monitoring-saitov/', 'Проверка сайта без VPN', 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта — и как исправить ошибку.'],
+  ['/monitoring-saitov/', 'Проверка сайта без VPN', 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта: и как исправить ошибку.'],
   ['https://t.me/rebornlab_bot', 'Бот мониторинга в Telegram', 'Следит за сайтами и серверами на любом хостинге и пишет, когда сайт упал или заработал. Бесплатно.'],
   ['/hosting/', 'Мониторинг хостингов', 'Какой хостинг не работает сейчас: панели, DNS и сайты клиентов 27 хостингов.'],
   ['/hosting/reyting/', 'Рейтинг хостингов по надёжности', 'Место — по нашим замерам за неделю: сбои панели и DNS, самый долгий сбой.'],
@@ -452,7 +452,7 @@ write('instrumenty/index.html', shell({
   title: 'Бесплатные инструменты REBORN LAB — проверка сайта, мониторинг хостингов, бот',
   description: 'Проверка сайта без VPN, бот мониторинга в Telegram, мониторинг 27 хостингов, статус Beget, проверка восстановления из веб-архива. Бесплатно и без рекламы.',
   canonical: '/instrumenty/', current: '/instrumenty/', jsonLd: [ORG, crumbsLd([['Главная', '/'], ['Инструменты', '/instrumenty/']])],
-  body: `<section class="cs-top"><div class="px-wrap"><div class="px-k">Лаборатория</div><h1>Бесплатные <em>инструменты</em></h1><p>Сделали для себя — открыли для всех. Без рекламы и регистрации.</p></div></section>
+  body: `<section class="cs-top"><div class="px-wrap"><div class="px-k">Лаборатория</div><h1>Бесплатные <em>инструменты</em></h1><p>Сделали для себя: открыли для всех. Без рекламы и регистрации.</p></div></section>
 <section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-dirs" style="grid-template-columns:repeat(2,1fr)">${TOOLS.map(([u, t, d], i) => `<a class="px-dir rv" href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} style="min-height:0;${i % 2 ? '' : 'padding-left:0;border-left:0;'}${i > 1 ? 'border-top:1px solid var(--line);' : ''}"><span class="no">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:8px">${t}</h3><p>${d}</p><span class="go">Открыть <span class="arrow">→</span></span></a>`).join('')}</div></div></section>`,
 }))
 
@@ -483,10 +483,10 @@ const SVC_ALL = {
   monitoring: ['/monitoring-saitov/', 'Проверка и мониторинг сайта', 'Открывается ли сайт и что с ним сейчас'],
 }
 const HUB_GROUPS = [
-  ['01', 'Сайты и движки', 'Делаем новые сайты и доводим до ума старые — на том движке, который вам удобен.', ['redesign', 'web-development', 'bitrix', 'wordpress', 'cms', 'tilda-migration', 'design']],
+  ['01', 'Сайты и движки', 'Делаем новые сайты и доводим до ума старые: на том движке, который вам удобен.', ['redesign', 'web-development', 'bitrix', 'wordpress', 'cms', 'tilda-migration', 'design']],
   ['02', 'Перенос, серверы, восстановление', 'Переезд без простоя, сервер под ваш сайт, возвращение сайта после сбоя.', ['site-migration', 'servery', 'site-restore', 'site-fix']],
   ['03', 'Поддержка и защита', 'Чтобы сайт работал каждый день: обновления, копии, мониторинг, лечение.', ['support', 'backup', 'site-security', 'monitoring']],
-  ['04', 'Поиск', 'Почему сайт не растёт в Яндексе — находим и исправляем сами.', ['seo-audit', 'seo']],
+  ['04', 'Поиск', 'Почему сайт не растёт в Яндексе: находим и исправляем сами.', ['seo-audit', 'seo']],
   ['05', 'Автоматизация и AI', 'Заявки, боты и помощники, которые снимают рутину.', ['automation', 'telegram-bots', 'ai']],
 ]
 const svLink = (k) => { const x = SVC_ALL[k]; return x ? `<a class="svh-i" href="${x[0]}"><b>${esc(x[1])}</b>${x[2] ? `<i>${esc(x[2])}</i>` : ''}<span class="arrow">→</span></a>` : '' }
@@ -495,23 +495,23 @@ write('services/index.html', shell({
   description: 'Разработка и поддержка сайтов на 1С-Битрикс, WordPress и других движках, перенос с Тильды и между хостингами, серверы, резервные копии, лечение от вирусов, SEO-аудит.',
   canonical: '/services/', current: '/services/',
   jsonLd: [crumbsLd([['Главная', '/'], ['Услуги', '/services/']]), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Услуги REBORN LAB', itemListElement: HUB_GROUPS.flatMap((g) => g[3]).filter((k) => SVC_ALL[k]).map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: SVC_ALL[k][1], url: SITE.url + SVC_ALL[k][0] })) }],
-  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '']])}<h1>Технические <em>решения</em> для сайтов и бизнеса</h1><p class="sub">Разрабатываем сайты, переносим их между хостингами и движками, настраиваем серверы и берём сайты на поддержку. Выберите, что болит, — или просто опишите задачу.</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_services">Обсудить задачу <span class="arrow">→</span></a><a class="btn" href="/cases/">Кейсы</a></p></div>
+  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Услуги', '']])}<h1>Технические <em>решения</em> для сайтов и бизнеса</h1><p class="sub">Разрабатываем сайты, переносим их между хостингами и движками, настраиваем серверы и берём сайты на поддержку. Выберите, что болит, или просто опишите задачу.</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_services">Обсудить задачу <span class="arrow">→</span></a><a class="btn" href="/cases/">Кейсы</a></p></div>
   <section class="sec" style="padding-top:10px"><div class="wrap"><div class="svh">${HUB_GROUPS.map(([n, t, d, ks]) => `<div class="svh-g rv"><div class="svh-h"><span class="no">${n}</span><h2>${esc(t)}</h2><p>${esc(d)}</p></div><div class="svh-l">${ks.map(svLink).join('')}</div></div>`).join('')}</div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><div class="sv-flow rv"><div class="kicker" style="margin-bottom:14px">Как организована работа</div><ol>
     <li><b>Разбор задачи</b><span>смотрим сайт или сервер и пишем, что и в каком порядке делать</span></li>
-    <li><b>Демо или план</b><span>для редизайна — демо на ваших материалах, для техники — план работ</span></li>
+    <li><b>Демо или план</b><span>для редизайна, демо на ваших материалах, для техники, план работ</span></li>
     <li><b>Делаем по договору</b><span>копия перед каждой правкой, этапы и акты</span></li>
-    <li><b>Сопровождаем</b><span>обновления, копии, мониторинг — если нужно</span></li></ol></div></div></section>
+    <li><b>Сопровождаем</b><span>обновления, копии, мониторинг: если нужно</span></li></ol></div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-hd rv"><div><div class="kicker">Свои инструменты</div><h2>Сначала проверяем <em>на себе</em></h2></div><p><a href="/instrumenty/">Все инструменты →</a></p></div>
-  <div class="svh-tools rv"><a href="/monitoring-saitov/"><b>Проверка сайта</b><span>Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта.</span></a><a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener"><b>Бот мониторинга @rebornlab_bot</b><span>Пока сайт лежит — проверяет каждые 10 минут, работающий — раз в 3 часа, сервер по IP — каждые 5 минут. Пишет в Telegram.</span></a><a href="/hosting/"><b>Мониторинг хостингов</b><span>Какой хостинг сейчас не работает: панели, DNS и сайты клиентов.</span></a></div></div></section>
-  <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Опишите задачу — <em>ответим письменно</em></h2>${leadForm('f-svc', 'Отправить заявку', true)}</div></div></section>`,
+  <div class="svh-tools rv"><a href="/monitoring-saitov/"><b>Проверка сайта</b><span>Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта.</span></a><a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener"><b>Бот мониторинга @rebornlab_bot</b><span>Пока сайт лежит: проверяет каждые 10 минут, работающий: раз в 3 часа, сервер по IP: каждые 5 минут. Пишет в Telegram.</span></a><a href="/hosting/"><b>Мониторинг хостингов</b><span>Какой хостинг сейчас не работает: панели, DNS и сайты клиентов.</span></a></div></div></section>
+  <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Опишите задачу: <em>ответим письменно</em></h2>${leadForm('f-svc', 'Отправить заявку', true)}</div></div></section>`,
 }))
 // 05.12 (Ник: «редизайн — до кейсов пустыри, сделай круто»): шторка «было ↔ стало» в первом экране — front matter ba: sosny,teadaze (кейсы с полем before)
 const svcBA = (p) => { const cs = (p.ba || '').split(',').map((x) => CASES.find((c) => c.slug === x.trim() && c.before)).filter(Boolean); if (!cs.length) return ''
   const live = CASES.filter((c) => c.redesign && c.type !== 'concept').length
-  return `<div class="sba-r"><div class="sba" data-ba>${cs.map((c, i) => `<div class="sba-pane"${i ? ' hidden' : ''} data-pane="${i}"><div class="sba-bar"><i></i><i></i><i></i><span class="sba-url" data-u0="${esc(c.before.domain)}" data-u1="${esc(c.domain)}">${esc(c.before.domain)}</span></div><div class="sba-view" style="--x:50%"><img class="sba-after" src="/assets/cases/${c.img}.jpg" alt="${esc(c.name)} — после редизайна" width="1440" height="900"${i ? ' loading="lazy"' : ''}><div class="sba-before"><img src="/assets/cases/${c.before.img}.jpg" alt="${esc(c.name)} — как было" width="1440" height="900"${i ? ' loading="lazy"' : ''}></div><div class="sba-h" aria-hidden="true"><span>‹ ›</span></div><b class="sba-lb l">Было</b><b class="sba-lb r">Стало</b></div></div>`).join('')}
+  return `<div class="sba-r"><div class="sba" data-ba>${cs.map((c, i) => `<div class="sba-pane"${i ? ' hidden' : ''} data-pane="${i}"><div class="sba-bar"><i></i><i></i><i></i><span class="sba-url" data-u0="${esc(c.before.domain)}" data-u1="${esc(c.domain)}">${esc(c.before.domain)}</span></div><div class="sba-view" style="--x:50%"><img class="sba-after" src="/assets/cases/${c.img}.jpg" alt="${esc(c.name)}: после редизайна" width="1440" height="900"${i ? ' loading="lazy"' : ''}><div class="sba-before"><img src="/assets/cases/${c.before.img}.jpg" alt="${esc(c.name)}: как было" width="1440" height="900"${i ? ' loading="lazy"' : ''}></div><div class="sba-h" aria-hidden="true"><span>‹ ›</span></div><b class="sba-lb l">Было</b><b class="sba-lb r">Стало</b></div></div>`).join('')}
   <div class="sba-tabs">${cs.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${i}">${esc(c.name)}</button>`).join('')}<a href="/cases/${cs[0].slug}/" data-case-link>Смотреть кейс →</a></div></div>
-  <div class="sba-facts"><div><b>${live}</b><span>живых сайтов в кейсах — редизайн</span></div><div><b>2–3 ч</b><span>до первого демо на ваших материалах</span></div><div><b>301</b><span>для каждого адреса, который меняется</span></div></div></div>
+  <div class="sba-facts"><div><b>${live}</b><span>живых сайтов в кейсах: редизайн</span></div><div><b>2–3 ч</b><span>до первого демо на ваших материалах</span></div><div><b>301</b><span>для каждого адреса, который меняется</span></div></div></div>
   <script>(function(){var r=document.querySelector('[data-ba]');if(!r)return;var cs=${JSON.stringify(cs.map((c) => '/cases/' + c.slug + '/'))};
   function bind(v){var u=v.parentNode.querySelector('.sba-url'),drag=false;function set(x){var b=v.getBoundingClientRect();var p=Math.max(0,Math.min(100,(x-b.left)/b.width*100));v.style.setProperty('--x',p+'%');u.textContent=p<50?u.dataset.u1:u.dataset.u0}
   v.addEventListener('pointerdown',function(e){drag=true;v.setPointerCapture(e.pointerId);set(e.clientX)});v.addEventListener('pointermove',function(e){if(drag)set(e.clientX)});v.addEventListener('pointerup',function(){drag=false});
@@ -522,7 +522,7 @@ const svcBA = (p) => { const cs = (p.ba || '').split(',').map((x) => CASES.find(
 const SVC_GROUP_NAME = { dev: 'Сайты и движки', infra: 'Перенос и серверы', support: 'Поддержка и защита', seo: 'Поиск', auto: 'Автоматизация и AI' }
 // 05.12: ролик на странице услуги — front matter video: <имя> → /assets/video/<имя>.mp4 + -poster.jpg; video_marks: 0:Подпись|6.5:Подпись… (перемотка)
 const svcReel = (p) => { if (!p.video || !existsSync(path.join(ROOT, 'src/assets/video', p.video + '.mp4'))) return ''; const marks = (p.video_marks || '').split('|').map((x) => { const i = x.indexOf(':'); return i > 0 ? [x.slice(0, i), x.slice(i + 1)] : null }).filter(Boolean)
-  return `<section class="sec reel-sec" id="reel" aria-labelledby="reel-h" style="padding-top:10px"><div class="wrap reel-wrap"><div class="reel-txt"><div class="px-k">${esc(p.video_k || 'Ролик за полминуты')}</div><h2 id="reel-h">${esc(p.video_h || p.crumb || p.title).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</h2>${marks.length ? `<p class="sub">Нажмите на пункт — ролик перемотается к нему.</p><ol class="reel-list">${marks.map(([t, x], i) => `<li><button type="button" data-t="${esc(t)}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(x.trim())}</button></li>`).join('')}</ol>` : ''}</div>
+  return `<section class="sec reel-sec" id="reel" aria-labelledby="reel-h" style="padding-top:10px"><div class="wrap reel-wrap"><div class="reel-txt"><div class="px-k">${esc(p.video_k || 'Ролик за полминуты')}</div><h2 id="reel-h">${esc(p.video_h || p.crumb || p.title).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</h2>${marks.length ? `<p class="sub">Нажмите на пункт: ролик перемотается к нему.</p><ol class="reel-list">${marks.map(([t, x], i) => `<li><button type="button" data-t="${esc(t)}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(x.trim())}</button></li>`).join('')}</ol>` : ''}</div>
   <div class="reel-phone"><video class="reel-v" muted loop playsinline preload="none" poster="/assets/video/${p.video}-poster.jpg" aria-label="${esc(p.video_h || p.crumb || p.title).replace(/\*/g, '')}" data-src="/assets/video/${p.video}.mp4"></video><button type="button" class="reel-snd" aria-label="Включить звук">🔈 Со звуком</button><div class="reel-prog"><i></i></div></div></div></section>` }
 for (const p of SVC) {
   const rel = p.related.filter((k) => SVC_ALL[k] && k !== p.slug)
@@ -535,9 +535,9 @@ for (const p of SVC) {
       ...(p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }] : [])],
     body: `<article><div class="wrap page-hd${p.ba ? ' sba-hero' : ''}">${p.ba ? '<div class="sba-l">' : ''}${crumbs([['Главная', '/'], ['Услуги', '/services/'], [p.crumb || p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(SVC_GROUP_NAME[p.group] || 'Услуги')} · ${Math.max(3, Math.round(p.chars / 1100))} мин чтения</div><h1 style="max-width:22ch">${h1}</h1><p class="sub">${esc(p.lead || p.description)}</p><p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>${p.cta_url ? `<a class="btn" href="${p.cta_url}">${esc(p.cta_text || 'Подробнее')}</a>` : ''}<a class="btn" href="/services/">Все услуги</a></p>${p.ba ? '</div>' + svcBA(p) : ''}${p.img && !svcReel(p) && !p.ba ? `<img src="${p.img}" alt="${esc(p.crumb || p.title)}" width="1200" height="675" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:26px">` : ''}</div>${svcReel(p)}
     <div class="wrap"><div class="prose">${p.toc.length > 2 ? `<nav class="svc-toc" aria-label="Содержание"><b>Содержание</b><ol>${p.toc.map((t) => `<li><a href="#${slugify(t)}">${esc(t.replace(/\*/g, ''))}</a></li>`).join('')}${p.faq.length ? '<li><a href="#voprosy">Частые вопросы</a></li>' : ''}</ol></nav>` : ''}${md(p.main)}
-    ${p.cases ? `</div></div><section class="px-sec" style="padding:30px 0 10px"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры</div><h2>Как было — <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => (p.cases === 'redesign' ? c.redesign : c.type === p.cases) && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section><div class="wrap"><div class="prose">` : ''}${faqHtml(p.faq)}</div></div></article>
+    ${p.cases ? `</div></div><section class="px-sec" style="padding:30px 0 10px"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры</div><h2>Как было: <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => (p.cases === 'redesign' ? c.redesign : c.type === p.cases) && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section><div class="wrap"><div class="prose">` : ''}${faqHtml(p.faq)}</div></div></article>
     ${rel.length ? `<section class="sec" style="padding-top:20px"><div class="wrap"><div class="kicker rv" style="margin-bottom:14px">Смежные услуги</div><div class="svh-l svh-rel rv">${rel.map(svLink).join('')}</div></div></section>` : ''}
-    <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Расскажите, <em>что случилось</em></h2><p class="sub" style="margin:-6px 0 18px">Адрес сайта или сервера и пара слов о задаче — этого достаточно, чтобы начать.</p>${leadForm('f-' + p.slug, 'Отправить заявку', true)}</div></div></section>`,
+    <section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Расскажите, <em>что случилось</em></h2><p class="sub" style="margin:-6px 0 18px">Адрес сайта или сервера и пара слов о задаче: этого достаточно, чтобы начать.</p>${leadForm('f-' + p.slug, 'Отправить заявку', true)}</div></div></section>`,
   }))
 }
 for (const s of SERVICES) {
@@ -566,7 +566,7 @@ for (const s of SERVICES) {
       : `<section class="sec" style="padding-top:30px"><div class="wrap"><div class="kicker rv">Что входит</div><div class="wants rv">${s.items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></div></section>`}
     ${x.steps ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="sv-flow rv"><div class="kicker" style="margin-bottom:14px">Как работаем</div><ol style="grid-template-columns:repeat(${x.steps.length},1fr)">${x.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div></section>` : ''}
     ${x.terms ? `<section class="sec" style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="kicker rv">Сроки и стоимость</div><div class="sv-terms rv">${x.terms.map(([n, v]) => `<div><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join('')}</div></div></section>` : ''}
-    ${s.slug === 'redesign' ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры редизайна</div><h2>Как было — <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => c.redesign && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section>` : ''}
+    ${s.slug === 'redesign' ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="sec-hd rv"><div><div class="kicker">Примеры редизайна</div><h2>Как было: <em>как стало</em></h2></div><p><a href="/cases/">Все кейсы →</a></p></div><div class="px-cases">${CASES.filter((c) => c.redesign && c.type !== 'concept').slice(0, 6).map((c) => caseCard(c, 'third')).join('')}</div></div></section>` : ''}
     ${proofs.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-hd rv"><div><div class="kicker">Доказательства</div><h2>Как мы это <em>уже делали</em></h2></div></div><div class="grid-proj">${proofs.map((p) => projCard(p)).join('')}</div></div></section>` : ''}
     <section class="sec" style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="kicker rv">Частые вопросы</div><div class="faq rv">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
     ${related.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="kicker rv" style="margin-bottom:14px">Ещё может пригодиться</div><div class="sv-rel">${related.map((r) => `<a class="rv" href="/services/${r.slug}/">${svIcon(r)}<span><b>${esc(r.title)}</b><i>${esc(r.short)}</i></span></a>`).join('')}</div></div></section>` : ''}
@@ -584,7 +584,7 @@ write('journal/index.html', shell({
   description: 'Практические разборы: как автоматизировать заявки, внедрить AI, сделать сайт, который продаёт, и попасть в ответы AI-поисковиков. Без воды.',
   canonical: '/journal/', current: '/journal/',
   jsonLd: [crumbsLd([['Главная', '/'], ['Журнал', '/journal/']])],
-  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/']])}<div class="kicker" style="margin-top:18px">Lab notes</div><h1>Журнал <span style="color:var(--acc)">лаборатории</span></h1><p class="sub">Разборы, кейсы и инструкции — то, что сами применяем в проектах.</p></div>
+  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/']])}<div class="kicker" style="margin-top:18px">Lab notes</div><h1>Журнал <span style="color:var(--acc)">лаборатории</span></h1><p class="sub">Разборы, кейсы и инструкции: то, что сами применяем в проектах.</p></div>
   <div class="wrap"><h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Все статьи</h2><div class="posts">${POSTS.map(postCard).join('') || '<p class="muted">Скоро здесь появятся первые материалы.</p>'}</div></div>
   <section class="sec"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Сайт не открывается или нужен новый? <em>Поможем.</em></h2>${leadForm('f-jr')}</div></div></section>`,
 }))
@@ -607,71 +607,71 @@ for (const p of POSTS) {
 // ---------- ABOUT / CONTACT ----------
 write('about/index.html', shell({   // 11.11.2026 ночь: v3 — знакомство с человеком (концепция ChatGPT, одобрена Ником), факты и кейсы коротко
   title: 'О студии REBORN LAB — разработка, восстановление и защита сайтов для бизнеса',   // 28.11 (Ник: «идти в сторону компании»)
-  description: 'REBORN LAB — студия цифровой инженерии: сайты и каталоги на 1С-Битрикс и WordPress, восстановление сайтов за часы, серверы и защита, AI. Работаем по договору, основатель — Николай Чечельницкий, в интернет-проектах с 2011 года.',
+  description: 'REBORN LAB — студия цифровой инженерии: сайты и каталоги на 1С-Битрикс и WordPress, восстановление сайтов за часы, серверы и защита, AI. Работаем по договору, основатель: Николай Чечельницкий, в интернет-проектах с 2011 года.',
   canonical: '/about/', current: '/about/',
   jsonLd: [ORG, crumbsLd([['Главная', '/'], ['О студии', '/about/']]), { '@context': 'https://schema.org', '@type': 'Person', name: 'Николай Чечельницкий', jobTitle: 'Основатель REBORN LAB', url: `${SITE.url}/about/`, image: `${SITE.url}/assets/nick.jpg`, sameAs: ['https://t.me/Reborn_Lab'] }],
-  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['О студии', '']])}<h1>REBORN LAB — студия, которая <em>доводит до результата</em></h1><p class="sub">Мы делаем и возвращаем к жизни сайты, каталоги и сервисы для бизнеса: от разбора задачи до сопровождения после запуска. Разработка, дизайн, серверы, SEO и автоматизация — в одних руках, без цепочки подрядчиков.</p></div>
+  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['О студии', '']])}<h1>REBORN LAB: студия, которая <em>доводит до результата</em></h1><p class="sub">Мы делаем и возвращаем к жизни сайты, каталоги и сервисы для бизнеса: от разбора задачи до сопровождения после запуска. Разработка, дизайн, серверы, SEO и автоматизация: в одних руках, без цепочки подрядчиков.</p></div>
   <div class="px-wrap" style="margin:10px auto 50px"><div class="px-proof rv"><div><b>${LIVE.length}</b><span>живых сайтов клиентов</span></div><div><b>${CASES.length}</b><span>проектов в <a href="/cases/">кейсах</a></span></div><div><b>2011</b><span>год, с которого основатель в интернет-проектах</span></div><div><b>ИП</b><span>договор, акты, NDA по запросу</span></div></div></div>
   <div class="wrap"><div class="prose about-me"><h2>Как устроена студия</h2>
-  <ul><li><strong>Один ответственный за результат.</strong> Каждый проект ведёт основатель лично — от первого письма до запуска. Вы не теряетесь между менеджерами.</li>
-  <li><strong>Своя инфраструктура.</strong> Собственный сервер в России, фильтр ботов, копии, сторожа и мониторинг — то, что мы ставим клиентам, сначала проверено на себе.</li>
-  <li><strong>Скорость команды без раздутого штата.</strong> Свои генераторы, автоматизация и ИИ-инструменты делают рутину за часы — поэтому демо готово за 2–3 часа, а восстановленный сайт работает в тот же день.</li>
+  <ul><li><strong>Один ответственный за результат.</strong> Каждый проект ведёт основатель лично: от первого письма до запуска. Вы не теряетесь между менеджерами.</li>
+  <li><strong>Своя инфраструктура.</strong> Собственный сервер в России, фильтр ботов, копии, сторожа и мониторинг: то, что мы ставим клиентам, сначала проверено на себе.</li>
+  <li><strong>Скорость команды без раздутого штата.</strong> Свои генераторы, автоматизация и ИИ-инструменты делают рутину за часы: поэтому демо готово за 2–3 часа, а восстановленный сайт работает в тот же день.</li>
   <li><strong>Официально.</strong> ${esc(SITE.sellerShort)}, ОГРНИП ${SITE.operatorOgrn}: договор, этапы оплаты, закрывающие документы.</li></ul>
   <h2>Слово основателя</h2></div></div>
   <div class="wrap"><div class="prose about-me">
   <div class="me-card"><img class="me-ava" src="/assets/nick.jpg?v=1" alt="Николай Чечельницкий" width="72" height="72"><div><b>Николай Чечельницкий</b><span>основатель REBORN LAB</span><span>в интернет-проектах с 2011 года · Telegram <a href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">@Reborn_Lab</a></span></div></div>
   <p>Меня всегда интересовало, как всё устроено. Почему что-то работает, почему ломается, как можно сделать лучше и что интересного получится, если посмотреть на привычную задачу под другим углом.</p>
-  <p>Я люблю разбираться, экспериментировать, искать решения и превращать идеи в работающие вещи. Неважно, что передо мной — сайт, сложный технический вопрос, автоматизация или совершенно новая задумка.</p>
-  <p><strong>REBORN LAB появился именно из этого интереса.</strong> Это пространство для экспериментов, разработки и реализации идей. Делать очередной сайт просто ради сайта мне неинтересно — гораздо интереснее создать что-то действительно полезное, что будет работать и приносить людям пользу.</p>
+  <p>Я люблю разбираться, экспериментировать, искать решения и превращать идеи в работающие вещи. Неважно, что передо мной: сайт, сложный технический вопрос, автоматизация или совершенно новая задумка.</p>
+  <p><strong>REBORN LAB появился именно из этого интереса.</strong> Это пространство для экспериментов, разработки и реализации идей. Делать очередной сайт просто ради сайта мне неинтересно: гораздо интереснее создать что-то действительно полезное, что будет работать и приносить людям пользу.</p>
   <h2>Мне важно, чтобы технологии помогали людям</h2>
-  <p>Хороший пример — мониторинг сайтов и серверов Beget. Когда в ноябре 2026 года у хостинга перестали открываться тысячи сайтов, я решил не просто наблюдать, а сделать инструмент, который поможет другим владельцам сайтов. Так появились <a href="/beget/">статус и мониторинг серверов</a>, проверка «<a href="/beget/vosstanovit/">можно ли восстановить сайт</a>» и бесплатный бот <a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener">@rebornlab_bot</a>: он проверяет сайты каждые 10 минут и сообщает о сбоях и восстановлении. Им пользуются около 1 000 человек, он следит больше чем за 1 500 сайтами.</p>
+  <p>Хороший пример: мониторинг сайтов и серверов Beget. Когда в ноябре 2026 года у хостинга перестали открываться тысячи сайтов, я решил не просто наблюдать, а сделать инструмент, который поможет другим владельцам сайтов. Так появились <a href="/beget/">статус и мониторинг серверов</a>, проверка «<a href="/beget/vosstanovit/">можно ли восстановить сайт</a>» и бесплатный бот <a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener">@rebornlab_bot</a>: он проверяет сайты каждые 10 минут и сообщает о сбоях и восстановлении. Им пользуются около 1 000 человек, он следит больше чем за 1 500 сайтами.</p>
   <p>Без рекламы, платных подписок и лишних обещаний. Просто инструмент, который кому-то пригодился. Для меня это хороший пример того, каким должен быть результат работы: не просто красивым, а полезным.</p>
   <h2>Что получилось сделать за первую неделю</h2>
-  <p>Неделя после 4 ноября получилась очень плотной. Цифры ниже — из моих же систем на 12 ноября, без округлений в большую сторону.</p>
+  <p>Неделя после 4 ноября получилась очень плотной. Цифры ниже: из моих же систем на 12 ноября, без округлений в большую сторону.</p>
   <h3>Бесплатный мониторинг для всех</h3>
   <ul>
   <li><strong>В первый же день</strong> запустил страницу статуса Beget и бота <a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener">@rebornlab_bot</a>. Сейчас в нём больше 1 000 человек, он следит за 1 560 сайтами и 157 серверами и уже 547 раз сообщил людям, что их сайт снова заработал.</li>
-  <li><a href="/beget/server/">Мониторинг серверов</a> — 23 сети, почти 5 900 адресов. Если человек добавляет сервер из сети, которой ещё нет, бот сам ставит её на проверку.</li>
-  <li><a href="/beget/vosstanovit/">Проверка «можно ли восстановить сайт»</a> по веб-архиву — больше 3 400 проверок за неделю.</li>
-  <li><a href="/beget/voprosy/">61 ответ на частые вопросы</a> и заметки с ежедневными замерами — без пересказа слухов, только то, что видно по проверкам.</li>
+  <li><a href="/beget/server/">Мониторинг серверов</a>: 23 сети, почти 5 900 адресов. Если человек добавляет сервер из сети, которой ещё нет, бот сам ставит её на проверку.</li>
+  <li><a href="/beget/vosstanovit/">Проверка «можно ли восстановить сайт»</a> по веб-архиву: больше 3 400 проверок за неделю.</li>
+  <li><a href="/beget/voprosy/">61 ответ на частые вопросы</a> и заметки с ежедневными замерами: без пересказа слухов, только то, что видно по проверкам.</li>
   </ul>
   <h3>Сайты, которые вернулись к работе</h3>
-  <p>Ко мне стали приходить владельцы магазинов, журналов и сайтов компаний — часто без резервных копий и без доступа к хостингу. Названий и данных клиентов здесь нет, только работа, и всё с согласия владельцев:</p>
+  <p>Ко мне стали приходить владельцы магазинов, журналов и сайтов компаний: часто без резервных копий и без доступа к хостингу. Названий и данных клиентов здесь нет, только работа, и всё с согласия владельцев:</p>
   <ul>
-  <li><strong>Десять сайтов клиентов</strong> снова работают — из веб-архива, из копий и из выгрузок товаров. Адреса страниц, заголовки и тексты прежние, чтобы не потерять позиции в поиске; формы заявок снова приходят на почту.</li>
-  <li><strong>Битрикс на 2 ГБ с одним паролем от админки</strong> — собрали архив базы и файлов прямо на сервере и передали владельцу; перекачка заняла меньше минуты.</li>
-  <li><strong>MODX без базы данных</strong> — собрали сайт обратно из кэша страниц за пару часов, он заработал у владельца в тот же день.</li>
+  <li><strong>Десять сайтов клиентов</strong> снова работают: из веб-архива, из копий и из выгрузок товаров. Адреса страниц, заголовки и тексты прежние, чтобы не потерять позиции в поиске; формы заявок снова приходят на почту.</li>
+  <li><strong>Битрикс на 2 ГБ с одним паролем от админки</strong>: собрали архив базы и файлов прямо на сервере и передали владельцу; перекачка заняла меньше минуты.</li>
+  <li><strong>MODX без базы данных</strong>: собрали сайт обратно из кэша страниц за пару часов, он заработал у владельца в тот же день.</li>
   </ul>
   <h3>Свой сервер в России</h3>
   <ul>
-  <li><strong>9 ноября</strong> взял сервер на REG.RU и перевёз туда этот сайт, приём заявок, почту и сайты клиентов — данные теперь хранятся в России.</li>
-  <li>Сайты изолированы друг от друга, как на хостинге: у каждого свой пользователь и свой PHP. У каждой служебной программы — свой ключ, который умеет ровно одно действие.</li>
-  <li>Копии — каждый час, в зашифрованном виде, в пяти местах. И восстановление из них проверяется на деле, а не «на всякий случай».</li>
+  <li><strong>9 ноября</strong> взял сервер на REG.RU и перевёз туда этот сайт, приём заявок, почту и сайты клиентов: данные теперь хранятся в России.</li>
+  <li>Сайты изолированы друг от друга, как на хостинге: у каждого свой пользователь и свой PHP. У каждой служебной программы: свой ключ, который умеет ровно одно действие.</li>
+  <li>Копии: каждый час, в зашифрованном виде, в пяти местах. И восстановление из них проверяется на деле, а не «на всякий случай».</li>
   </ul>
   <h3>Для клиентов</h3>
   <ul>
-  <li><strong>Кабинет заявок</strong> прямо на сайте клиента — со статусами и комментариями, и сигнал о каждой новой заявке в Telegram.</li>
-  <li><strong>Помощник на сайте</strong> — проверяет сайт посетителя и передаёт его вопрос мне, а дальше я отвечаю сам.</li>
+  <li><strong>Кабинет заявок</strong> прямо на сайте клиента: со статусами и комментариями, и сигнал о каждой новой заявке в Telegram.</li>
+  <li><strong>Помощник на сайте</strong>: проверяет сайт посетителя и передаёт его вопрос мне, а дальше я отвечаю сам.</li>
   </ul>
   <h2>Немного обо мне</h2>
-  <p>Сайтами я занимаюсь с 2011 года. Начинал с поддержки чужих проектов: хостинг, почта, формы, которые не доходили, «у нас всё упало». Потом были свои проекты — самый крупный собирал 5,66 млн визитов и 8,79 млн просмотров в месяц.</p>
+  <p>Сайтами я занимаюсь с 2011 года. Начинал с поддержки чужих проектов: хостинг, почта, формы, которые не доходили, «у нас всё упало». Потом были свои проекты: самый крупный собирал 5,66 млн визитов и 8,79 млн просмотров в месяц.</p>
   <div class="me-stats"><figure><img src="/assets/journal/about-metrika-month.jpg" alt="Яндекс Метрика: 5,66 млн визитов и 8,79 млн просмотров за июнь" width="620" height="1246" loading="lazy"><figcaption>Метрика за месяц: 5,66 млн визитов</figcaption></figure><figure><img src="/assets/journal/about-metrika-day.jpg" alt="Яндекс Метрика: 519 773 просмотра за 14 июля" width="620" height="596" loading="lazy"><figcaption>Один день: 519 773 просмотра</figcaption></figure></div>
-  <p>Был у меня и свой интернет-магазин часов Garmin — вырастил и продал. Примерно с 2022 года сделал паузу, а последние месяцы плотно работаю с ИИ: он берёт на себя рутину, а решения и ответственность остаются за мной.</p>
+  <p>Был у меня и свой интернет-магазин часов Garmin: вырастил и продал. Примерно с 2022 года сделал паузу, а последние месяцы плотно работаю с ИИ: он берёт на себя рутину, а решения и ответственность остаются за мной.</p>
   <h2>Как я смотрю на работу</h2>
   <p>Мне нравится разбираться в сложных задачах, но не нравится усложнять простые вещи. Я не обещаю невозможного, не люблю пустые презентации и не считаю, что человеку обязательно нужно продавать всё подряд. Иногда достаточно внимательно разобраться в проблеме и предложить понятное решение.</p>
   <p>Я за открытость, самостоятельность, эксперименты и ответственность за то, что создаю. Если я что-то сделал на вашем сайте, вы знаете, что именно, зачем и как это откатить.</p>
   <p><strong>Можно долго рассказывать о технологиях. Но гораздо интереснее показывать, что с их помощью получилось сделать.</strong></p>
   <h2>Спасибо Beget</h2>
-  <p>У меня нет претензий к Beget. Авария может случиться у любого хостинга, и я видел, как их команда день за днём возвращала серверы. Моя задача — не переманивать людей, а помочь им пережить сбой. Многие сайты, которые мы временно поднимали у себя, уже вернулись домой, и это хороший итог.</p>
-  <div class="me-end"><h2>REBORN LAB — идеи, которые становятся реальностью</h2><p>Если у вас есть интересная задача, идея или просто вопрос — давайте обсудим. Иногда именно с обычного разговора начинается что-то действительно интересное.</p><a class="btn btn-acc" href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">Обсудить идею</a></div>
+  <p>У меня нет претензий к Beget. Авария может случиться у любого хостинга, и я видел, как их команда день за днём возвращала серверы. Моя задача: не переманивать людей, а помочь им пережить сбой. Многие сайты, которые мы временно поднимали у себя, уже вернулись домой, и это хороший итог.</p>
+  <div class="me-end"><h2>REBORN LAB: идеи, которые становятся реальностью</h2><p>Если у вас есть интересная задача, идея или просто вопрос: напишите, обсудим. Иногда именно с обычного разговора начинается что-то действительно интересное.</p><a class="btn btn-acc" href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">Обсудить идею</a></div>
   </div></div>`,
 }))
 write('contact/index.html', shell({
   title: 'Обсудить проект — REBORN LAB',
-  description: 'Опишите задачу или идею обычными словами — ответим лично и предложим решение. Telegram @Reborn_Lab.',
+  description: 'Опишите задачу или идею обычными словами: ответим лично и предложим решение. Telegram @Reborn_Lab.',
   canonical: '/contact/', current: '/contact/',
   jsonLd: [crumbsLd([['Главная', '/'], ['Контакты', '/contact/']])],
-  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Контакты', '']])}<h1>Что хотите <span style="color:var(--acc)">сделать?</span></h1><p class="sub">Выберите направление и расскажите подробнее. Не нужно ТЗ — достаточно описать задачу своими словами.</p></div>
+  body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Контакты', '']])}<h1>Что хотите <span style="color:var(--acc)">сделать?</span></h1><p class="sub">Выберите направление и расскажите подробнее. Не нужно ТЗ: достаточно описать задачу своими словами.</p></div>
   <div class="wrap"><div class="contact-grid" style="margin-top:0"><div class="ask-box" style="position:static">${leadForm('f-contact')}</div>
   <div class="contact-side"><div><div class="kicker">Напрямую</div><p style="font-size:22px;margin:8px 0 0"><a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Telegram @${SITE.telegram}</a></p></div><p>Отвечаем лично. Сначала разбираемся в задаче, потом предлагаем решение, срок и стоимость.</p></div></div></div>
   <div style="height:80px"></div>`,
@@ -699,30 +699,30 @@ write('privacy/index.html', shell({
   <tr><td>Посетитель, отправивший заявку</td><td>контакт (почта, ник в Telegram или номер WhatsApp), текст заявки, адрес сайта (если указан), IP-адрес, страница, дата и время</td><td>ответить на заявку, обсудить задачу, подготовить предложение; защита от спама</td><td>согласие (п. 1 ч. 1 ст. 6)</td><td>до достижения цели, не дольше 3 лет с последнего общения, или до отзыва согласия</td></tr>
   <tr><td>Посетитель сайта</td><td>cookie и данные о посещении через Яндекс Метрику: страницы, источник перехода, устройство, действия на странице (Вебвизор, без содержимого полей форм)</td><td>статистика и улучшение сайтов</td><td>согласие (продолжение пользования сайтом после уведомления о cookie)</td><td>по правилам Яндекс Метрики, не дольше 12 месяцев</td></tr>
   <tr><td>Посетитель, написавший в чат-помощник «RebornLab на связи»</td><td>текст сообщений, адрес сайта (если указан), страница; почта и телефоны вырезаются из текста автоматически до обработки, IP-адрес в журнал не записывается</td><td>ответить на вопрос, проверить сайт и передать вопрос оператору</td><td>согласие (п. 1 ч. 1 ст. 6), выраженное отправкой сообщения</td><td>не дольше 1 года</td></tr>
-  <tr><td>Заказчик, оплативший услугу</td><td>контакт для связи, адрес сайта, описание задачи, сведения о платеже (номер, сумма, статус; данные карты получает только ЮKassa)</td><td>оказание услуги, расчёты, чек</td><td>договор (п. 5 ч. 1 ст. 6)</td><td>5 лет — для расчётных документов, остальное — как для заявок</td></tr></table>
-  <p>Специальные категории данных (здоровье, убеждения и т. п.) и биометрию мы не запрашиваем и не обрабатываем — пожалуйста, не указывайте их в заявках.</p>
+  <tr><td>Заказчик, оплативший услугу</td><td>контакт для связи, адрес сайта, описание задачи, сведения о платеже (номер, сумма, статус; данные карты получает только ЮKassa)</td><td>оказание услуги, расчёты, чек</td><td>договор (п. 5 ч. 1 ст. 6)</td><td>5 лет, для расчётных документов, остальное, как для заявок</td></tr></table>
+  <p>Специальные категории данных (здоровье, убеждения и т. п.) и биометрию мы не запрашиваем и не обрабатываем: пожалуйста, не указывайте их в заявках.</p>
   <h2>3. Что мы делаем с данными</h2>
-  <p>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление доступа) лицам из раздела 4, блокирование, удаление и уничтожение — с использованием средств автоматизации. Данные не продаём, для рекламы третьим лицам не передаём, решений, порождающих юридические последствия, только на основе автоматической обработки не принимаем.</p>
+  <p>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление доступа) лицам из раздела 4, блокирование, удаление и уничтожение: с использованием средств автоматизации. Данные не продаём, для рекламы третьим лицам не передаём, решений, порождающих юридические последствия, только на основе автоматической обработки не принимаем.</p>
   <h2>4. Кому передаются данные</h2>
-  <ul><li>ООО «Яндекс» (Россия) — Яндекс Метрика, после вашего согласия;</li>
-  <li>хостинг-провайдер сервера оператора (Индонезия) — только данные бота @rebornlab_bot (мониторинг сайтов в Telegram);</li>
+  <ul><li>ООО «Яндекс» (Россия): Яндекс Метрика, после вашего согласия;</li>
+  <li>хостинг-провайдер сервера оператора (Индонезия): только данные бота @rebornlab_bot (мониторинг сайтов в Telegram);</li>
   <li>ООО «Яндекс» (Россия) — сервис ИИ Yandex Cloud: обрабатывает сообщения чат-помощника «RebornLab на связи» (без почты и телефонов);</li>
-  <li>ООО НКО «ЮМани» (ЮKassa, Россия) — приём оплаты; данные карты вводятся на стороне ЮKassa и оператору не передаются;</li>
+  <li>ООО НКО «ЮМани» (ЮKassa, Россия): приём оплаты; данные карты вводятся на стороне ЮKassa и оператору не передаются;</li>
   <li>ООО «РЕГ.РУ» (Россия) — хостинг сервера оператора: на нём размещён сайт rebornlab.ru и хранятся заявки, переписка с чат-помощником «RebornLab на связи» и сведения о заказах;</li>
-  <li>Telegram (ОАЭ) и WhatsApp — только переписка, если вы сами выбрали этот мессенджер для связи или пользуетесь ботом @rebornlab_bot. Оператору в Telegram приходит лишь сигнал о новой заявке — без вашего контакта и текста заявки;</li>
+  <li>Telegram (ОАЭ) и WhatsApp: только переписка, если вы сами выбрали этот мессенджер для связи или пользуетесь ботом @rebornlab_bot. Оператору в Telegram приходит лишь сигнал о новой заявке: без вашего контакта и текста заявки;</li>
   <li>ООО «Яндекс» (Россия) — почтовый ящик оператора: копии заявок отправляются в него с сервера в России; письма, которые вы сами пишете на info@rebornlab.ru, принимает почтовый сервер оператора в России и пересылает в тот же ящик.</li></ul>
   <h2>5. Трансграничная передача</h2>
   <p>Заявки, переписка с чат-помощником «RebornLab на связи» и сведения о заказах хранятся на сервере в России (ООО «РЕГ.РУ»), письма с ними уходят в Яндекс Почту (Россия); письма на info@rebornlab.ru тоже принимает сервер в России. Трансграничная передача возможна только в двух случаях: данные бота @rebornlab_bot (сервер в Индонезии) и переписка в Telegram или WhatsApp, если вы сами выбрали этот способ связи. Такая передача выполняется в порядке ст. 12 Федерального закона № 152-ФЗ, на основании вашего согласия и только в объёме, необходимом для целей из раздела 2. Данные заявок на серверах не продаются и не передаются иным лицам, кроме указанных в разделе 4.</p>
   <h2>6. Как мы защищаем данные</h2>
-  <ul><li>передача только по защищённому соединению (HTTPS);</li><li>доступ к данным — только у оператора, по ключам, без паролей в открытом виде; серверы закрыты от посторонних подключений;</li>
+  <ul><li>передача только по защищённому соединению (HTTPS);</li><li>доступ к данным: только у оператора, по ключам, без паролей в открытом виде; серверы закрыты от посторонних подключений;</li>
   <li>запись содержимого полей форм в Вебвизоре отключена;</li>
   <li>регулярное резервное копирование в зашифрованном виде;</li><li>данные удаляются по окончании сроков из раздела 2.</li></ul>
   <h2>7. Ваши права</h2>
   <p>Вы можете узнать, какие ваши данные у нас есть, потребовать уточнить, заблокировать или удалить их, отозвать согласие. Напишите: ${PD_CONTACT}. Ответим в течение 10 рабочих дней. Вы вправе обратиться в Роскомнадзор или в суд.</p>
   <h2>8. Cookie</h2>
-  <p>Cookie используются для статистики посещений (Яндекс Метрика, включая Вебвизор) и подключаются при входе на сайт; при первом посещении показывается уведомление. Отключить cookie можно в настройках браузера — сайт продолжит работать.</p>
+  <p>Cookie используются для статистики посещений (Яндекс Метрика, включая Вебвизор) и подключаются при входе на сайт; при первом посещении показывается уведомление. Отключить cookie можно в настройках браузера: сайт продолжит работать.</p>
   <h2>9. Изменения</h2>
-  <p>Политика может обновляться; актуальная редакция всегда на этой странице. Согласие на обработку данных для заявки — <a href="/consent/">на отдельной странице</a>.</p></div>`,
+  <p>Политика может обновляться; актуальная редакция всегда на этой странице. Согласие на обработку данных для заявки: <a href="/consent/">на отдельной странице</a>.</p></div>`,
 }))
 const consentPage = (slug, title, intro, data, purpose, extra) => write(`${slug}/index.html`, shell({
   title: `${title} — REBORN LAB`,
@@ -733,12 +733,12 @@ const consentPage = (slug, title, intro, data, purpose, extra) => write(`${slug}
   <p class="sub">Редакция от ${LEGAL_DATE}. Отдельный документ согласия по ст. 9 Федерального закона № 152-ФЗ.</p>
   <p>${intro} я свободно, своей волей и в своём интересе даю конкретное, предметное, информированное, сознательное и однозначное согласие оператору — ${esc(OPERATOR)} — на обработку моих персональных данных на следующих условиях.</p>
   <ul><li><b>Данные:</b> ${data}</li><li><b>Цель:</b> ${purpose}</li>
-  <li><b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление доступа) лицам, указанным в <a href="/privacy/">политике</a>, блокирование, удаление и уничтожение — с использованием средств автоматизации.</li>
+  <li><b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление доступа) лицам, указанным в <a href="/privacy/">политике</a>, блокирование, удаление и уничтожение: с использованием средств автоматизации.</li>
   ${extra}
   <li><b>Где хранятся данные:</b> на сервере оператора в России (ООО «РЕГ.РУ»); копия заявки направляется оператору на Яндекс Почту (Россия). Если для связи я сам(а) выбрал(а) Telegram (ОАЭ) или WhatsApp, я согласен(на) на трансграничную передачу данных в объёме переписки в этом мессенджере.</li>
   <li><b>Срок:</b> до достижения цели обработки, но не дольше 3 лет с момента последнего общения, либо до отзыва согласия.</li>
   <li><b>Отзыв:</b> в любой момент, написав оператору: ${PD_CONTACT}. Данные будут удалены в течение 10 рабочих дней, кроме сведений, которые оператор обязан хранить по закону.</li></ul>
-  <p>Подробнее — в <a href="/privacy/">политике обработки персональных данных</a>.</p></div>`,
+  <p>Подробнее: в <a href="/privacy/">политике обработки персональных данных</a>.</p></div>`,
 }))
 consentPage('consent', 'Согласие на обработку персональных данных', 'Отправляя заявку на сайте rebornlab.ru и отмечая галочку согласия,',
   'контакт для связи (почта, ник в Telegram или номер WhatsApp), текст заявки, адрес сайта (если указан), а также IP-адрес, адрес страницы, дата и время отправки.',
@@ -754,16 +754,16 @@ if (HAS_SELLER) write('oferta/index.html', shell({   // 12.11.2026: без фи�
   <h2>1. Исполнитель</h2><p>${esc(OPERATOR)}. Связь: ${PD_CONTACT}. Исполнитель не является плательщиком НДС; чек выдаётся через приложение «Мой налог».</p>
   <h2>2. Услуги</h2><ul>
   <li><b>Демо (по договорённости):</b> аналог сайта заказчика (несколько страниц) на современном коде на временном адресе: сайт выглядит и работает как прежде, но пока без системы управления (CMS) — её подключают позже, при основной работе. Демо нужно, чтобы заказчик увидел результат до основной оплаты. Делается, только если стороны договорились о нём письменно; стоимость и срок согласуются заранее. На демо уходит реальная работа, поэтому <b>после того как демо подготовлено и показано заказчику, его оплата не возвращается</b>.</li>
-  <li><b>Как идёт работа:</b> проверка сайта — бесплатно; исполнитель называет цену и срок письменно; при желании заказчика — демо; затем предоплата и полная работа (все страницы, формы, https, перенос на сервер в России); запуск на вашем домене; по желанию — подключение системы управления.</li>
-  <li><b>Восстановление и перенос сайта</b> (из веб-архива, резервной копии или выгрузки товаров), пересборка сайта с Тильды или Битрикса на лёгкий движок, доработки, сайты и боты — цена и срок согласуются с заказчиком письменно (в мессенджере или по почте) до начала работы. Цена зависит от объёма и сложности сайта (число страниц, движок, каталоги, магазины, личные кабинеты, интеграции) и называется после бесплатной проверки.</li></ul>
+  <li><b>Как идёт работа:</b> проверка сайта: бесплатно; исполнитель называет цену и срок письменно; при желании заказчика: демо; затем предоплата и полная работа (все страницы, формы, https, перенос на сервер в России); запуск на вашем домене; по желанию: подключение системы управления.</li>
+  <li><b>Восстановление и перенос сайта</b> (из веб-архива, резервной копии или выгрузки товаров), пересборка сайта с Тильды или Битрикса на лёгкий движок, доработки, сайты и боты: цена и срок согласуются с заказчиком письменно (в мессенджере или по почте) до начала работы. Цена зависит от объёма и сложности сайта (число страниц, движок, каталоги, магазины, личные кабинеты, интеграции) и называется после бесплатной проверки.</li></ul>
   <h2>3. Как заключается договор</h2><p>Договор заключён с момента оплаты (акцепт оферты): по ссылке на оплату или по реквизитам, которые прислал исполнитель. Оплата — через ЮKassa (ООО НКО «ЮМани»): банковская карта или СБП. Данные карты вводятся на стороне ЮKassa, исполнитель их не получает. Основная работа начинается после предоплаты, размер которой согласуется письменно.</p>
   <h2>4. Результат и приёмка</h2><p>Результат показывается заказчику на временном или его собственном адресе. Если в течение 5 дней после показа заказчик не прислал замечаний, работа считается принятой. Замечания в пределах согласованной задачи исправляются без доплаты. Восстановление из веб-архива возможно в объёме, который в нём сохранился: если чего-то в архиве нет, исполнитель сообщает об этом до начала работы.</p>
-  <h2>5. Возврат</h2><p>Если услуга не оказана в согласованный срок по вине исполнителя — возвращается вся сумма. Оплата согласованного демо после того, как демо подготовлено и показано заказчику, не возвращается: она покрывает уже выполненную работу. Заказчик вправе отказаться от услуги в любой момент, оплатив фактически выполненную работу (ст. 32 Закона «О защите прав потребителей», ст. 782 ГК РФ). Возврат — тем же способом, что и оплата, в течение 10 дней после заявления, направленного по контактам из раздела 1.</p>
+  <h2>5. Возврат</h2><p>Если услуга не оказана в согласованный срок по вине исполнителя: возвращается вся сумма. Оплата согласованного демо после того, как демо подготовлено и показано заказчику, не возвращается: она покрывает уже выполненную работу. Заказчик вправе отказаться от услуги в любой момент, оплатив фактически выполненную работу (ст. 32 Закона «О защите прав потребителей», ст. 782 ГК РФ). Возврат: тем же способом, что и оплата, в течение 10 дней после заявления, направленного по контактам из раздела 1.</p>
   <h2>6. Права на материалы сайта</h2><p>Заказчик подтверждает, что обладает правами на материалы сайта (тексты, изображения, логотипы, товарные данные) либо правом на их использование, в том числе при восстановлении сайта из веб-архива, резервной копии или выгрузки. Исполнитель восстанавливает сайт по поручению заказчика, не проверяет законность этих прав и не отвечает за претензии третьих лиц к содержанию сайта.</p>
   <h2>7. Ответственность</h2><p>Исполнитель не гарантирует позиции сайта в поисковых системах и не отвечает за работу сторонних сервисов (хостинга заказчика, регистратора домена, поисковиков).</p>
-  <h2>8. Заказчики — организации и ИП</h2><p>Если заказчиком является юридическое лицо или индивидуальный предприниматель, положения Закона «О защите прав потребителей» не применяются; отношения сторон регулируются Гражданским кодексом РФ.</p>
-  <h2>9. Персональные данные</h2><p>Обрабатываются только данные, необходимые для связи и оказания услуги (контакт, адрес сайта, описание задачи, сведения о платеже), на основании согласия заказчика и договора. Состав данных, сроки хранения и порядок отзыва согласия — в <a href="/privacy/">политике</a> и <a href="/consent/">согласии</a>.</p>
-  <h2>10. Споры</h2><p>Споры решаются переговорами; претензию можно направить по контактам из раздела 1, ответ — в течение 10 дней. При недостижении согласия спор рассматривается в порядке, установленном законодательством РФ.</p>
+  <h2>8. Заказчики: организации и ИП</h2><p>Если заказчиком является юридическое лицо или индивидуальный предприниматель, положения Закона «О защите прав потребителей» не применяются; отношения сторон регулируются Гражданским кодексом РФ.</p>
+  <h2>9. Персональные данные</h2><p>Обрабатываются только данные, необходимые для связи и оказания услуги (контакт, адрес сайта, описание задачи, сведения о платеже), на основании согласия заказчика и договора. Состав данных, сроки хранения и порядок отзыва согласия: в <a href="/privacy/">политике</a> и <a href="/consent/">согласии</a>.</p>
+  <h2>10. Споры</h2><p>Споры решаются переговорами; претензию можно направить по контактам из раздела 1, ответ: в течение 10 дней. При недостижении согласия спор рассматривается в порядке, установленном законодательством РФ.</p>
   <h2>11. Срок действия и изменения</h2><p>Предложение действует с даты публикации на rebornlab.ru до момента его отзыва исполнителем. Исполнитель может изменить оферту, опубликовав новую редакцию на этой странице; новая редакция применяется к отношениям, возникшим после её публикации. К уже оплаченным услугам применяется редакция, действовавшая на момент оплаты.</p></div>`,
 }))
 
@@ -797,7 +797,7 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     { t: 'Мониторинг серверов Бегет по IP', u: '/beget/server/', d: 'Проверка сервера: включён ли, на каком сервере сайт, имя сервера, очередь восстановления', k: 'Бегет' },
     { t: 'Можно ли восстановить сайт', u: '/beget/vosstanovit/', d: 'Что сохранилось в веб-архиве и Яндекс Картинках', k: 'Бегет' },
     { t: 'Вопросы и ответы', u: '/beget/voprosy/', d: 'Сайт, почта, домен, копии, переезд', k: 'Бегет' },
-    { t: 'Проверка сайта: открывается ли он у всех', u: '/monitoring-saitov/', d: 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта — и как исправить ошибку', k: 'Инструмент' },
+    { t: 'Проверка сайта: открывается ли он у всех', u: '/monitoring-saitov/', d: 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта: и как исправить ошибку', k: 'Инструмент' },
     { t: 'Серверы и защита сайта', u: '/servery/', d: 'Настройка VPS и облака, защита от парсеров, ботов и взлома, копии, запасной сервер, сопровождение', k: 'Услуги' },
     { t: 'Мониторинг хостингов', u: '/hosting/', d: 'Какой хостинг не работает сейчас: панели, DNS и сайты клиентов', k: 'Инструмент' },
     ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1]
@@ -808,10 +808,10 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     ...SVC_NEW.map((p) => ({ t: p.crumb || p.title, u: `/services/${p.slug}/`, d: p.description, k: 'Услуги' })),
     { t: 'Карта сайта', u: '/karta-sajta/', d: 'Все страницы сайта списком', k: 'Страница' },
     { t: 'Кейсы', u: '/cases/', d: 'Проекты студии со ссылками на живые сайты', k: 'Страница' },
-    ...CASES.map((c) => ({ t: c.name + ' — ' + c.title, u: `/cases/${c.slug}/`, d: c.lead, k: 'Кейсы' })),
+    ...CASES.map((c) => ({ t: c.name + ': ' + c.title, u: `/cases/${c.slug}/`, d: c.lead, k: 'Кейсы' })),
     { t: 'Бесплатные инструменты', u: '/instrumenty/', d: 'Проверка сайта, бот, мониторинг хостингов', k: 'Страница' },
     { t: 'Журнал', u: '/journal/', d: 'Разборы, кейсы и инструкции', k: 'Журнал' },
-    { t: 'О студии', u: '/about/', d: 'Николай Чечельницкий — кто стоит за REBORN LAB', k: 'Страница' },
+    { t: 'О студии', u: '/about/', d: 'Николай Чечельницкий: кто стоит за REBORN LAB', k: 'Страница' },
     { t: 'Контакты', u: '/contact/', d: 'Обсудить задачу', k: 'Страница' },
     ...SERVICES.map((s) => ({ t: s.title, u: `/services/${s.slug}/`, d: s.lead, k: 'Услуги' })),
     ...POSTS.map((p) => ({ t: p.title, u: `/journal/${p.slug}/`, d: p.description, k: 'Журнал' })),
