@@ -351,6 +351,91 @@ var RLS = (function () {
   });
 })();
 
+// 05.12.2026 (Ник): «голова из будущего» вместо иконки чата — живая, без three.js (2D canvas, ~1 200 точек).
+// Пока только для показа: включается ссылкой ?golos=1 (держится до закрытия вкладки), ?golos=0 — выключить.
+var RL_GOLOS = (function () {
+  try { var q = location.search.match(/[?&]golos=([01])/); if (q) sessionStorage.setItem('rl_golos', q[1]); if (sessionStorage.getItem('rl_golos') !== '1') return null; } catch (e) { return null; }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ell(px, py, pz, cx, cy, cz, rx, ry, rz) { var x = (px - cx) / rx, y = (py - cy) / ry, z = (pz - cz) / rz, k0 = Math.sqrt(x * x + y * y + z * z), k1 = Math.sqrt(x * x / (rx * rx) + y * y / (ry * ry) + z * z / (rz * rz)); return k1 === 0 ? -1 : k0 * (k0 - 1) / k1; }
+  function smin(a, b, k) { var h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }
+  function smax(a, b, k) { return -smin(-a, -b, k); }
+  function sdf(x, y, z) {
+    var d = ell(x, y, z, 0, .28, -.06, .78, .86, .9);
+    d = smin(d, ell(x, y, z, 0, -.12, .17, .58, .7, .68), .22); d = smin(d, ell(x, y, z, 0, -.58, .22, .34, .24, .4), .14);
+    d = smin(d, ell(x, y, z, .36, -.2, .42, .24, .22, .27), .15); d = smin(d, ell(x, y, z, -.36, -.2, .42, .24, .22, .27), .15);
+    d = smin(d, ell(x, y, z, 0, .17, .6, .48, .1, .2), .12); d = smin(d, ell(x, y, z, 0, -.12, .84, .1, .22, .15), .08);
+    d = smin(d, ell(x, y, z, 0, -.44, .71, .2, .055, .09), .05); d = smin(d, ell(x, y, z, 0, -.53, .69, .18, .06, .09), .05);
+    d = smin(d, ell(x, y, z, .79, 0, -.06, .07, .19, .13), .06); d = smin(d, ell(x, y, z, -.79, 0, -.06, .07, .19, .13), .06);
+    d = smin(d, ell(x, y, z, 0, -1.02, -.14, .26, .48, .26), .1); d = smin(d, ell(x, y, z, 0, -1.62, -.12, .95, .22, .42), .18);
+    d = smax(d, -ell(x, y, z, .25, .02, .74, .15, .085, .13), .06); d = smax(d, -ell(x, y, z, -.25, .02, .74, .15, .085, .13), .06);
+    d = smin(d, ell(x, y, z, .25, .02, .66, .085, .065, .06), .02); d = smin(d, ell(x, y, z, -.25, .02, .66, .085, .065, .06), .02);
+    return Math.max(d, -1.66 - y);
+  }
+  var PTS = null;
+  function points() {
+    if (PTS) return PTS; var n = 1300, P = [], tries = 0, e = .002;
+    while (P.length < n && tries++ < n * 8) {
+      var x = (Math.random() - .5) * 2.2, y = Math.random() * 3 - 1.7, z = (Math.random() - .5) * 2.2, ok = false;
+      for (var i = 0; i < 7; i++) { var d = sdf(x, y, z), gx = (sdf(x + e, y, z) - d) / e, gy = (sdf(x, y + e, z) - d) / e, gz = (sdf(x, y, z + e) - d) / e, gl = gx * gx + gy * gy + gz * gz || 1; x -= d * gx / gl; y -= d * gy / gl; z -= d * gz / gl; if (Math.abs(d) < .004) { ok = true; break; } }
+      if (!ok || y < -1.6 || (z < -.2 && Math.random() < .6)) continue;
+      var md = Math.sqrt(x * x / .0676 + (y + .49) * (y + .49) / .0144 + (z - .7) * (z - .7) / .0625);
+      P.push([x, y, z, Math.random(), Math.max(0, 1 - md) * (y < -.49 ? 1 : .35)]);
+    }
+    return (PTS = P);
+  }
+  function hh(n) { var s = Math.sin(n) * 43758.5453; return s - Math.floor(s); }
+  var all = [], raf = 0, last = 0;
+  function make(cv, opt) {
+    var ctx = cv.getContext('2d'), st = { cv: cv, ctx: ctx, amp: 0, ampT: 0, listen: 0, listenT: 0, think: 0, speakTo: 0, mx: 0, my: 0, zoom: opt && opt.zoom || 1, live: true };
+    function fit() { var r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, Math.round(r.width * k)); cv.height = Math.max(1, Math.round(r.height * k)); }
+    fit(); addEventListener('resize', fit); st.fit = fit; all.push(st); loop();
+    return {
+      speak: function (ms) { st.speakTo = performance.now() + (ms || 2500); },
+      stop: function () { st.speakTo = 0; },
+      think: function (on) { st.think = on ? 1 : 0; },
+      listen: function (v) { st.listenT = v; },
+      show: function (on) { st.live = on; if (on) { fit(); loop(); } }
+    };
+  }
+  function draw(st, t) {
+    var cw = st.cv.clientWidth, kd = Math.min(devicePixelRatio || 1, 2); if (cw && Math.abs(cw * kd - st.cv.width) > 1) st.fit();
+    var ctx = st.ctx, W = st.cv.width, H = st.cv.height, P = points(), now = performance.now();
+    if (!W || !H) return;
+    if (now < st.speakTo) st.ampT = Math.max(st.ampT * .9, .25 + .6 * Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3))); else st.ampT *= .85;
+    st.amp += (st.ampT - st.amp) * .35; st.listen += (st.listenT - st.listen) * .1; st.listenT *= .97;
+    var glitch = .3 + st.amp * .6 + st.think * .9 + (Math.sin(t * .7) > .96 ? 1.2 : 0);
+    var ay = Math.sin(t * .35) * .45 + (st.think ? Math.sin(t * 2.2) * .25 : 0), ax = Math.sin(t * .5) * .05, ca = Math.cos(ay), sa = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+    var sc = H / 2.25 * st.zoom, ox = W / 2, oy = H * .5 + .02 * sc + Math.sin(t * .8) * .02 * sc, cam = 4.2, k = Math.min(devicePixelRatio || 1, 2);
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    var tick = Math.floor(t * 7), ft = Math.floor(t * 12), pass = [['143,232,255', 0, .78], ['255,61,139', 1, .22], ['198,242,78', -1, .18]];
+    for (var pi = 0; pi < 3; pi++) {
+      var col = pass[pi][0], shift = pass[pi][1] * k * (1 + st.amp * 1.5), al = pass[pi][2];
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], x = p[0], y = p[1] - p[4] * st.amp * .11, z = p[2] + p[4] * st.amp * .02, sd = p[3];
+        var band = Math.floor((y + t * .35) * 9); if (hh(band + tick) > .9 - glitch * .08) x += (hh(band * 3.1 + t) - .5) * .32 * glitch;
+        if (st.listen > .01) { var w = Math.sin(y * 11 - t * 6) * .02 * st.listen; x += x * w; z += z * w; }
+        var X = x * ca + z * sa, Z = -x * sa + z * ca, Y = y * cx - Z * sx; Z = y * sx + Z * cx;
+        var per = cam / (cam - Z), px = ox + X * sc * per + shift, py = oy - Y * sc * per;
+        var a = al * (.55 + .45 * hh(sd * 91 + ft)) * (.62 + .38 * Math.sin(py * 1.3 + t * 24)) * (.2 + .8 * Math.min(1, Math.max(0, (Z + .7) / 1.5)));
+        var s = (.55 + sd * .6 + st.amp * p[4] * 1.6) * per * k * Math.max(1, sc / k / 26);
+        ctx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')'; ctx.fillRect(px - s / 2, py - s / 2, s, s);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function loop() {
+    if (raf) return;
+    raf = requestAnimationFrame(function f(ts) {
+      raf = 0; if (document.hidden) return;
+      var any = false;
+      if (ts - last > 33 || reduce) { last = ts; all.forEach(function (st) { if (st.live && st.cv.offsetParent !== null) { any = true; draw(st, reduce ? 1.3 : ts / 1000); } }); } else any = true;
+      if (any && !reduce) raf = requestAnimationFrame(f);
+    });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loop(); });
+  return { make: make, kick: loop };
+})();
+
 // 10.11.2026: ИИ-консультант (окошко на всех страницах). Сервер — api.rebornlab.ru/chat (id, служба rl-chat).
 // Включается переключателем CHAT_ON ниже (на всех страницах) или тестовой ссылкой ?chat=1.
 (function () {
@@ -376,18 +461,60 @@ var RLS = (function () {
     '<div class="rlc-ft">Хотите, чтобы ответил человек? <button type="button" class="rlc-lead-btn">Написать Николаю</button></div>';
   document.body.appendChild(btn); document.body.appendChild(box);
   var log = box.querySelector('.rlc-log'), form = box.querySelector('.rlc-in'), inp = form.querySelector('input'), busy = false;
+  var G = null, GH = null, voiceOn = false, SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (RL_GOLOS) {
+    btn.classList.add('rlc-g'); btn.querySelector('svg').outerHTML = '<span class="rlc-face"><canvas></canvas></span>';
+    G = RL_GOLOS.make(btn.querySelector('canvas'), { zoom: .95 });
+    var hd = box.querySelector('.rlc-hd > div'); hd.insertAdjacentHTML('beforebegin', '<span class="rlc-face big"><canvas></canvas></span>'); box.querySelector('.rlc-hd').classList.add('g');
+    GH = RL_GOLOS.make(box.querySelector('.rlc-hd canvas'), { zoom: .95 });
+    box.querySelector('.rlc-hd > div span').textContent = 'ИИ-помощник · умеет голосом';
+    try { voiceOn = sessionStorage.getItem('rl_golos_voice') === '1'; } catch (e) {}
+    var vb = document.createElement('button'); vb.type = 'button'; vb.className = 'rlc-v'; vb.setAttribute('aria-label', 'Озвучивать ответы');
+    function vbSet() { vb.classList.toggle('on', voiceOn); vb.title = voiceOn ? 'Голос включён' : 'Включить голос'; vb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (voiceOn ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>'; }
+    vbSet(); box.querySelector('.rlc-x').insertAdjacentElement('beforebegin', vb);
+    vb.addEventListener('click', function () { voiceOn = !voiceOn; try { sessionStorage.setItem('rl_golos_voice', voiceOn ? '1' : '0'); } catch (e) {} if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); vbSet(); });
+    if (SRc) {
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'rlc-mic'; mb.setAttribute('aria-label', 'Сказать голосом');
+      mb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+      form.insertBefore(mb, form.querySelector('button[type=submit]'));
+      var rec = null;
+      mb.addEventListener('click', function () {
+        if (rec) { rec.stop(); return; }
+        if (window.speechSynthesis) speechSynthesis.cancel();
+        rec = new SRc(); rec.lang = 'ru-RU'; rec.interimResults = true; var fin = '';
+        rec.onstart = function () { mb.classList.add('on'); inp.placeholder = 'Говорите…'; };
+        rec.onresult = function (e) { var s = ''; for (var i = 0; i < e.results.length; i++) { s += e.results[i][0].transcript; if (e.results[i].isFinal) fin = s; } inp.value = s; GH.listen(1); };
+        rec.onerror = function () {};
+        rec.onend = function () { mb.classList.remove('on'); inp.placeholder = 'Адрес сайта и вопрос'; rec = null; if (fin.trim()) { if (!voiceOn) { voiceOn = true; vbSet(); } form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); } };
+        rec.start();
+      });
+    }
+    inp.addEventListener('input', function () { GH.listen(.8); });
+  }
+  function gSay(t) {
+    if (!GH) return;
+    var plain = String(t).replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/https?:\/\/\S+/g, 'ссылка в чате').replace(/@Reborn_Lab/g, 'Реборн Лаб в телеграме').replace(/@rebornlab_bot/g, 'наш бот в телеграме');
+    if (voiceOn && window.speechSynthesis) {
+      speechSynthesis.cancel(); var parts = plain.match(/[^.!?]+[.!?]*/g) || [plain];
+      if (parts.length > 3) { parts = parts.slice(0, 3); parts.push('Остальное в чате.'); }
+      var vs = speechSynthesis.getVoices().filter(function (x) { return /^ru/i.test(x.lang); }), v = vs.filter(function (x) { return /milena|yuri|google|irina|pavel|svetlana|dmitry/i.test(x.name); })[0] || vs[0];
+      parts.forEach(function (p, i) { var u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'ru-RU'; if (v) u.voice = v; u.rate = 1.03; u.pitch = .92;
+        u.onstart = function () { GH.speak(60000); }; u.onend = function () { if (i === parts.length - 1) GH.stop(); }; speechSynthesis.speak(u); });
+    } else GH.speak(Math.min(5000, 900 + plain.length * 18));
+  }
   function add(role, text) { var d = document.createElement('div'); d.className = 'rlc-m ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = fmt(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
   function render() { log.innerHTML = ''; if (!hist.length) add('assistant', 'Здравствуйте! Я ИИ-помощник REBORN LAB. Помогу разобраться с сайтом, хостингом или сервером: что случилось, можно ли вернуть и как следить, чтобы не падал. Нужен новый сайт или редизайн — расскажу, как мы работаем. Напишите вопрос или адрес сайта. Удобнее с человеком — Николай в Telegram @Reborn_Lab или на почте info@rebornlab.ru.'); hist.forEach(function (m) { add(m.role, m.content); }); }
   function ask(text) {
     if (busy || !text.trim()) return; busy = true;
     hist.push({ role: 'user', content: text.trim() }); save(); add('user', text.trim());
     var w = add('assistant', '…'); w.classList.add('wait');
+    if (GH) GH.think(true);
     box.querySelector('.rlc-chips').hidden = true;
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: sid, messages: hist.slice(-16), page: location.pathname }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { w.classList.remove('wait'); var t = d.reply || 'Не получилось ответить — напишите админу @Reborn_Lab.'; w.innerHTML = fmt(t); hist.push({ role: 'assistant', content: t }); save();
+      .then(function (d) { w.classList.remove('wait'); var t = d.reply || 'Не получилось ответить — напишите админу @Reborn_Lab.'; w.innerHTML = fmt(t); if (GH) { GH.think(false); gSay(t); } hist.push({ role: 'assistant', content: t }); save();
         if (d.lead && !log.querySelector('.rlc-cta')) { var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn btn-acc rlc-cta'; cb.textContent = 'Написать Николаю'; cb.addEventListener('click', openLead); w.appendChild(cb); } })
-      .catch(function () { w.classList.remove('wait'); w.innerHTML = fmt('Нет связи. Напишите админу @Reborn_Lab.'); })
+      .catch(function () { w.classList.remove('wait'); if (GH) GH.think(false); w.innerHTML = fmt('Нет связи. Напишите админу @Reborn_Lab.'); })
       .then(function () { busy = false; log.scrollTop = log.scrollHeight; });
   }
   function openLead() {
@@ -437,9 +564,9 @@ var RLS = (function () {
       .then(function (r) { if (r.ok) { d.l.innerHTML = '<p>✅ Готово! Николай напишет вам (' + esc(d.contact) + ').</p><button type="button" class="rlc-lead-btn">← вернуться к чату</button>'; d.l.querySelector('button').addEventListener('click', function () { d.l.hidden = true; form.hidden = false; box.querySelector('.rlc-ft').hidden = false; }); try { if (window.ym && window.RL_METRIKA) ym(window.RL_METRIKA, 'reachGoal', 'chat_lead'); } catch (e) {} } else { sb.disabled = false; sb.textContent = sbt; fail(d.l); } })
       .catch(function () { sb.disabled = false; sb.textContent = sbt; fail(d.l); });
   });
-  function open() { box.classList.add('on'); btn.classList.add('hide'); if (!log.children.length) render(); setTimeout(function () { inp.focus(); }, 50); try { if (window.ym && window.RL_METRIKA) ym(window.RL_METRIKA, 'reachGoal', 'chat_open'); } catch (e) {} }
+  function open() { box.classList.add('on'); btn.classList.add('hide'); if (GH) { RL_GOLOS.kick(); GH.speak(1800); } if (!log.children.length) render(); setTimeout(function () { inp.focus(); }, 50); try { if (window.ym && window.RL_METRIKA) ym(window.RL_METRIKA, 'reachGoal', 'chat_open'); } catch (e) {} }
   btn.addEventListener('click', open);
-  box.querySelector('.rlc-x').addEventListener('click', function () { box.classList.remove('on'); btn.classList.remove('hide'); });
+  box.querySelector('.rlc-x').addEventListener('click', function () { box.classList.remove('on'); btn.classList.remove('hide'); if (window.speechSynthesis && GH) speechSynthesis.cancel(); if (G) RL_GOLOS.kick(); });
   window.RL_CHAT = function (q) { open(); if (q) ask(q); };
   var pm = location.search.match(/[?&]oplata=([a-f0-9]{6,12})/);   // возврат из ЮKassa
   if (pm) {
