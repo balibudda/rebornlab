@@ -838,7 +838,7 @@ write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите зад�
     const hdr = `<!--HDR:START-->${HEADER(at === '/beget/pravila/' ? '' : at.startsWith('/hosting/') ? '/monitoring-saitov/' : at)}${noBar ? '' : BEGET_BAR(at)}<!--HDR:END-->`
     let src = readFileSync(fp, 'utf8')
     if (METRIKA_TAG && !src.includes('RL_LOAD_METRIKA')) src = src.replace('</head>', () => METRIKA_TAG + '\n</head>')
-    src = src.replace(/<script>try\{if\(localStorage\.getItem\('rl_theme'\)[^<]*<\/script>/, '')   // 28.11: старый тег темы (тёмная по умолчанию) → новый
+    src = src.replace(/\n*<script>try\{if\(localStorage\.getItem\('rl_theme'\)[^<]*<\/script>/, '')   // 05.12: вместе с переводами строки — иначе каждая сборка добавляла пустую строку   // 28.11: старый тег темы (тёмная по умолчанию) → новый
     src = src.replace(/<head>/, () => '<head>\n' + THEME_TAG)
     src = src.includes('<!--HDR:START-->') ? src.replace(/<!--HDR:START-->[\s\S]*?<!--HDR:END-->/, () => hdr) : src.replace(/<body>/, () => '<body>\n' + hdr)
     const html = src.replace(/<footer class="ftr">[\s\S]*?<\/footer>/, () => foot)
