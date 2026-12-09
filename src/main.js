@@ -457,7 +457,7 @@ var RL_GOLOS = (function () {
   box.innerHTML = '<div class="rlc-hd"><div><b>Николя Аи</b><span>ИИ-помощник · <a href="/nikolya-ai/">поговорить голосом →</a></span></div><button type="button" class="rlc-x" aria-label="Закрыть">×</button></div>' +
     '<div class="rlc-log" aria-live="polite"></div>' +
     '<div class="rlc-chips"><button type="button">Нужен новый сайт</button><button type="button">Сайт не открывается</button><button type="button">ИИ или бот для бизнеса</button><button type="button" data-lead="1">Связаться с Николаем</button></div>' +
-    '<div class="rlc-lead" hidden><div class="rlc-lh"><b>Написать Николаю</b><button type="button" class="rlc-back">← к чату</button></div><input type="text" name="site" placeholder="Адрес сайта, если есть" autocomplete="off"><textarea name="q" rows="3" placeholder="Ваш вопрос или задача"></textarea><div class="rlc-ct"><select name="ct" aria-label="Как связаться"><option>Почта</option><option>Telegram</option><option>WhatsApp</option></select><input type="text" name="c" placeholder="name@mail.ru" autocomplete="off"></div><label><input type="checkbox" name="a"> Согласен на <a href="/consent/" target="_blank">обработку данных</a></label><div class="rlc-bt"><button type="button" class="btn btn-acc rlc-send-lead">Отправить Николаю</button></div><span class="rlc-note">Мы не звоним — Николай посмотрит сайт и напишет на почту, в Telegram или WhatsApp.</span></div>' +
+    '<div class="rlc-lead" hidden><div class="rlc-lh"><b>Написать Николаю</b><button type="button" class="rlc-back">← к чату</button></div><p>Николай отвечает лично и письменно. Напишите удобным способом: адрес сайта и что нужно сделать.</p><p><a class="btn btn-acc" href="https://t.me/Reborn_Lab" target="_blank" rel="noopener" data-goal="telegram">Telegram @Reborn_Lab</a></p><p><a class="btn btn-ghost" href="mailto:info@rebornlab.ru" data-goal="email">info@rebornlab.ru</a></p></div>' +   // 09.12.2026 (Ник): форм заявки нет — только ссылки
     '<form class="rlc-in"><input type="text" placeholder="Адрес сайта и вопрос" maxlength="1000" aria-label="Ваш вопрос"><button type="submit" class="btn btn-acc" aria-label="Отправить">→</button></form>' +
     '<div class="rlc-ft">Хотите, чтобы ответил человек? <button type="button" class="rlc-lead-btn">Написать Николаю</button></div>';
   document.body.appendChild(btn); document.body.appendChild(box);
@@ -533,22 +533,15 @@ var RL_GOLOS = (function () {
       .catch(function () { w.classList.remove('wait'); if (GH) GH.think(false); w.innerHTML = fmt('Нет связи. Напишите админу @Reborn_Lab.'); })
       .then(function () { busy = false; log.scrollTop = log.scrollHeight; });
   }
-  function openLead() {
-    var l = box.querySelector('.rlc-lead'), sf = l.querySelector('input[name=site]'), qf = l.querySelector('textarea[name=q]');
-    if (!sf.value) hist.forEach(function (m) { if (m.role === 'user') { var x = m.content.match(/([a-zа-яё0-9-]+\.)+(ru|рф|com|net|org|su|info|pro|online|site|shop|store|biz|me|io|by|kz|ua)\b/i); if (x) sf.value = x[0]; } });
-    if (!qf.value) { var us = hist.filter(function (m) { return m.role === 'user' && !/^(Восстановить сайт|Сайт не открывается|Нужен новый сайт|ИИ или бот для бизнеса)$/.test(m.content); }).map(function (m) { return m.content; }); qf.value = us.slice(-2).join('\n'); }
-    l.hidden = false; form.hidden = true; box.querySelector('.rlc-ft').hidden = true; box.querySelector('.rlc-chips').hidden = true;
-    setTimeout(function () { (sf.value ? (qf.value ? ctIn : qf) : sf).focus(); }, 30);
-  }
+  function openLead() { box.querySelector('.rlc-lead').hidden = false; form.hidden = true; box.querySelector('.rlc-ft').hidden = true; box.querySelector('.rlc-chips').hidden = true; }
   function closeLead() { box.querySelector('.rlc-lead').hidden = true; form.hidden = false; box.querySelector('.rlc-ft').hidden = false; setTimeout(function () { inp.focus(); }, 30); }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var t = inp.value.trim(); if (!t) return;
     if (voiceOn) unlock();
     var em = t.match(/[^\s@]+@[^\s@]+\.[a-zа-я]{2,}/i), tg = t.match(/(?:^|\s)@([a-z0-9_]{4,32})\b/i) || t.match(/t\.me\/([a-z0-9_]{4,32})/i), ph = t.match(/(?:\+7|\b8|\b7)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/);   // только телефон РФ, не IP
-    if (em || tg || ph) {   // 11.11: контакт не отправляем в ИИ — в форму, где есть согласие
+    if (em || tg || ph) {   // 11.11: контакт не отправляем в ИИ; 09.12 — и не сохраняем, предлагаем написать напрямую
       inp.value = '';
-      if (em) { ctSel.value = 'Почта'; ctIn.value = em[0]; } else if (tg) { ctSel.value = 'Telegram'; ctIn.value = '@' + tg[1]; } else { ctSel.value = 'WhatsApp'; ctIn.value = ph[0].trim(); }
-      add('assistant', 'Спасибо! Контакт перенесли в форму — отметьте согласие на обработку данных и нажмите «Отправить Николаю», он напишет вам лично.');
+      add('assistant', 'Контакты в чате не сохраняем. Напишите Николаю напрямую: Telegram @Reborn_Lab или info@rebornlab.ru — он ответит лично.');
       openLead(); return;
     }
     inp.value = ''; ask(t);
@@ -556,31 +549,6 @@ var RL_GOLOS = (function () {
   box.querySelectorAll('.rlc-chips button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lead) { openLead(); } else { if (voiceOn) unlock(); ask(b.textContent); } }); });
   box.querySelector('.rlc-lead-btn').addEventListener('click', openLead);
   box.querySelector('.rlc-back').addEventListener('click', closeLead);
-  var ctSel = box.querySelector('select[name=ct]'), ctIn = box.querySelector('input[name=c]');
-  var PH = { 'Почта': 'name@mail.ru', 'Telegram': '@ваш_ник или телефон', 'WhatsApp': '+7 (999) 123-45-67' };
-  ctSel.addEventListener('change', function () { ctIn.placeholder = PH[ctSel.value]; ctIn.focus(); });
-  ctIn.addEventListener('input', function () { var v = ctIn.value; if (ctSel.value === 'WhatsApp' || (ctSel.value === 'Telegram' && /^[+\d8(]/.test(v) && !/@/.test(v))) ctIn.value = RL_FMT_PHONE(v); ctIn.classList.remove('bad'); });
-  function leadData() {
-    var l = box.querySelector('.rlc-lead'), c = ctIn.value.trim(), a = l.querySelector('input[name=a]');
-    if (c.length < 3) { ctIn.focus(); return null; }
-    var cE = RL_CONTACT_ERR(c, ctSel.value); if (cE) { ctIn.focus(); ctIn.classList.add('bad'); ctIn.setCustomValidity(cE); ctIn.reportValidity(); setTimeout(function () { ctIn.setCustomValidity(''); }, 3000); return null; }
-    ctIn.classList.remove('bad');
-    if (!a.checked) { l.classList.add('need'); return null; }
-    var site = ''; hist.forEach(function (m) { if (m.role === 'user') { var x = m.content.match(/([a-zа-яё0-9-]+\.)+(ru|рф|com|net|org|su|info|pro|online|site|shop|store|biz|me|io|by|kz|ua)\b/i); if (x) site = x[0]; } });
-    var sv = l.querySelector('input[name=site]').value.trim(), qv = l.querySelector('textarea[name=q]').value.trim(); if (sv) site = sv;
-    if (!sv && !qv && !hist.length) { l.querySelector('textarea[name=q]').focus(); return null; }
-    var text = ((sv ? 'Сайт: ' + sv + '\n' : '') + (qv ? 'Вопрос: ' + qv + '\n' : '') + (hist.length ? '\nИз чата на сайте:\n' + hist.slice(-12).map(function (m) { return (m.role === 'user' ? '👤 ' : '🤖 ') + m.content; }).join('\n') : '')).replace(/https?:\/\/\S+/g, '[ссылка]');   // антиспам заявок режет >2 ссылок
-    return { l: l, contact: ctSel.value + ': ' + c, text: text.slice(0, 3500), site: site };
-  }
-  function fail(l, msg) { l.insertAdjacentHTML('beforeend', '<p class="rlc-err">' + (msg || 'Не отправилось') + ' — или напишите <a href="https://t.me/Reborn_Lab" target="_blank" rel="noopener">@Reborn_Lab</a>.</p>'); }
-  box.querySelector('.rlc-send-lead').addEventListener('click', function () {
-    var sb = this; if (sb.disabled) return;   // 13.11: заявки из чата приходили дважды — пока шла отправка, кнопку нажимали снова
-    var d = leadData(); if (!d) return;
-    sb.disabled = true; var sbt = sb.textContent; sb.textContent = 'Отправляем…';
-    fetch(LEAD, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topics: ['ИИ-консультант'], text: d.text, contact: d.contact, page: location.pathname, agree: true, hp: '', k: RL_T0.toString(36), t: Date.now() - RL_T0, h: RL_HUMAN ? 1 : 0 }) })
-      .then(function (r) { if (r.ok) { d.l.innerHTML = '<p>✅ Готово! Николай напишет вам (' + esc(d.contact) + ').</p><button type="button" class="rlc-lead-btn">← вернуться к чату</button>'; d.l.querySelector('button').addEventListener('click', function () { d.l.hidden = true; form.hidden = false; box.querySelector('.rlc-ft').hidden = false; }); try { if (window.ym && window.RL_METRIKA) ym(window.RL_METRIKA, 'reachGoal', 'chat_lead'); } catch (e) {} } else { sb.disabled = false; sb.textContent = sbt; fail(d.l); } })
-      .catch(function () { sb.disabled = false; sb.textContent = sbt; fail(d.l); });
-  });
   function open() { box.classList.add('on'); btn.classList.add('hide'); if (GH) { RL_GOLOS.kick(); GH.speak(1800); } if (!log.children.length) render(); setTimeout(function () { inp.focus(); }, 50); try { if (window.ym && window.RL_METRIKA) ym(window.RL_METRIKA, 'reachGoal', 'chat_open'); } catch (e) {} }
   btn.addEventListener('click', open);
   box.querySelector('.rlc-x').addEventListener('click', function () { box.classList.remove('on'); btn.classList.remove('hide'); if (window.speechSynthesis && GH) speechSynthesis.cancel(); if (au) au.pause(); if (G) RL_GOLOS.kick(); });
