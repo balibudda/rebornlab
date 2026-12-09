@@ -236,19 +236,15 @@ html[data-theme="light"] .srv-card,html[data-theme="light"] .srv-case,html[data-
  </div>
 </div></section>
 
-<section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Пришлите адрес: <em>посмотрю сервер</em></h2><form data-lead id="f-servery" novalidate>
- <p class="lf-proof"><b>Что я делаю каждый день:</b> настраиваю серверы и хостинги клиентов там, где они уже стоят, закрываю сайты от ботов и взлома, настраиваю копии и слежу, чтобы всё открывалось. Чтобы вы могли спокойно спать.</p>
- <div class="chips" data-chips><button type="button" class="chip hot">🛡 Защита от ботов и парсеров</button><button type="button" class="chip hot">⚙️ Настроить сервер / VPS</button><button type="button" class="chip">Полная защита сайта</button><button type="button" class="chip">Сопровождение сервера</button><button type="button" class="chip">Копии и запасной сервер</button><button type="button" class="chip">Сайт взломали</button><button type="button" class="chip">Другая задача</button></div>
- <label class="sr" for="f-servery-t">Опишите задачу</label>
- <textarea class="ym-disable-keys" id="f-servery-t" name="text" placeholder="Адрес сайта и что беспокоит. Например: «мой-сайт.ru тормозит, на хостинге пишут про нагрузку» или «купил VPS, нужно перенести WordPress и защитить»"></textarea>
- <div class="form-row"><label class="sr" for="f-servery-c">Контакт</label><input class="ym-disable-keys" type="text" id="f-servery-c" name="contact" placeholder="Почта, Telegram или WhatsApp — мы пишем, не звоним" style="flex:1;min-width:220px"></div>
- <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
- <label class="agree"><input type="checkbox" name="agree" required> <span>Даю <a href="/consent/" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank">политику конфиденциальности</a></span></label>
- <div class="form-row"><button class="btn btn-acc" type="submit" data-label="Отправить заявку →">Отправить заявку <span class="arrow">→</span></button><a class="btn btn-ghost" href="https://t.me/Reborn_Lab" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram</a></div>
- <p class="ok-msg">Получил ✓ Посмотрю сайт и напишу вам лично.</p>
- <p class="hint">Отвечаю лично и письменно. Пароли в форму не пишите: доступ попрошу отдельно, когда договоримся.</p>
- <p class="err-msg">Отметьте согласие на обработку данных: без него мы не можем принять заявку.</p>
-</form></div></div></section>
+<section class="sec" id="task" style="padding-top:0"><div class="wrap"><div class="final-box rv"><h2 style="font-size:clamp(30px,4vw,52px)">Пришлите адрес: <em>посмотрю сервер</em></h2><div class="contact-ways" id="f-servery">
+    <p class="cw-lead">Пришлите адрес сайта или сервера и что беспокоит: посмотрю и напишу, что можно сделать.</p>
+    <div class="form-row">
+      <a class="btn btn-acc" href="https://t.me/Reborn_Lab" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="mailto:info@rebornlab.ru" data-goal="email">info@rebornlab.ru</a>
+      <button type="button" class="btn btn-ghost" data-open-chat data-goal="ai_chat">Спросить Николя Аи</button>
+    </div>
+    <p class="hint">Отвечаю лично и письменно. Николя Аи — ИИ-помощник на сайте: ответит сразу и передаст ваш вопрос мне.</p>
+  </div></div></div></section>
 
 <script>
 (function(){

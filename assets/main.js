@@ -585,6 +585,7 @@ var RL_GOLOS = (function () {
   btn.addEventListener('click', open);
   box.querySelector('.rlc-x').addEventListener('click', function () { box.classList.remove('on'); btn.classList.remove('hide'); if (window.speechSynthesis && GH) speechSynthesis.cancel(); if (au) au.pause(); if (G) RL_GOLOS.kick(); });
   window.RL_CHAT = function (q) { open(); if (q) ask(q); };
+  document.querySelectorAll('[data-open-chat]').forEach(function (b) { b.addEventListener('click', function () { open(); }); });   // 09.12: кнопка «Спросить Николя Аи» в блоке контактов (вместо формы)
   var pm = location.search.match(/[?&]oplata=([a-f0-9]{6,12})/);   // возврат из ЮKassa
   if (pm) {
     open();

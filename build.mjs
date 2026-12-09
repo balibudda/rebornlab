@@ -205,20 +205,18 @@ function projCard(p, big = false) {
       <span class="card-link">Как сделано <span class="arrow">→</span></span></div></a>`
 }
 const BIZ_CHIPS = { hot: ['Новый сайт или каталог', 'Редизайн'], rest: ['Восстановить сайт', 'Защита и сервер', 'AI и автоматизация', 'Другая задача'] }   // 28.11: форма для бизнеса (главная, кейсы)
-function leadForm(id, label = 'Отправить заявку', biz = false) {   // 13.11 (Ник): на первом месте — восстановить / создать сайт; biz — 28.11 премиум-вариант
-  return `<form data-lead id="${id}" novalidate>
-    ${biz ? '' : `<p class="lf-proof"><b>Что мы делаем каждый день:</b> возвращаем сайты, которые упали вместе с хостингом, из копии или из веб-архива, и собираем новые. В ноябре так вернули к жизни 10 сайтов клиентов: каталоги, научный журнал, сайты на Битриксе и MODX.</p>`}
-    <div class="chips" data-chips>${(biz ? BIZ_CHIPS.hot : ['🛟 Восстановить сайт', '✨ Создать новый сайт']).map((c) => `<button type="button" class="chip hot">${c}</button>`).join('')}${(biz ? BIZ_CHIPS.rest : ['Сайт не открывается', 'Перенести на другой хостинг', 'Автоматизация и AI', 'Другая задача']).map((c) => `<button type="button" class="chip">${c}</button>`).join('')}</div>
-    <label class="sr" for="${id}-t">Опишите задачу</label>
-    <textarea class="ym-disable-keys" id="${id}-t" name="text" placeholder="${biz ? 'Коротко о задаче: что за компания, что нужно сделать, есть ли сайт сейчас и к какому сроку' : 'Адрес сайта и что случилось. Например: «мой-сайт.ru не открывается с 4 ноября, копии нет» или «нужен сайт для салона красоты»'}"></textarea>
-    <div class="form-row"><label class="sr" for="${id}-c">Контакт</label><input class="ym-disable-keys" type="text" id="${id}-c" name="contact" placeholder="Почта, Telegram или WhatsApp: мы пишем, не звоним" style="flex:1;min-width:220px"></div>
-    <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <label class="agree"><input type="checkbox" name="agree" required> <span>Даю <a href="/consent/" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank">политику конфиденциальности</a></span></label>
-    <div class="form-row"><button class="btn btn-acc" type="submit" data-label="${label} →">${label} <span class="arrow">→</span></button><a class="btn btn-ghost" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram</a></div>
-    <p class="ok-msg">Получили ✓ Посмотрю сайт и напишу вам лично.</p>
-    <p class="hint">${biz ? 'Ответим лично и письменно в течение дня: вопросы по задаче, план и следующий шаг.' : 'Отвечаю лично и письменно. Сначала смотрю сайт и что сохранилось: потом предлагаю, как вернуть.'}</p>
-    <p class="err-msg">Отметьте согласие на обработку данных: без него мы не можем принять заявку.</p>
-  </form>`
+function leadForm(id, label = 'Обсудить проект', biz = false) {   // 09.12.2026 (Ник): формы заявки больше нет — «мало кто отправляет»; вместо неё контакты: Telegram, почта, Николя Аи, WhatsApp (когда будет номер в SITE.whatsapp)
+  const wa = SITE.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" data-goal="whatsapp">WhatsApp</a>` : ''
+  return `<div class="contact-ways" id="${id}">
+    <p class="cw-lead">${biz ? 'Напишите, как вам удобнее: что за компания, что нужно сделать, есть ли сайт сейчас и к какому сроку.' : 'Напишите адрес сайта и что случилось: посмотрим, что сохранилось, и предложим, как вернуть или сделать заново.'}</p>
+    <div class="form-row">
+      <a class="btn btn-acc" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="mailto:${SITE.pdEmail}" data-goal="email">${SITE.pdEmail}</a>
+      ${wa}
+      <button type="button" class="btn btn-ghost" data-open-chat data-goal="ai_chat">Спросить Николя Аи</button>
+    </div>
+    <p class="hint">${biz ? 'Ответим лично и письменно в течение дня: вопросы по задаче, план и следующий шаг.' : 'Отвечаю лично и письменно. Николя Аи — ИИ-помощник на сайте: ответит сразу и передаст ваш вопрос мне.'}</p>
+  </div>`
 }
 
 // ---------- journal ----------
