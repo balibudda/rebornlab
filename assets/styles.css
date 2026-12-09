@@ -1235,3 +1235,4 @@ html[data-theme="light"] .rlc-btn.rlc-g .rlc-face { box-shadow: inset 0 0 18px r
 .prose .howto pre code { background: none; padding: 0; }
 @media (max-width: 600px) { .prose .howto { padding: 20px 16px 6px; } .prose .howto-step { grid-template-columns: minmax(0, 1fr); gap: 8px; } .prose a.howto-btn { font-size: 15px; } }
 .prose .howto-step > div { min-width: 0; }
+.sba-hero > img[src*="/assets/services/"] { grid-column: 1 / -1; }
