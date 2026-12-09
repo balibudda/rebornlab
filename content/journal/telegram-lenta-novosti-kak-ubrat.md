@@ -3,7 +3,7 @@ title: Лента «Новости» в Telegram (декабрь 2026): что �
 h1: В Telegram появилась лента новостей. *Выключателя у неё нет*
 description: 2 декабря Telegram запустил вкладку «Новости» с разделами «Для вас» и «Добавлены». Пока она есть только у подписчиков Premium, и убрать её из нижней панели штатно нельзя. Что в ней можно настроить, на что жалуются пользователи и как я вернул себе старый Telegram на телефоне и Маке.
 date: 2026-12-03
-updated: 2026-12-06
+updated: 2026-12-09
 category: tools
 draft: false
 ---
@@ -47,21 +47,40 @@ draft: false
 
 Авторы каналов смотрят на ленту иначе. Им она даёт шанс попасть к читателям, которые о них не знали. В рекомендациях у автора vc.ru нашёлся канал местного университета примерно на 1,5 тысячи подписчиков. По одному случаю нельзя судить, как алгоритм выбирает каналы, но маленькие в ленту попадают.
 
-Что сделал я.
-
-Штатного способа нет, поэтому я вернулся на версии, где ленты ещё не было.
-
-- **Телефон (Android).** Удалил Telegram и поставил старую версию из APK.
-- **Мак.** Удалил Telegram из App Store и поставил Telegram Desktop 7.4.4 из официального репозитория [telegramdesktop/tdesktop](https://github.com/telegramdesktop/tdesktop/releases) на GitHub. Это последняя ветка до 7.5.0, ленты в ней нет. В настройках выключил «Обновлять автоматически», а папку, куда программа скачивает обновления, заменил пустым файлом, чтобы она не обновилась сама:
-
-```
-# Telegram Desktop (не версия из App Store) на macOS
+<div class="howto" id="kak-ubrat">
+<p class="howto-k">Как убрать ленту: что сделал я</p>
+<p>Штатного способа нет, поэтому я вернулся на версии, где ленты ещё не было.</p>
+<div class="howto-step">
+<b class="howto-n">1</b>
+<div>
+<h3>Мак (и Windows): Telegram Desktop 7.4.4</h3>
+<p>Удалил Telegram из App Store и поставил Telegram Desktop 7.4.4 из официального репозитория разработчиков на GitHub. Это последняя ветка до 7.5.0, ленты в ней нет.</p>
+<p class="howto-btns"><a class="howto-btn" href="https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.4/td-setup-mac-7.4.4.dmg">Скачать для Мака (.dmg, 170 МБ)</a><a class="howto-btn howto-btn-2" href="https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.4">Все файлы 7.4.4, в том числе для Windows</a></p>
+<figure><img src="/assets/journal/tg-lenta-tdesktop-744.jpg" alt="Страница выпуска Telegram Desktop 7.4.4 на GitHub, выделен установщик для macOS" loading="lazy"><figcaption>Страница выпуска 7.4.4 на GitHub. Для Мака нужен файл «macOS 10.13+: Installer».</figcaption></figure>
+<p>В настройках программы выключил «Обновлять автоматически». Папку, куда она скачивает обновления, заменил пустым файлом, чтобы программа не обновилась сама. Команды для «Терминала»:</p>
+<pre><code># Telegram Desktop (не версия из App Store) на macOS
 cd ~/Library/Application\ Support/Telegram\ Desktop
 rm -rf tupdates            # папка, куда скачиваются обновления
-touch tupdates && chmod 444 tupdates
-```
-
-На iPhone так не получится: App Store ставит только текущую версию.
+touch tupdates &amp;&amp; chmod 444 tupdates</code></pre>
+</div>
+</div>
+<div class="howto-step">
+<b class="howto-n">2</b>
+<div>
+<h3>Телефон Android: старый APK</h3>
+<p>Удалил Telegram и поставил старую версию из APK. Официальный сайт отдаёт только текущую сборку, поэтому старые версии ищут на APKMirror: туда выкладывают сборки с подписью самого Telegram, и сайт проверяет подпись перед публикацией. Выбирайте версию, выпущенную до 2 декабря 2026 года, дата стоит рядом с каждой.</p>
+<p class="howto-btns"><a class="howto-btn" href="https://www.apkmirror.com/apk/telegram-fz-llc/telegram/">Старые версии Telegram для Android</a><a class="howto-btn howto-btn-2" href="https://telegram.org/android">Текущая версия на telegram.org</a></p>
+<p>Перед установкой выключите автообновление Telegram в Google Play: откройте страницу приложения, нажмите «⋮» и снимите галочку «Автообновление».</p>
+</div>
+</div>
+<div class="howto-step">
+<b class="howto-n">3</b>
+<div>
+<h3>iPhone: никак</h3>
+<p>На iPhone так не получится: App Store ставит только текущую версию.</p>
+</div>
+</div>
+</div>
 
 Ограничения этого способа.
 

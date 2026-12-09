@@ -1217,3 +1217,21 @@ html[data-theme="light"] .rlc-btn.rlc-g .rlc-face { box-shadow: inset 0 0 18px r
 @media (max-width: 760px) { .cookie:not(.mini) .btn { flex: none !important; width: auto !important; min-width: 0; padding: 8px 14px; } .cookie:not(.mini) p { flex: 1; min-width: 0; } }
 /* 09.12.2026: блок контактов вместо формы заявки */
 .contact-ways .cw-lead { margin: 0 0 8px; line-height: 1.6; color: var(--dim); }
+
+/* 09.12 блок-инструкция в статье (.howto) */
+.prose .howto { margin: 36px 0; padding: 26px 28px 10px; background: var(--card); border: 2px solid var(--acc); border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text-2); }
+.prose .howto-k { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+.prose .howto-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.prose .howto-step:first-of-type { margin-top: 12px; }
+.prose .howto-n { width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: var(--bg); display: grid; place-items: center; font-size: 18px; }
+.prose .howto h3 { margin: 6px 0 8px; }
+.prose .howto-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.prose a.howto-btn { display: inline-block; padding: 11px 18px; border-radius: 14px; background: var(--acc); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.prose a.howto-btn-2 { background: transparent; color: var(--acc); border: 1px solid var(--acc); }
+.prose .howto figure { margin: 14px 0; }
+.prose .howto figure img { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); display: block; }
+.prose .howto figcaption { font-size: 14px; color: var(--dim); margin-top: 6px; }
+.prose .howto pre { overflow-x: auto; background: var(--card-2); border-radius: var(--r); padding: 14px 16px; font-size: 14px; line-height: 1.55; }
+.prose .howto pre code { background: none; padding: 0; }
+@media (max-width: 600px) { .prose .howto { padding: 20px 16px 6px; } .prose .howto-step { grid-template-columns: minmax(0, 1fr); gap: 8px; } .prose a.howto-btn { font-size: 15px; } }
+.prose .howto-step > div { min-width: 0; }
