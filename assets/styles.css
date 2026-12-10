@@ -1296,3 +1296,8 @@ html[data-theme="light"] .px-fast b { background: #e2ead3; }
 html[data-theme="light"] .px-k::before, html[data-theme="light"] .hdr-cta.hdr-go i { background: var(--sage-dot); box-shadow: 0 0 0 3px rgba(154,174,127,.18); }
 html[data-theme="light"] .bbar a[aria-current] { background: #e2ead3; }
 html[data-theme="light"] .px-step.hl b::after { color: var(--sage-dot); }
+/* 10.12 (Ник: «белый чуть темнее — бьёт в глаза»): мягкий нейтральный серо-белый, без бежевого */
+html[data-theme="light"] {
+  --bg: #f3f4f5; --bg-2: #eaecee; --card: #fafafb; --card-2: #f6f7f8; --paper: #f3f4f5;
+  --hdr-bg: rgba(243, 244, 245, .92); --veil: 243, 244, 245;
+}
