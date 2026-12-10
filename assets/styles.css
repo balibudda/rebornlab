@@ -1317,3 +1317,8 @@ html[data-theme="light"] .about-me .me-end .btn-acc { color: #fff; }
 .rvw.has-scan.wide { grid-template-columns: 1fr; }
 .rvw.has-scan.wide .rvw-scan { max-width: 720px; }
 .rvws:has(.rvw.has-scan) { grid-template-columns: 1fr; }   /* отзывы со сканом — по одному в ряд */
+
+/* 10.12 (Ник: «левую часть ближе поднять к шапке и правую тоже»): герой главной выше, колонка со снимками — от верха, а не по центру */
+.px-hero { padding-top: clamp(22px, 2.6vw, 40px); }
+.px-hero-g { align-items: start; }
+.px-hero-g > .px-col { margin-top: 8px; }
