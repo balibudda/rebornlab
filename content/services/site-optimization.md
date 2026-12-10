@@ -7,7 +7,7 @@ lead: Разбираем сайт целиком, на том движке, гд
 crumb: Оптимизация сайта
 card: Место, скорость, плагины, PHP
 group: dev
-related: redesign, seo-audit, support, wordpress, bitrix, cms
+related: redesign, seo-audit, support, wordpress, bitrix, cms, php-update
 cases: funlight,vellum
 ---
 Оптимизация нужна сайту, который работает, но тяжело: хостинг просит тариф побольше, разделы открываются по несколько секунд, в админке висят красные плашки, а версию PHP боятся трогать.

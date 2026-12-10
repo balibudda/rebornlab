@@ -6,7 +6,7 @@ h1: WordPress, который *не тормозит и не падает* по�
 lead: Создаём сайты на WordPress, чиним упавшие и приводим в порядок те, что достались по наследству. Пишем свою тему под задачу, а плагинов ставим ровно столько, сколько нужно.
 crumb: WordPress
 group: dev
-related: bitrix, cms, support, site-security
+related: bitrix, cms, support, site-security, php-update
 video: svc-wordpress
 video_k: Ролик · 30 секунд
 video_h: WordPress *за полминуты*

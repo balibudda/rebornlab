@@ -482,7 +482,7 @@ const SVC_ALL = {
   monitoring: ['/monitoring-saitov/', 'Проверка и мониторинг сайта', 'Открывается ли сайт и что с ним сейчас'],
 }
 const HUB_GROUPS = [
-  ['01', 'Сайты и движки', 'Делаем новые сайты и доводим до ума старые: на том движке, который вам удобен.', ['redesign', 'site-optimization', 'web-development', 'bitrix', 'wordpress', 'cms', 'tilda-migration', 'design']],
+  ['01', 'Сайты и движки', 'Делаем новые сайты и доводим до ума старые: на том движке, который вам удобен.', ['redesign', 'site-optimization', 'php-update', 'web-development', 'bitrix', 'wordpress', 'cms', 'tilda-migration', 'design']],
   ['02', 'Перенос, серверы, восстановление', 'Переезд без простоя, сервер под ваш сайт, возвращение сайта после сбоя.', ['site-migration', 'servery', 'site-restore', 'site-fix']],
   ['03', 'Поддержка и защита', 'Чтобы сайт работал каждый день: обновления, копии, мониторинг, лечение.', ['support', 'backup', 'site-security', 'spam-protection', 'monitoring']],
   ['04', 'Поиск', 'Почему сайт не растёт в Яндексе: находим и исправляем сами.', ['seo-audit', 'seo']],
