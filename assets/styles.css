@@ -1303,3 +1303,6 @@ html[data-theme="light"] {
 }
 /* 10.12: кнопка «Обсудить идею» на /about/ — текст был чёрный на чёрном */
 html[data-theme="light"] .about-me .me-end .btn-acc { color: #fff; }
+/* 10.12: картинка услуги — в конце текста, по ширине текста, как обычное фото */
+.prose .svc-fig { margin: 36px 0 8px; }
+.prose .svc-fig img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
