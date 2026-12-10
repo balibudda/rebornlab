@@ -180,7 +180,7 @@ ${body}
     <div><h4>Студия</h4><a href="/cases/">Кейсы</a><a href="/services/">Услуги</a><a href="/about/">О студии</a><a href="/journal/">Журнал</a><a href="/contact/">Контакты</a><a href="/karta-sajta/">Карта сайта</a></div>
     <div><h4>Услуги</h4><a href="/services/bitrix/">Сайты на 1С-Битрикс</a><a href="/services/wordpress/">Сайты на WordPress</a><a href="/services/tilda-migration/">Перенос с Тильды</a><a href="/services/site-migration/">Перенос на другой хостинг</a><a href="/services/support/">Техподдержка сайтов</a><a href="/vosstanovlenie-sajta/">Восстановление сайтов</a><a href="/servery/">Серверы и защита</a><a href="/services/" style="color:var(--acc)">Все услуги →</a></div>
     <div><h4>Инструменты</h4><a href="/monitoring-saitov/">Проверка сайта</a><a href="/hosting/">Мониторинг хостингов</a><a href="/beget/">Статус Beget</a><a href="https://t.me/rebornlab_bot" target="_blank" rel="noopener">Бот мониторинга</a></div>
-    <div><h4>Связь</h4><a href="https://t.me/${SITE.telegram}" rel="noopener" target="_blank">Telegram @${SITE.telegram}</a><a href="mailto:${SITE.pdEmail}">${SITE.pdEmail}</a><a href="/rss.xml">RSS журнала</a></div>
+    <div><h4>Связь</h4><a href="https://t.me/${SITE.telegram}" rel="noopener" target="_blank">Telegram @${SITE.telegram}</a><a href="https://wa.me/${SITE.whatsapp}" rel="noopener" target="_blank" data-goal="whatsapp">WhatsApp +7 968 030-67-79</a><a href="mailto:${SITE.pdEmail}">${SITE.pdEmail}</a><a href="/rss.xml">RSS журнала</a></div>
   </div>
   <div class="ftr2-b"><span>© ${new Date().getFullYear()} REBORN LAB</span><span class="ftr-legal"><a href="/privacy/">Политика конфиденциальности</a><a href="/consent/">Согласие на обработку данных</a><a href="/beget/pravila/">Правила мониторинга</a>${HAS_SELLER ? '<a href="/oferta/">Оферта</a>' : ''}</span></div>
 </div></div><div class="wrap ftr-sh" data-pageshare><b>Поделиться страницей</b><a class="btn-sh" data-sh="tg" target="_blank" rel="noopener">Telegram</a><a class="btn-sh" data-sh="vk" target="_blank" rel="noopener">ВКонтакте</a><a class="btn-sh" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn-sh" data-sh="ok" target="_blank" rel="noopener">Одноклассники</a><button type="button" class="btn-sh" data-sh="copy">Скопировать ссылку</button></div></footer>
@@ -190,7 +190,7 @@ ${body}
 </html>`
 }
 
-const ORG = { '@context': 'https://schema.org', '@type': 'Organization', name: 'REBORN LAB', url: SITE.url, logo: SITE.url + '/assets/logo.png', description: SITE.tagline, sameAs: [`https://t.me/${SITE.telegram}`] }
+const ORG = { '@context': 'https://schema.org', '@type': 'Organization', name: 'REBORN LAB', url: SITE.url, logo: SITE.url + '/assets/logo.png', description: SITE.tagline, sameAs: [`https://t.me/${SITE.telegram}`], telephone: '+79680306779' }
 const crumbsLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + u })) })
 const crumbs = (items) => `<div class="crumbs">${items.map(([n, u], i) => i < items.length - 1 ? `<a href="${u}">${esc(n)}</a> / ` : esc(n)).join('')}</div>`
 
@@ -377,7 +377,7 @@ ${POSTS.length ? `<section class="px-sec" style="padding-top:0"><div class="px-w
 
 <section class="px-sec" id="contact" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
   <div class="side"><div><div class="px-k">Новый проект</div><h2>Расскажите о задаче: <em>предложим решение</em></h2></div><p>Ответим лично в течение дня. Сначала разберёмся в задаче, потом назовём сроки и стоимость. Демо: до основного договора.</p>
-    <div class="px-contact"><a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Telegram <span>@${SITE.telegram}</span></a><a href="mailto:${SITE.pdEmail}" data-goal="mail">Почта <span>${SITE.pdEmail}</span></a></div></div>
+    <div class="px-contact"><a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Telegram <span>@${SITE.telegram}</span></a><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" data-goal="whatsapp">WhatsApp <span>+7 968 030-67-79</span></a><a href="mailto:${SITE.pdEmail}" data-goal="mail">Почта <span>${SITE.pdEmail}</span></a></div></div>
   <div>${leadForm('f-final', 'Обсудить проект', true)}</div>
 </div></div></section>`,
 })
@@ -674,7 +674,7 @@ write('contact/index.html', shell({
   jsonLd: [crumbsLd([['Главная', '/'], ['Контакты', '/contact/']])],
   body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Контакты', '']])}<h1>Что хотите <span style="color:var(--acc)">сделать?</span></h1><p class="sub">Выберите направление и расскажите подробнее. Не нужно ТЗ: достаточно описать задачу своими словами.</p></div>
   <div class="wrap"><div class="contact-grid" style="margin-top:0"><div class="ask-box" style="position:static">${leadForm('f-contact')}</div>
-  <div class="contact-side"><div><div class="kicker">Напрямую</div><p style="font-size:22px;margin:8px 0 0"><a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Telegram @${SITE.telegram}</a></p></div><p>Отвечаем лично. Сначала разбираемся в задаче, потом предлагаем решение, срок и стоимость.</p></div></div></div>
+  <div class="contact-side"><div><div class="kicker">Напрямую</div><p style="font-size:22px;margin:8px 0 0"><a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Telegram @${SITE.telegram}</a></p><p style="font-size:22px;margin:8px 0 0"><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" data-goal="whatsapp">WhatsApp +7 968 030-67-79</a></p></div><p>Отвечаем лично. Сначала разбираемся в задаче, потом предлагаем решение, срок и стоимость.</p></div></div></div>
   <div style="height:80px"></div>`,
 }))
 
