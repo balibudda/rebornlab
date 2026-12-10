@@ -266,7 +266,7 @@ function caseCard(c, cls = '') {
   ${nums.length ? `<div class="cc-n">${nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
   <div class="cc-f"><span>Смотреть кейс <span class="arrow">→</span></span><span class="d">${esc(c.domain)}</span></div></div></a>`
 }
-const revCard = (r) => { const c = CASES.find((x) => x.slug === r.case); return `<figure class="rvw rv"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${r.photo ? `<img src="/assets/cases/reviews/${r.photo}" alt="" width="48" height="48" loading="lazy">` : ''}<span><b>${esc(r.who)}</b>${esc(r.role || '')}${c ? ` · <a href="/cases/${c.slug}/">${esc(c.domain)}</a>` : ''}</span></figcaption></figure>` }   // 28.11: отзывы
+const revCard = (r) => { const c = CASES.find((x) => x.slug === r.case); return `<figure class="rvw rv${r.scan ? ' has-scan' : ''}">${r.scan ? `<a class="rvw-scan" href="/assets/cases/review-${r.scan}.jpg" target="_blank" rel="noopener" title="Открыть письмо целиком"><img src="/assets/cases/review-${r.scan}-s.jpg" alt="Письмо-отзыв на бланке ${esc(r.role || '')} с подписью и печатью" width="360" height="${Math.round(360 * r.scanH / r.scanW)}" loading="lazy"><span>Открыть письмо</span></a>` : ''}<div class="rvw-b"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${r.photo ? `<img src="/assets/cases/reviews/${r.photo}" alt="" width="48" height="48" loading="lazy">` : ''}<span><b>${esc(r.who)}</b>${esc(r.role || '')}${c ? ` · <a href="/cases/${c.slug}/">${esc(c.domain)}</a>` : ''}${r.date ? `<br>${r.scan ? 'письмо на бланке компании с подписью и печатью, ' : ''}${esc(r.date)}` : ''}</span></figcaption></div></figure>` }   // 28.11: отзывы
 const REV_BLOCK = (list) => list.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-hd rv"><div><div class="px-k">Отзывы клиентов</div><h2 class="px-h">Что говорят <em>те, кому мы помогли</em></h2></div><p>Настоящие слова клиентов: со ссылками на их сайты.</p></div><div class="rvws">${list.map(revCard).join('')}</div></div></section>` : ''
 const LIVE = CASES.filter((c) => c.type !== 'concept' && !c.demo && !c.own)  // own — свой проект Ника, не клиент
 const FEAT = CASES.filter((c) => c.featured).sort((a, b) => a.featured - b.featured)
@@ -396,6 +396,7 @@ write('cases/index.html', shell({
   <div class="cs-flt" role="group" aria-label="Фильтр кейсов">${[['', 'Все'], ['build', 'Разработка'], ['concept', 'Концепты']].map(([t, n], i) => `<button type="button" data-f="${t}" aria-pressed="${i ? 'false' : 'true'}">${n}<sup>${cnt(t)}</sup></button>`).join('')}</div>
 </div></section>
 <section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-cases" data-cases>${CASES.map((c, i) => caseCard(c, i === 0 ? 'big' : i < 7 ? '' : 'third')).join('\n')}</div></div></section>
+${REV_BLOCK(REVIEWS)}
 <section class="px-sec" id="contact" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
   <div class="side"><div><div class="px-k">Ваш проект: следующий</div><h2>Обсудим, каким <em>может стать</em> ваш сайт</h2></div><p>Покажем демо на вашем контенте до основного договора: решите, когда увидите результат.</p></div>
   <div>${leadForm('f-cases', 'Обсудить проект', true)}</div>

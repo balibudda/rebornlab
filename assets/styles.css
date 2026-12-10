@@ -1306,3 +1306,11 @@ html[data-theme="light"] .about-me .me-end .btn-acc { color: #fff; }
 /* 10.12: картинка услуги — в конце текста, по ширине текста, как обычное фото */
 .prose .svc-fig { margin: 36px 0 8px; }
 .prose .svc-fig img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+/* 10.12: отзыв со сканом письма (funlight) */
+.rvw-b { display: flex; flex-direction: column; gap: 22px; flex: 1; }
+.rvw.has-scan { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.rvw-scan { display: block; position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 12px 30px -18px rgba(15,17,19,.35); text-decoration: none; }
+.rvw-scan img { display: block; width: 100%; height: auto; background: #fff; }
+.rvw-scan span { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(15,17,19,.82); color: #fff; font-size: 13px; font-weight: 600; }
+.rvw.has-scan blockquote { font-size: 19px; }
+@media (max-width: 700px) { .rvw.has-scan { grid-template-columns: 1fr; } .rvw-scan { max-width: 320px; } }
