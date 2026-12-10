@@ -1286,3 +1286,13 @@ html[data-theme="light"] .px-ink li span { color: var(--muted); font-size: 15px;
 html[data-theme="light"] .px-step.hl { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
 html[data-theme="light"] .px-step.hl p, html[data-theme="light"] .px-step.hl b::before { color: var(--muted); }
 html[data-theme="light"] .px-step.hl b::after { color: var(--acc-ink); }
+/* 10.12 (Ник: «зелёные линии пестрят — в более мягкий цвет»): кислотный лайм → спокойный шалфей.
+   Маркер под курсивом, плашка «2–3 часа», значок, точки у подписей, выделение текста. */
+html[data-theme="light"] { --lime: #e2ead3; --sage-dot: #9aae7f; }
+html[data-theme="light"] h1 em, html[data-theme="light"] h2 em, html[data-theme="light"] .px-h em,
+html[data-theme="light"] .px-ink h2 em { background: linear-gradient(transparent 70%, #e2ead3 70%, #e2ead3 92%, transparent 92%) !important; }
+html[data-theme="light"] .px-fast-i { background: #e2ead3; box-shadow: none; }
+html[data-theme="light"] .px-fast b { background: #e2ead3; }
+html[data-theme="light"] .px-k::before, html[data-theme="light"] .hdr-cta.hdr-go i { background: var(--sage-dot); box-shadow: 0 0 0 3px rgba(154,174,127,.18); }
+html[data-theme="light"] .bbar a[aria-current] { background: #e2ead3; }
+html[data-theme="light"] .px-step.hl b::after { color: var(--sage-dot); }
