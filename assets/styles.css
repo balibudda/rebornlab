@@ -1236,3 +1236,53 @@ html[data-theme="light"] .rlc-btn.rlc-g .rlc-face { box-shadow: inset 0 0 18px r
 @media (max-width: 600px) { .prose .howto { padding: 20px 16px 6px; } .prose .howto-step { grid-template-columns: minmax(0, 1fr); gap: 8px; } .prose a.howto-btn { font-size: 15px; } }
 .prose .howto-step > div { min-width: 0; }
 .sba-hero > img[src*="/assets/services/"] { grid-column: 1 / -1; }
+
+/* =====================================================================
+   10.12.2026 ЧИСТЫЙ СВЕТЛЫЙ (Ник: «пестрит», «ближе к белому», «текст читать тяжело — сливается»)
+   Только светлая тема. Белый фон вместо бежевого, 2 нейтральных серых вместо 4 оттенков,
+   основной текст темнее и крупнее, без чёрного блока и цветных свечений, метки — спокойные.
+   Заголовки (Onest + Cormorant, лаймовый маркер) не трогаем — Нику нравятся.
+   ===================================================================== */
+html[data-theme="light"] {
+  --bg: #ffffff; --bg-2: #f5f6f7; --card: #ffffff; --card-2: #f7f8f9; --paper: #ffffff;
+  --line: rgba(15, 17, 19, .10); --line-2: rgba(15, 17, 19, .17);
+  --text: #0f1113; --text-2: #262a30; --text-3: #1d2025;
+  --muted: #3c4149; --dim: #5d626b;
+  --hdr-bg: rgba(255, 255, 255, .92); --veil: 255, 255, 255;
+  --shadow: 0 1px 2px rgba(15,17,19,.04), 0 12px 32px -20px rgba(15,17,19,.18);
+}
+/* без цветных свечений на фоне */
+html[data-theme="light"] .px-hero::before, html[data-theme="light"] .px-ink::after { display: none; }
+/* основной текст: крупнее и с воздухом */
+html[data-theme="light"] .px-hero .lead { color: var(--text-2); }
+html[data-theme="light"] .px-hd p { color: var(--text-2); font-size: 18px; line-height: 1.6; }
+html[data-theme="light"] .cc p, html[data-theme="light"] .px-dir p, html[data-theme="light"] .lb p,
+html[data-theme="light"] .svh-h p, html[data-theme="light"] .cs-tech-h p { font-size: 16.5px; line-height: 1.62; color: var(--muted); }
+html[data-theme="light"] .px-step p { font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+html[data-theme="light"] .px-proof span, html[data-theme="light"] .cs-nums span { font-size: 15px; color: var(--muted); }
+html[data-theme="light"] .px-dir ul { font-size: 15px; }
+html[data-theme="light"] .svh-i i { font-size: 14.5px; }
+/* мелкие подписи — читаемые */
+html[data-theme="light"] .px-k, html[data-theme="light"] .cs-g h2 { font-size: 13px; letter-spacing: .1em; color: var(--dim); }
+html[data-theme="light"] .px-trust { font-size: 14.5px; }
+html[data-theme="light"] .cc-m, html[data-theme="light"] .cc-f .d, html[data-theme="light"] .cc-n div span { font-size: 13.5px; }
+html[data-theme="light"] .cs-ba figcaption, html[data-theme="light"] .cs-ba-n { font-size: 15px; color: var(--muted); }
+/* метки кейсов — без цветных заливок */
+html[data-theme="light"] .cc-t, html[data-theme="light"] .cc-t.rescue, html[data-theme="light"] .cc-t.optimize, html[data-theme="light"] .cc-t.rd {
+  background: var(--bg-2); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 11.5px; }
+/* карточки — белые с тонкой рамкой вместо теней на бежевом */
+html[data-theme="light"] .card, html[data-theme="light"] .proj, html[data-theme="light"] .news-card { box-shadow: 0 0 0 1px var(--line); }
+/* чёрный блок «гарантии» → светлый */
+html[data-theme="light"] .px-ink { background: var(--bg-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="light"] .px-ink .px-k { color: var(--dim); }
+html[data-theme="light"] .px-ink h2 { color: var(--text); }
+html[data-theme="light"] .px-ink h2 em { color: var(--text) !important; background: linear-gradient(transparent 68%, rgba(198,242,78,.75) 68%, rgba(198,242,78,.75) 92%, transparent 92%) !important; }
+html[data-theme="light"] .px-ink p { color: var(--text-2); }
+html[data-theme="light"] .px-ink li { border-top-color: var(--line); }
+html[data-theme="light"] .px-ink li::before { color: var(--acc-ink); }
+html[data-theme="light"] .px-ink li b { color: var(--text); }
+html[data-theme="light"] .px-ink li span { color: var(--muted); font-size: 15px; }
+/* выделенный шаг — не чёрная плашка, а светлая карточка с тёмной рамкой */
+html[data-theme="light"] .px-step.hl { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
+html[data-theme="light"] .px-step.hl p, html[data-theme="light"] .px-step.hl b::before { color: var(--muted); }
+html[data-theme="light"] .px-step.hl b::after { color: var(--acc-ink); }
