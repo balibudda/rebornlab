@@ -256,7 +256,7 @@ const caseSvc = (c) => { const t = [c.stack.join(' '), (c.tech || []).join(' '),
   return r.slice(0, 5) }
 const caseImg = (c) => `/assets/cases/${c.img}.jpg`
 const hasFile = (f) => existsSync(path.join(ROOT, 'src/assets/cases', f))
-const longOk = (c) => hasFile(`${c.img}-long.jpg`) && readFileSync(path.join(ROOT, 'src/assets/cases', `${c.img}-long.jpg`)).length > 80000   // короткие файлы = пустой низ страницы (анимации не успели)
+// 10.12: longOk (длинный снимок кейса) убран вместе с блоком
 const bframe = (c, lazy = true) => `<div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.domain)}</span></div><img src="${caseImg(c)}" alt="${esc(c.name)}: ${esc(c.industry)}" width="1440" height="900"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
 const typeTag = (c) => `<span class="cc-t ${c.type}">${CASE_TYPES[c.type]}</span>${c.redesign ? '<span class="cc-t rd">Редизайн</span>' : ''}`
 function caseCard(c, cls = '') {
@@ -427,7 +427,7 @@ ${(c.figs || []).filter((g) => hasFile(`${g.img}.jpg`)).map((g) => `<figure clas
 </div></section>
 ${c.tech?.length ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="cs-tech rv"><div class="cs-tech-h"><div class="px-k">Под капотом</div><h2>Что сделали <em>технически</em></h2>${caseSvc(c).length ? `<p>Подробнее об услугах: ${caseSvc(c).map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>` : ''}</div><ul>${c.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div></section>` : ''}
 ${REV_BLOCK(REVIEWS.filter((r) => r.case === c.slug))}
-${longOk(c) ? `<section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="bf cs-long rv"><img src="/assets/cases/${c.img}-long.jpg" alt="${esc(c.name)}: страница целиком" width="720" height="1800" loading="lazy"></div><p class="cs-long-n">Наведите на снимок: страница прокрутится</p></div></section>` : ''}
+${''/* 10.12 Ник: длинный снимок «Наведите на снимок: страница прокрутится» убран из всех кейсов — плохое качество, бесполезен */}
 <section class="px-sec" style="padding-top:0"><div class="px-wrap"><div class="px-final rv">
   <div class="side"><div><div class="px-k">Похожая задача?</div><h2>Сделаем так же: <em>для вас</em></h2></div><p>Опишите задачу: ответим лично в течение дня и покажем демо до основного договора.</p></div>
   <div>${leadForm('f-case', 'Обсудить проект', true)}</div>
