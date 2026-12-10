@@ -1316,3 +1316,4 @@ html[data-theme="light"] .about-me .me-end .btn-acc { color: #fff; }
 @media (max-width: 700px) { .rvw.has-scan { grid-template-columns: 1fr; } .rvw-scan { max-width: 320px; } }
 .rvw.has-scan.wide { grid-template-columns: 1fr; }
 .rvw.has-scan.wide .rvw-scan { max-width: 720px; }
+.rvws:has(.rvw.has-scan) { grid-template-columns: 1fr; }   /* отзывы со сканом — по одному в ряд */
