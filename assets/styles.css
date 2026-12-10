@@ -1301,3 +1301,5 @@ html[data-theme="light"] {
   --bg: #f3f4f5; --bg-2: #eaecee; --card: #fafafb; --card-2: #f6f7f8; --paper: #f3f4f5;
   --hdr-bg: rgba(243, 244, 245, .92); --veil: 243, 244, 245;
 }
+/* 10.12: кнопка «Обсудить идею» на /about/ — текст был чёрный на чёрном */
+html[data-theme="light"] .about-me .me-end .btn-acc { color: #fff; }
