@@ -721,7 +721,7 @@ write('contact/index.html', shell({
 const LEGAL_DATE = '10.12.2026'   // 09.12 (Ник): форм заявки нет, сервер не в РЕГ.РУ, без ЮKassa и Яндекс Почты
 const OPERATOR = SITE.operator
   ? `${SITE.operator}${SITE.operatorInn ? ', ИНН ' + SITE.operatorInn : ''}${SITE.operatorOgrn ? ', ОГРНИП ' + SITE.operatorOgrn : ''}${SITE.operatorAddress ? ', адрес: ' + SITE.operatorAddress : ''}`
-  : 'владелец сайта rebornlab.ru (REBORN LAB)'
+  : 'Чечельницкий Н. Н. (владелец сайта rebornlab.ru)'   // 11.12.2026 Ник: «просто оператор — Чечельницкий Н.Н., без ОГРН и ИП»
 const PD_CONTACT = `Telegram <a href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener">@${SITE.telegram}</a> или почта <a href="mailto:${SITE.pdEmail}">${SITE.pdEmail}</a>`
 const legalCss = '<style>.legal h2{font-size:22px;margin:30px 0 10px}.legal li{margin:6px 0}.legal table{border-collapse:collapse;width:100%;font-size:15px}.legal td,.legal th{border:1px solid var(--line-2);padding:8px 10px;vertical-align:top;text-align:left}</style>'
 write('privacy/index.html', shell({
