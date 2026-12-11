@@ -546,7 +546,7 @@ for (const s of SERVICES) {
   const related = (x.related || []).map((k) => SERVICES.find((z) => z.slug === k)).filter(Boolean)
   const ctaTop = s.slug === 'site-fix' ? '<a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>'
     : s.slug === 'redesign' ? '<a class="btn btn-acc" href="#task" data-goal="cta_service_demo">Заказать демо редизайна <span class="arrow">→</span></a>'
-    : s.slug === 'site-restore' ? '<a class="btn btn-acc" href="/vosstanovlenie-sajta/" data-goal="cta_restore_tarify">Тарифы и сроки · демо за 2–3 часа <span class="arrow">→</span></a> <a class="btn" href="#task" data-goal="cta_service">Обсудить задачу</a>'
+    : s.slug === 'site-restore' ? '<a class="btn btn-acc" href="/vosstanovlenie-sajta/" data-goal="cta_restore_tarify">Восстановление любых сайтов · демо за 2–3 часа <span class="arrow">→</span></a> <a class="btn" href="#task" data-goal="cta_service">Обсудить задачу</a>'
     : '<a class="btn btn-acc" href="#task" data-goal="cta_service">Обсудить задачу <span class="arrow">→</span></a>'
   write(`services/${s.slug}/index.html`, shell({
     title: x.title ? `${x.title} | REBORN LAB` : `${s.seoTitle} — REBORN LAB`,
@@ -652,6 +652,52 @@ write('about/index.html', shell({   // 11.11.2026 ночь: v3 — знаком�
   <div class="me-end"><h2>Есть задача: напишите</h2><p>Расскажите, что с сайтом и какой результат нужен. Ответим, что можно сделать, за какой срок и сколько это будет стоить.</p><a class="btn btn-acc" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram</a> <a class="btn btn-ghost" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" data-goal="whatsapp">WhatsApp</a></div>
   </div></div>`,
 }))
+// 11.12.2026 (Ник: «переделать полностью, убрать Бегет, общей без тарифов. Восстанавливаем любые сайты!»): страница собирается здесь, ручной файл больше не используется
+{
+  const RESC = CASES.filter((c) => c.type === 'rescue')
+  const FAQ_R = [
+    ['Можно ли восстановить сайт, если нет никакой копии?', 'Чаще всего да. Страницы, тексты и картинки берём из веб-архива, кэша поисковиков и ваших материалов и собираем сайт заново с теми же адресами. Не вернутся только админка, база заказов и личные кабинеты: их нет ни в одном архиве.'],
+    ['С какими CMS вы работаете?', 'С любыми: WordPress, 1С-Битрикс, Joomla, MODX, OpenCart, Drupal, Tilda, InSales и самописные сайты. Если есть копия, возвращаем сайт на родном движке (для 1С-Битрикс нужна ваша лицензия). Если копии нет, собираем по архиву независимо от того, на чём он был.'],
+    ['Можно ли восстановить интернет-магазин?', 'Витрину, каталог, описания и картинки собираем по архиву. Заказы, покупателей и админку можно вернуть только из резервной копии. Если её нет, делаем новый магазин с админкой, корзиной и оплатой и переносим в него каталог.'],
+    ['Сохранятся ли позиции в Яндексе и Google?', 'Гарантировать позиции не может никто. Мы сохраняем прежние адреса страниц, заголовки и тексты: так поисковик видит тот же сайт, и риск потерять трафик минимальный.'],
+    ['Где будет работать сайт после восстановления?', 'На вашем хостинге: доступы, файлы и домен остаются у вас. Если хостинга нет, поможем выбрать и всё перенесём: файлы, базу, домен, почту, сертификат.'],
+    ['Сколько это стоит и сколько ждать?', 'Зависит от объёма и от того, что сохранилось. Сначала бесплатно смотрим сайт, потом называем цену и срок письменно. Небольшие сайты обычно работают в тот же день, демо готово за 2–3 часа.'],
+    ['Что если сайт взломали?', 'Убираем вредоносный код, закрываем дыру, через которую зашли, обновляем движок и плагины, меняем пароли. Если чистить уже нечего, восстанавливаем из копии или собираем заново.'],
+  ]
+  write('vosstanovlenie-sajta/index.html', shell({
+    title: 'Восстановление сайта после сбоя хостинга, взлома или удаления — REBORN LAB',
+    description: 'Восстанавливаем любые сайты: из копии, клона, кэша или веб-архива. WordPress, 1С-Битрикс, Joomla, MODX, OpenCart, Tilda и самописные. Те же адреса страниц, демо за 2–3 часа, цену называем до начала работ.',
+    canonical: '/vosstanovlenie-sajta/', current: '/vosstanovlenie-sajta/',
+    jsonLd: [crumbsLd([['Главная', '/'], ['Восстановление сайта', '/vosstanovlenie-sajta/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ_R.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+    body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Восстановление сайта', '']])}<h1>Восстанавливаем <em>любые сайты</em></h1><p class="sub">Хостинг закрылся, сервер удалили, сайт взломали или подрядчик пропал вместе с доступами. Не начинайте с нуля: вернём страницы, тексты, картинки и прежние адреса. Сначала бесплатно посмотрим, что сохранилось, и честно скажем, что получится.</p>
+  <div class="form-row" style="margin-top:22px"><a class="btn btn-acc" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Прислать адрес сайта <span class="arrow">→</span></a><a class="btn btn-ghost" href="/monitoring-saitov/">Проверить, открывается ли сайт</a></div></div>
+  <div class="px-wrap" style="margin:10px auto 50px"><div class="px-proof rv"><div><b>${RESC.length}</b><span>восстановленных сайтов в <a href="/cases/">кейсах</a></span></div><div><b>2–3 ч</b><span>демо на временном адресе</span></div><div><b>любая</b><span>CMS или самописный сайт</span></div></div></div>
+  <div class="wrap"><div class="prose about-me">
+  <h2>Когда к нам приходят</h2>
+  <ul><li>Хостинг закрылся, удалил сервер или аккаунт вместе с сайтом.</li><li>Сайт взломали: вирусы, редиректы, чужая реклама, блокировка в поиске.</li><li>Подрядчик пропал, доступов нет, а сайт перестал открываться.</li><li>Забыли продлить хостинг или домен, и всё удалили.</li><li>Сайт сломался после обновления движка, PHP или плагинов.</li><li>Копий нет совсем, и кажется, что остаётся делать сайт заново.</li></ul>
+  <h2>Откуда возвращаем</h2>
+  <ul><li><strong>Резервная копия</strong> файлов и базы: от хостинга, подрядчика или ваша. Сайт возвращается целиком, с админкой, товарами и пользователями.</li>
+  <li><strong>Клон или кэш страниц</strong>, если сайт ещё частично открывается или остался на старом сервере.</li>
+  <li><strong>Веб-архив и кэш поисковиков</strong>: страницы, тексты и картинки, даже когда копий нет ни у кого.</li>
+  <li><strong>Ваши материалы</strong>: прайсы, выгрузки товаров, фото, тексты из документов и соцсетей.</li></ul>
+  <h2>Что получится в итоге</h2>
+  <h3>Есть копия: возвращаем ваш движок</h3>
+  <p>Разворачиваем сайт на родной CMS, WordPress, 1С-Битрикс, Joomla, MODX, OpenCart и других, с админкой, заказами и пользователями. Обновляем движок и PHP, если старые версии уже не работают.</p>
+  <h3>Копии нет: собираем сайт по архиву</h3>
+  <p>Те же страницы, тексты, адреса и внешний вид. Родную админку без копии вернуть нельзя, её нет в архиве, поэтому сайт собираем на лёгком движке или подключаем новую админку.</p>
+  <h3>Нужна админка или магазин: делаем новый</h3>
+  <p>Сайт или интернет-магазин с админкой, корзиной, оплатой и доставкой. Переносим содержимое и каталог, сохраняем адреса страниц. Можно сразу обновить дизайн.</p>
+  <h2>Что делаем вместе с восстановлением</h2>
+  <ul><li>Подключаем домен и https, помогаем с почтой домена.</li><li>Настраиваем формы заявок так, чтобы письма не попадали в спам.</li><li>Возвращаем счётчики Метрики и подтверждение Вебмастера.</li><li>Ставим ночные копии и мониторинг: о следующем сбое узнаете раньше клиентов.</li><li>Помогаем с политикой обработки персональных данных и формами согласия.</li></ul>
+  <h2>Как работаем</h2>
+  <ol><li>Вы присылаете адрес сайта и что случилось. Бесплатно смотрим, что сохранилось.</li><li>Предлагаем вариант, называем цену и срок письменно, до начала работ.</li><li>Собираем сайт и показываем на временном адресе: вы проверяете и принимаете.</li><li>Переключаем домен, проверяем все адреса страниц и формы.</li></ol>
+  </div></div>
+  ${RESC.length ? `<section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-k" style="margin-bottom:22px">Восстановленные сайты</div><div class="px-cases">${RESC.map((c) => caseCard(c)).join('\n')}</div><p style="margin-top:18px"><a href="/cases/">Все кейсы →</a></p></div></section>` : ''}
+  <div class="wrap"><div class="prose about-me"><h2>Напишите адрес сайта</h2>${leadForm('f-restore')}
+  ${faqHtml(FAQ_R)}</div></div>
+  <div style="height:60px"></div>`,
+  }))
+}
 write('contact/index.html', shell({
   title: 'Обсудить проект — REBORN LAB',
   description: 'Опишите задачу или идею обычными словами: ответим лично и предложим решение. Telegram @Reborn_Lab.',
@@ -786,7 +832,7 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1]
       if (!n) { const tt = ((f.match(/<title>([^<]+)<\/title>/) || [])[1] || h).replace(/\s*[|—]\s*REBORN LAB.*$/, '').trim(); const dd = (f.match(/name="description" content="([^"]+)"/) || [])[1] || ''; return { t: tt, u: `/hosting/${h}/`, d: dd, k: 'Рейтинг' } }   // 05.12: рейтинги — своё название, а не «Мониторинг reyting-2027»
       return { t: 'Мониторинг ' + n, u: `/hosting/${h}/`, d: `Работает ли ${n} сейчас: панель, DNS, сайты клиентов — проверка из России и из-за рубежа`, k: 'Хостинги' } }),
-    { t: 'Восстановление сайта: тарифы и сроки', u: '/vosstanovlenie-sajta/', d: 'Вернём сайт после сбоя хостинга · демо за 2–3 часа', k: 'Услуги' },
+    { t: 'Восстановление любых сайтов', u: '/vosstanovlenie-sajta/', d: 'Из копии, кэша или веб-архива · демо за 2–3 часа', k: 'Услуги' },
     { t: 'Все услуги', u: '/services/', d: 'Битрикс, WordPress, перенос, серверы, поддержка, SEO', k: 'Услуги' },
     ...SVC_NEW.map((p) => ({ t: p.crumb || p.title, u: `/services/${p.slug}/`, d: p.description, k: 'Услуги' })),
     { t: 'Карта сайта', u: '/karta-sajta/', d: 'Все страницы сайта списком', k: 'Страница' },
@@ -839,7 +885,7 @@ write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите зад�
 {
   const home = readFileSync(path.join(OUT, 'index.html'), 'utf8')
   const foot = home.match(/<footer class="ftr">[\s\S]*?<\/footer>/)[0]
-  for (const f of ['beget/index.html', 'beget/server/index.html', 'beget/vosstanovit/index.html', 'beget/voprosy/index.html', 'beget/pravila/index.html', 'vosstanovlenie-sajta/index.html', 'servery/index.html', 'monitoring-saitov/index.html', 'hosting/index.html', ...HOSTING_PAGES.map((h) => `hosting/${h}/index.html`)]) {
+  for (const f of ['beget/index.html', 'beget/server/index.html', 'beget/vosstanovit/index.html', 'beget/voprosy/index.html', 'beget/pravila/index.html', 'servery/index.html', 'monitoring-saitov/index.html', 'hosting/index.html', ...HOSTING_PAGES.map((h) => `hosting/${h}/index.html`)]) {
     const fp = path.join(OUT, f)
     if (!existsSync(fp)) continue
     const news = POSTS.filter((x) => x.slug.startsWith('beget')).map((x) => `<a class="news-card" href="/journal/${x.slug}/">${x.image ? `<img src="${x.image}" alt="" loading="lazy" width="1200" height="630">` : ''}<span class="news-dt">${ruDT(x)}</span><b>${esc(x.title)}</b><span class="news-d">${esc(x.description)}</span></a>`).join('')
