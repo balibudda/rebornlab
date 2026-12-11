@@ -354,6 +354,7 @@ var RLS = (function () {
 // 05.12.2026 (Ник): «голова из будущего» вместо иконки чата — живая, без three.js (2D canvas, ~1 200 точек).
 // С 05.12 вечера — у всех (Ник: «делай на боевой версии»). ?golos=0 — выключить в этой вкладке.
 var RL_GOLOS = (function () {
+  return null;   // 11.12.2026 (Ник): чат «Николя Аи» удалён с сайта (152-ФЗ: переписка не должна попадать на зарубежный сервер)
   try { var q = location.search.match(/[?&]golos=([01])/); if (q) sessionStorage.setItem('rl_golos', q[1]); if (sessionStorage.getItem('rl_golos') === '0') return null; } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ell(px, py, pz, cx, cy, cz, rx, ry, rz) { var x = (px - cx) / rx, y = (py - cy) / ry, z = (pz - cz) / rz, k0 = Math.sqrt(x * x + y * y + z * z), k1 = Math.sqrt(x * x / (rx * rx) + y * y / (ry * ry) + z * z / (rz * rz)); return k1 === 0 ? -1 : k0 * (k0 - 1) / k1; }
@@ -440,7 +441,8 @@ var RL_GOLOS = (function () {
 // 10.11.2026: ИИ-консультант (окошко на всех страницах). Сервер — api.rebornlab.ru/chat (id, служба rl-chat).
 // Включается переключателем CHAT_ON ниже (на всех страницах) или тестовой ссылкой ?chat=1.
 (function () {
-  var CHAT_ON = true;   // 10.11 включено (ChatGPT gpt-5-mini, Claude — когда пополним). Было: включить, когда на id заработает ключ (/etc/rl-chat.env); до этого — только ?chat=1
+  return;   // 11.12.2026 (Ник): чат удалён
+  var CHAT_ON = false;   // 10.11 включено (ChatGPT gpt-5-mini, Claude — когда пополним). Было: включить, когда на id заработает ключ (/etc/rl-chat.env); до этого — только ?chat=1
   var on = CHAT_ON || /[?&]chat=1/.test(location.search);
   if (!on) return;
   var API = '/api/chat', LEAD = '/api/lead';

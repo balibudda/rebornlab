@@ -213,9 +213,8 @@ function leadForm(id, label = 'Обсудить проект', biz = false) {   
       <a class="btn btn-acc" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram <span class="arrow">→</span></a>
       <a class="btn btn-ghost" href="mailto:${SITE.pdEmail}" data-goal="email">${SITE.pdEmail}</a>
       ${wa}
-      <button type="button" class="btn btn-ghost" data-open-chat data-goal="ai_chat">Спросить Николя Аи</button>
     </div>
-    <p class="hint">${biz ? 'Ответим лично и письменно в течение дня: вопросы по задаче, план и следующий шаг.' : 'Отвечаю лично и письменно. Николя Аи — ИИ-помощник на сайте: ответит сразу и передаст ваш вопрос мне.'}</p>
+    <p class="hint">${biz ? 'Ответим лично и письменно в течение дня: вопросы по задаче, план и следующий шаг.' : 'Отвечаю лично и письменно.'}</p>
   </div>`
 }
 
@@ -597,7 +596,7 @@ for (const p of POSTS) {
     jsonLd: [crumbsLd([['Главная', '/'], ['Журнал', '/journal/'], [p.title, `/journal/${p.slug}/`]]),
       { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: isoDT(p), dateModified: p.updated || isoDT(p), inLanguage: 'ru', author: AUTHOR, publisher: { '@type': 'Organization', name: 'REBORN LAB', logo: { '@type': 'ImageObject', url: SITE.url + '/assets/logo.png' } }, mainEntityOfPage: SITE.url + `/journal/${p.slug}/`, image: SITE.url + (p.image || '/assets/og.jpg'), articleSection: JOURNAL_CATEGORIES[p.category] || p.category, wordCount: p.words },
       ...(p.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/```[\s\S]*?```/g, ' ').replace(/[*`>#|]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim() } })) }] : [])],
-    body: `<article><div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/'], [p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(JOURNAL_CATEGORIES[p.category] || p.category)} · ${ruDT(p)} · ${Math.max(1, Math.round(p.words / 180))} мин</div><h1 style="max-width:20ch">${p.h1 ? esc(p.h1).replace(/\*([^*]+)\*/g, '<span style="color:var(--acc)">$1</span>') : esc(p.title)}</h1><p class="sub">${esc(p.description)}</p><p style="margin:12px 0 0;font-size:14px;color:var(--muted,#667)">Автор: <a href="/about/" rel="author">Николай Чечельницкий</a>, основатель REBORN LAB${p.updated ? ` · обновлено ${String(p.updated).slice(0,10).split('-').reverse().join('.')}` : ''}<br>Текст подготовлен с <a href="/nikolya-ai/">Николя Аи</a>, нашим ИИ-помощником</p>${p.image ? `<img src="${p.image}" alt="${esc(p.title)}" width="1200" height="630" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:22px">` : ''}</div>
+    body: `<article><div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/'], [p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(JOURNAL_CATEGORIES[p.category] || p.category)} · ${ruDT(p)} · ${Math.max(1, Math.round(p.words / 180))} мин</div><h1 style="max-width:20ch">${p.h1 ? esc(p.h1).replace(/\*([^*]+)\*/g, '<span style="color:var(--acc)">$1</span>') : esc(p.title)}</h1><p class="sub">${esc(p.description)}</p><p style="margin:12px 0 0;font-size:14px;color:var(--muted,#667)">Автор: <a href="/about/" rel="author">Николай Чечельницкий</a>, основатель REBORN LAB${p.updated ? ` · обновлено ${String(p.updated).slice(0,10).split('-').reverse().join('.')}` : ''}<br>Текст подготовлен с помощью ИИ и проверен человеком</p>${p.image ? `<img src="${p.image}" alt="${esc(p.title)}" width="1200" height="630" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:22px">` : ''}</div>
     <div class="wrap"><div class="prose">${p.slug.startsWith('beget') ? BOT_BOX : ''}${p.html}${SHARE_COMMENTS(p)}</div></div></article>
     <section class="sec"><div class="wrap"><div class="final-box rv"><div class="kicker">Восстановление и создание сайтов</div><h2 style="font-size:clamp(30px,4vw,52px)">Нужно вернуть сайт или сделать новый? <em>Сделаем быстро.</em></h2>${leadForm('f-post')}</div></div></section>
     ${related.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="kicker rv">Читайте также</div><div class="posts" style="margin-top:18px">${related.map(postCard).join('')}</div></div></section>` : ''}`,
@@ -640,7 +639,7 @@ write('about/index.html', shell({   // 11.11.2026 ночь: v3 — знаком�
   <h2>Где живут сайты и копии</h2>
   <ul>
   <li>Сайты клиентов работают на их собственных хостингах: доступы, данные и сам сайт остаются у владельца.</li>
-  <li>Этот сайт, чат-помощник и служебные программы работают на наших серверах. Мы настраивали их сами: фильтр ботов, журнал посещений, сторожа. У каждой служебной программы свой ключ, который умеет ровно одно действие.</li>
+  <li>Этот сайт и служебные программы работают на наших серверах. Мы настраивали их сами: фильтр ботов, журнал посещений, сторожа. У каждой служебной программы свой ключ, который умеет ровно одно действие.</li>
   <li>Копии сайтов уходят в облако каждую ночь, хранятся четыре последние. Восстановление из них проверяем на деле.</li>
   </ul>
   <h2>Основатель</h2></div></div>
@@ -674,7 +673,7 @@ const PD_CONTACT = `Telegram <a href="https://t.me/${SITE.telegram}" target="_bl
 const legalCss = '<style>.legal h2{font-size:22px;margin:30px 0 10px}.legal li{margin:6px 0}.legal table{border-collapse:collapse;width:100%;font-size:15px}.legal td,.legal th{border:1px solid var(--line-2);padding:8px 10px;vertical-align:top;text-align:left}</style>'
 write('privacy/index.html', shell({
   title: 'Политика обработки персональных данных — REBORN LAB',
-  description: 'Как REBORN LAB обрабатывает и защищает персональные данные: переписка с оператором, чат-помощник, бот мониторинга, статистика посещений.',
+  description: 'Как REBORN LAB обрабатывает и защищает персональные данные: переписка с оператором, бот мониторинга, статистика посещений.',
   canonical: '/privacy/',
   jsonLd: [crumbsLd([['Главная', '/'], ['Политика конфиденциальности', '/privacy/']])],
   body: `${legalCss}<div class="wrap page-hd legal" style="max-width:860px">${crumbs([['Главная', '/'], ['Политика конфиденциальности', '']])}<h1 style="font-size:clamp(32px,5vw,52px)">Политика обработки персональных данных</h1>
@@ -685,9 +684,8 @@ write('privacy/index.html', shell({
   <table><tr><th>Кто</th><th>Какие данные</th><th>Цель</th><th>Основание</th><th>Срок</th></tr>
   <tr><td>Человек, написавший оператору на почту, в Telegram или WhatsApp</td><td>контакт, с которого пришло сообщение, текст сообщения, адрес сайта (если указан)</td><td>ответить, обсудить задачу, подготовить предложение</td><td>согласие (п. 1 ч. 1 ст. 6), выраженное отправкой сообщения</td><td>до достижения цели, не дольше 3 лет с последнего общения, или до отзыва согласия</td></tr>
   <tr><td>Посетитель сайта</td><td>cookie и данные о посещении через Яндекс Метрику: страницы, источник перехода, устройство, действия на странице (Вебвизор, без содержимого полей форм)</td><td>статистика и улучшение сайтов</td><td>согласие (продолжение пользования сайтом после уведомления о cookie)</td><td>по правилам Яндекс Метрики, не дольше 12 месяцев</td></tr>
-  <tr><td>Посетитель, написавший в чат-помощник «Николя Аи»</td><td>текст сообщений, адрес сайта (если указан), страница; почта, телефоны и ники в чате не сохраняются и в сервис ИИ не передаются, IP-адрес в журнал не записывается</td><td>ответить на вопрос и проверить сайт</td><td>согласие (п. 1 ч. 1 ст. 6), выраженное отправкой сообщения</td><td>не дольше 1 года</td></tr>
   <tr><td>Пользователь бота @rebornlab_bot в Telegram</td><td>номер чата (Telegram ID), имя и ник из профиля Telegram, адреса сайтов и серверов, поставленных на слежение</td><td>присылать уведомления о доступности сайтов</td><td>согласие (п. 1 ч. 1 ст. 6), выраженное запуском бота</td><td>пока вы пользуетесь ботом; удаляем по вашему запросу</td></tr>
-  <tr><td>Любой посетитель сайта</td><td>журнал веб-сервера: IP-адрес, время, адрес страницы, браузер</td><td>защита сайта от атак и вредоносных роботов</td><td>законный интерес оператора (п. 7 ч. 1 ст. 6)</td><td>14 дней, затем удаляется автоматически</td></tr>
+  <tr><td>Любой посетитель сайта</td><td>журнал веб-сервера: IP-адрес, время, адрес страницы, браузер</td><td>защита сайта от атак и вредоносных роботов</td><td>законный интерес оператора (п. 7 ч. 1 ст. 6)</td><td>2 дня, затем удаляется автоматически</td></tr>
   <tr><td>Заказчик, оплативший услугу</td><td>контакт для связи, адрес сайта, описание задачи, сведения о платеже (сумма, дата, назначение)</td><td>оказание услуги, расчёты, чек</td><td>договор (п. 5 ч. 1 ст. 6)</td><td>5 лет, для расчётных документов, остальное, как для заявок</td></tr></table>
   <p>Форм заявки на сайте нет: сайт не собирает ваши контакты. Специальные категории данных (здоровье, убеждения и т. п.) и биометрию мы не запрашиваем и не обрабатываем: пожалуйста, не указывайте их в сообщениях.</p>
   <h2>3. Что мы делаем с данными</h2>
@@ -696,10 +694,9 @@ write('privacy/index.html', shell({
   <ul><li>ООО «Яндекс» (Россия): Яндекс Метрика, подключается при входе на сайт, с уведомлением о cookie;</li>
   <li>хостинг-провайдер сервера сайта (Швеция): журнал веб-сервера из раздела 2;</li>
   <li>хостинг-провайдер сервера оператора (Индонезия): только данные бота @rebornlab_bot (мониторинг сайтов в Telegram);</li>
-  <li>ООО «Яндекс» (Россия) — сервис ИИ Yandex Cloud: обрабатывает сообщения чат-помощника «Николя Аи» (без почты и телефонов);</li>
   <li>Telegram (ОАЭ) и WhatsApp: только переписка, если вы сами выбрали этот мессенджер для связи или пользуетесь ботом @rebornlab_bot. </li></ul>
   <h2>5. Где хранятся данные</h2>
-  <p>Сайт не собирает и не хранит контакты посетителей: форм заявки на нём нет. Журнал веб-сервера хранится 14 дней на сервере сайта в Швеции. Чат-помощник «Николя Аи» хранит только текст вопросов без контактов и IP-адресов, на том же сервере в Швеции. Если вы сами пишете оператору на почту, в Telegram или WhatsApp, переписка хранится у выбранного вами сервиса; данные бота @rebornlab_bot хранятся на сервере в Индонезии. Данные не продаются и не передаются иным лицам, кроме указанных в разделе 4.</p>
+  <p>Сайт не собирает и не хранит контакты посетителей: форм заявки на нём нет. Журнал веб-сервера хранится 2 дня на сервере сайта в Швеции и затем удаляется автоматически. Если вы сами пишете оператору на почту, в Telegram или WhatsApp, переписка хранится у выбранного вами сервиса; данные бота @rebornlab_bot хранятся на сервере в Индонезии. Данные не продаются и не передаются иным лицам, кроме указанных в разделе 4.</p>
   <h2>6. Как мы защищаем данные</h2>
   <ul><li>передача только по защищённому соединению (HTTPS);</li><li>доступ к данным: только у оператора, по ключам, без паролей в открытом виде; серверы закрыты от посторонних подключений;</li>
   <li>запись содержимого полей форм в Вебвизоре отключена;</li>
@@ -774,7 +771,7 @@ for (const f of ['favicon.svg', 'og.jpg', 'logo.png', 'svoya-liniya-logo.jpg', '
 const HOSTING_PAGES = existsSync(path.join(ROOT, 'hosting')) ? readdirSync(path.join(ROOT, 'hosting')).filter((d) => existsSync(path.join(ROOT, 'hosting', d, 'index.html'))).sort() : []
 const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыто для индексации (страница собирается в ~/WebstormProjects/wb-dossier)
   ['/cases/', today, '0.9'], ...CASES.map((c) => [`/cases/${c.slug}/`, today, '0.7']), ['/instrumenty/', today, '0.6'],
-  ['/journal/', POSTS[0]?.date || today, '0.8'], ['/about/', today, '0.5'], ['/contact/', today, '0.6'], ['/beget/', today, '0.9'], ['/beget/server/', today, '0.8'], ['/beget/vosstanovit/', today, '0.8'], ['/beget/voprosy/', today, '0.8'], ['/vosstanovlenie-sajta/', today, '0.8'], ['/monitoring-saitov/', today, '0.9'], ['/servery/', today, '0.9'], ['/hosting/', today, '0.8'], ...HOSTING_PAGES.map((h) => [`/hosting/${h}/`, today, '0.7']), ['/beget/pravila/', today, '0.4'], ['/oferta/', today, '0.3'], ['/nikolya-ai/', today, '0.6'],
+  ['/journal/', POSTS[0]?.date || today, '0.8'], ['/about/', today, '0.5'], ['/contact/', today, '0.6'], ['/beget/', today, '0.9'], ['/beget/server/', today, '0.8'], ['/beget/vosstanovit/', today, '0.8'], ['/beget/voprosy/', today, '0.8'], ['/vosstanovlenie-sajta/', today, '0.8'], ['/monitoring-saitov/', today, '0.9'], ['/servery/', today, '0.9'], ['/hosting/', today, '0.8'], ...HOSTING_PAGES.map((h) => [`/hosting/${h}/`, today, '0.7']), ['/beget/pravila/', today, '0.4'], ['/oferta/', today, '0.3'],
   ['/services/', today, '0.9'], ...SERVICES.map((s) => [`/services/${s.slug}/`, today, '0.8']), ...SVC_NEW.map((p) => [`/services/${p.slug}/`, p.updated || today, '0.8']), ['/karta-sajta/', today, '0.3'], ...POSTS.map((p) => [`/journal/${p.slug}/`, p.updated || p.date, '0.7'])]
 // 09.11 (Ник): поиск по всему сайту — индекс /search.json (страницы, услуги, статьи, вопросы); noindex и закрытое сюда не попадает
 {
@@ -863,7 +860,8 @@ write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите зад�
 }
 {   // 05.12 (Ник): страница голосового помощника «Николя Аи» — своя полноэкранная, без шапки; только Метрика
   const fp = path.join(OUT, 'nikolya-ai/index.html')
-  if (existsSync(fp) && METRIKA_TAG) { const s = readFileSync(fp, 'utf8'); if (!s.includes('RL_LOAD_METRIKA')) writeFileSync(fp, s.replace('</head>', () => METRIKA_TAG + '<script>window.RL_LOAD_METRIKA()</script>\n</head>')) }
+  if (false && existsSync(fp) && METRIKA_TAG) {   // 11.12 (Ник): чат и страница голоса удалены
+   const s = readFileSync(fp, 'utf8'); if (!s.includes('RL_LOAD_METRIKA')) writeFileSync(fp, s.replace('</head>', () => METRIKA_TAG + '<script>window.RL_LOAD_METRIKA()</script>\n</head>')) }
 }
 writeFileSync(path.join(OUT, 'CNAME'), 'rebornlab.ru\n')
 writeFileSync(path.join(OUT, '.nojekyll'), '')
