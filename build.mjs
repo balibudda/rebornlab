@@ -669,32 +669,39 @@ write('about/index.html', shell({   // 11.11.2026 ночь: v3 — знаком�
     description: 'Восстанавливаем любые сайты: из копии, клона, кэша или веб-архива. WordPress, 1С-Битрикс, Joomla, MODX, OpenCart, Tilda и самописные. Те же адреса страниц, демо за 2–3 часа, цену называем до начала работ.',
     canonical: '/vosstanovlenie-sajta/', current: '/vosstanovlenie-sajta/',
     jsonLd: [crumbsLd([['Главная', '/'], ['Восстановление сайта', '/vosstanovlenie-sajta/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ_R.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-    body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Восстановление сайта', '']])}<h1>Восстанавливаем <em>любые сайты</em></h1><p class="sub">Хостинг закрылся, сервер удалили, сайт взломали или подрядчик пропал вместе с доступами. Не начинайте с нуля: вернём страницы, тексты, картинки и прежние адреса. Сначала бесплатно посмотрим, что сохранилось, и честно скажем, что получится.</p>
+    body: `<div class="wrap page-hd">${crumbs([['Главная', '/'], ['Восстановление сайта', '']])}<h1>Восстанавливаем <em style="white-space:nowrap">любые сайты</em></h1><p class="sub">Хостинг закрылся, сервер удалили, сайт взломали или подрядчик пропал вместе с доступами. Не начинайте с нуля: вернём страницы, тексты, картинки и прежние адреса. Сначала бесплатно посмотрим, что сохранилось, и честно скажем, что получится.</p>
   <div class="form-row" style="margin-top:22px"><a class="btn btn-acc" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Прислать адрес сайта <span class="arrow">→</span></a><a class="btn btn-ghost" href="/monitoring-saitov/">Проверить, открывается ли сайт</a></div></div>
   <div class="px-wrap" style="margin:10px auto 50px"><div class="px-proof rv"><div><b>${RESC.length}</b><span>восстановленных сайтов в <a href="/cases/">кейсах</a></span></div><div><b>2–3 ч</b><span>демо на временном адресе</span></div><div><b>любая</b><span>CMS или самописный сайт</span></div></div></div>
-  <div class="wrap"><div class="prose about-me">
-  <h2>Когда к нам приходят</h2>
+<style>.rs-g{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin:0 0 22px}.rs-c{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,44px);font-size:18px;line-height:1.7;color:var(--text-3)}.rs-c h2{margin-top:0}.rs-c h3{margin:0 0 8px}.rs-c li{margin:8px 0}.rs-full{grid-column:1/-1}.rs-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.rs-3 p{margin:0}@media(max-width:900px){.rs-g,.rs-3{grid-template-columns:1fr}}</style>
+  <div class="px-wrap"><div class="rs-g">
+  <div class="rs-c"><h2>Когда к нам приходят</h2>
   <ul><li>Хостинг закрылся, удалил сервер или аккаунт вместе с сайтом.</li><li>Сайт взломали: вирусы, редиректы, чужая реклама, блокировка в поиске.</li><li>Подрядчик пропал, доступов нет, а сайт перестал открываться.</li><li>Забыли продлить хостинг или домен, и всё удалили.</li><li>Сайт сломался после обновления движка, PHP или плагинов.</li><li>Копий нет совсем, и кажется, что остаётся делать сайт заново.</li></ul>
-  <h2>Откуда возвращаем</h2>
+</div>
+  <div class="rs-c"><h2>Откуда возвращаем</h2>
   <ul><li><strong>Резервная копия</strong> файлов и базы: от хостинга, подрядчика или ваша. Сайт возвращается целиком, с админкой, товарами и пользователями.</li>
   <li><strong>Клон или кэш страниц</strong>, если сайт ещё частично открывается или остался на старом сервере.</li>
   <li><strong>Веб-архив и кэш поисковиков</strong>: страницы, тексты и картинки, даже когда копий нет ни у кого.</li>
   <li><strong>Ваши материалы</strong>: прайсы, выгрузки товаров, фото, тексты из документов и соцсетей.</li></ul>
-  <h2>Что получится в итоге</h2>
+</div>
+  <div class="rs-c rs-full"><h2>Что получится в итоге</h2><div class="rs-3"><div>
   <h3>Есть копия: возвращаем ваш движок</h3>
   <p>Разворачиваем сайт на родной CMS, WordPress, 1С-Битрикс, Joomla, MODX, OpenCart и других, с админкой, заказами и пользователями. Обновляем движок и PHP, если старые версии уже не работают.</p>
-  <h3>Копии нет: собираем сайт по архиву</h3>
+  </div><div><h3>Копии нет: собираем сайт по архиву</h3>
   <p>Те же страницы, тексты, адреса и внешний вид. Родную админку без копии вернуть нельзя, её нет в архиве, поэтому сайт собираем на лёгком движке или подключаем новую админку.</p>
-  <h3>Нужна админка или магазин: делаем новый</h3>
+  </div><div><h3>Нужна админка или магазин: делаем новый</h3>
   <p>Сайт или интернет-магазин с админкой, корзиной, оплатой и доставкой. Переносим содержимое и каталог, сохраняем адреса страниц. Можно сразу обновить дизайн.</p>
-  <h2>Что делаем вместе с восстановлением</h2>
+</div></div>
+</div>
+  <div class="rs-c"><h2>Что делаем вместе с восстановлением</h2>
   <ul><li>Подключаем домен и https, помогаем с почтой домена.</li><li>Настраиваем формы заявок так, чтобы письма не попадали в спам.</li><li>Возвращаем счётчики Метрики и подтверждение Вебмастера.</li><li>Ставим ночные копии и мониторинг: о следующем сбое узнаете раньше клиентов.</li><li>Помогаем с политикой обработки персональных данных и формами согласия.</li></ul>
-  <h2>Как работаем</h2>
+</div>
+  <div class="rs-c"><h2>Как работаем</h2>
   <ol><li>Вы присылаете адрес сайта и что случилось. Бесплатно смотрим, что сохранилось.</li><li>Предлагаем вариант, называем цену и срок письменно, до начала работ.</li><li>Собираем сайт и показываем на временном адресе: вы проверяете и принимаете.</li><li>Переключаем домен, проверяем все адреса страниц и формы.</li></ol>
+</div>
   </div></div>
   ${RESC.length ? `<section class="px-sec" style="padding-top:10px"><div class="px-wrap"><div class="px-k" style="margin-bottom:22px">Восстановленные сайты</div><div class="px-cases">${RESC.map((c) => caseCard(c)).join('\n')}</div><p style="margin-top:18px"><a href="/cases/">Все кейсы →</a></p></div></section>` : ''}
-  <div class="wrap"><div class="prose about-me"><h2>Напишите адрес сайта</h2>${leadForm('f-restore')}
-  ${faqHtml(FAQ_R)}</div></div>
+  <div class="px-wrap"><div class="rs-g"><div class="rs-c rs-full"><h2>Напишите адрес сайта</h2>${leadForm('f-restore')}</div>
+  <div class="rs-c rs-full">${faqHtml(FAQ_R)}</div></div></div>
   <div style="height:60px"></div>`,
   }))
 }
