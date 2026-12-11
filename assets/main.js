@@ -142,9 +142,9 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
   });
   document.querySelectorAll('input[name=agree]').forEach(function (a) { a.addEventListener('change', function () { if (a.checked) a.closest('form').classList.remove('need-agree'); }); });
 
-  // ---------- cookie: Метрика грузится сразу (16.11, Ник), плашка — только уведомление ----------
+  // ---------- cookie: Метрика грузится сразу (16.11, Ник); 11.12 — «Принять / Отклонить», отказ выключает Метрику ----------
   var ck = document.getElementById('cookie'), agreed = false;
-  try { agreed = localStorage.getItem('rl_cookie_ok') === '1'; } catch (e) {}
+  try { agreed = localStorage.getItem('rl_cookie_ok') !== null; } catch (e) {}   // 11.12: выбор сделан (1 — принял, 0 — отклонил)
   window.RL_LOAD_METRIKA && window.RL_LOAD_METRIKA();
   if (!agreed && ck) {
     ck.hidden = false;
@@ -154,6 +154,14 @@ var RL_T0 = Date.now(), RL_HUMAN = false; ['mousemove', 'touchstart', 'keydown',
     document.addEventListener('focusin', function (e) { if (!ck.hidden && e.target.closest && e.target.closest('form') && !e.target.closest('.cookie')) { ck.classList.add('mini'); ckPad(); } });
     document.getElementById('cookie-ok').addEventListener('click', function () {
       try { localStorage.setItem('rl_cookie_ok', '1'); } catch (e) {}
+      ck.hidden = true; ckPad();
+    });
+    // 11.12.2026 (Ник): «Отклонить» — Метрика выключается: на этой странице перестаёт отправлять, на следующих не грузится, её cookie удаляются
+    var no = document.getElementById('cookie-no');
+    if (no) no.addEventListener('click', function () {
+      try { localStorage.setItem('rl_cookie_ok', '0'); } catch (e) {}
+      if (window.RL_METRIKA) window['disableYaCounter' + window.RL_METRIKA] = true;
+      document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^_ym|^yandexuid|^yabs/.test(n)) { document.cookie = n + '=; Max-Age=0; path=/'; document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname; } });
       ck.hidden = true; ckPad();
     });
   }

@@ -132,7 +132,7 @@ function BEGET_BAR(at = '') {
 // 28.11 (Ник: «светлей, современней»): светлая тема ПО УМОЛЧАНИЮ, тёмная — если человек сам выбрал ☾
 const THEME_TAG = `<script>try{if(localStorage.getItem('rl_theme')!=='dark')document.documentElement.setAttribute('data-theme','light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>`
 // 16.11 (Ник): Метрика грузится сразу на ВСЕХ страницах (и на статичных /hosting/, /monitoring-saitov/, /beget/* — вставляется ниже)
-const METRIKA_TAG = SITE.metrikaId ? `<script>window.RL_METRIKA=${SITE.metrikaId};window.RL_LOAD_METRIKA=function(){if(window.RL_YM_ON)return;window.RL_YM_ON=1;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${SITE.metrikaId}','ym');ym(${SITE.metrikaId},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})};</script>` : ''
+const METRIKA_TAG = SITE.metrikaId ? `<script>window.RL_METRIKA=${SITE.metrikaId};window.RL_LOAD_METRIKA=function(){if(window.RL_YM_ON)return;try{if(localStorage.getItem('rl_cookie_ok')==='0')return}catch(e){}window.RL_YM_ON=1;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${SITE.metrikaId}','ym');ym(${SITE.metrikaId},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})};</script>` : ''
 function shell({ title, description, canonical, body, jsonLd = [], ogType = 'website', image = '/assets/og.jpg', current = '', noindex = false }) {
   const url = SITE.url + canonical
   const metrika = METRIKA_TAG
@@ -184,7 +184,7 @@ ${body}
   </div>
   <div class="ftr2-b"><span>© ${new Date().getFullYear()} REBORN LAB</span><span class="ftr-legal"><a href="/privacy/">Политика конфиденциальности</a><a href="/consent/">Согласие на обработку данных</a>${HAS_SELLER ? '<a href="/oferta/">Оферта</a>' : ''}</span></div>
 </div></div></footer>
-<div class="cookie" id="cookie" hidden><p>Используем cookie и Яндекс Метрику (с Вебвизором) для статистики. Оставаясь на сайте, вы соглашаетесь. <a href="/privacy/">Подробнее</a></p><button type="button" class="btn btn-acc" id="cookie-ok">Понятно</button></div>
+<div class="cookie" id="cookie" hidden><p>Используем cookie и Яндекс Метрику (с Вебвизором) для статистики посещений. Можно отказаться: нажмите «Отклонить», и Метрика отключится. <a href="/privacy/">Подробнее</a></p><div class="ck-btns"><button type="button" class="btn btn-acc" id="cookie-ok">Принять</button><button type="button" class="btn btn-ghost" id="cookie-no">Отклонить</button></div></div>
 <script src="/assets/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`
@@ -736,14 +736,14 @@ write('privacy/index.html', shell({
   <h2>2. Чьи данные, какие и зачем</h2>
   <table><tr><th>Кто</th><th>Какие данные</th><th>Цель</th><th>Основание</th><th>Срок</th></tr>
   <tr><td>Человек, написавший оператору на почту, в Telegram или WhatsApp</td><td>контакт, с которого пришло сообщение, текст сообщения, адрес сайта (если указан)</td><td>ответить, обсудить задачу, подготовить предложение</td><td>согласие (п. 1 ч. 1 ст. 6), выраженное отправкой сообщения</td><td>до достижения цели, не дольше 3 лет с последнего общения, или до отзыва согласия</td></tr>
-  <tr><td>Посетитель сайта</td><td>cookie и данные о посещении через Яндекс Метрику: страницы, источник перехода, устройство, действия на странице (Вебвизор, без содержимого полей форм)</td><td>статистика и улучшение сайтов</td><td>согласие (продолжение пользования сайтом после уведомления о cookie)</td><td>по правилам Яндекс Метрики, не дольше 12 месяцев</td></tr>
+  <tr><td>Посетитель сайта</td><td>cookie и данные о посещении через Яндекс Метрику: страницы, источник перехода, устройство, действия на странице (Вебвизор, без содержимого полей форм)</td><td>статистика и улучшение сайтов</td><td>согласие: кнопка «Принять» в уведомлении о cookie или продолжение пользования сайтом без отказа; отказ — кнопка «Отклонить», после неё Метрика отключается</td><td>по правилам Яндекс Метрики, не дольше 12 месяцев</td></tr>
   <tr><td>Любой посетитель сайта</td><td>журнал веб-сервера: IP-адрес, время, адрес страницы, браузер</td><td>защита сайта от атак и вредоносных роботов</td><td>законный интерес оператора (п. 7 ч. 1 ст. 6)</td><td>2 дня, затем удаляется автоматически</td></tr>
   <tr><td>Заказчик, оплативший услугу</td><td>контакт для связи, адрес сайта, описание задачи, сведения о платеже (сумма, дата, назначение)</td><td>оказание услуги, расчёты, чек</td><td>договор (п. 5 ч. 1 ст. 6)</td><td>5 лет, для расчётных документов, остальное, как для заявок</td></tr></table>
   <p>Форм заявки на сайте нет: сайт не собирает ваши контакты. Специальные категории данных (здоровье, убеждения и т. п.) и биометрию мы не запрашиваем и не обрабатываем: пожалуйста, не указывайте их в сообщениях.</p>
   <h2>3. Что мы делаем с данными</h2>
   <p>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление доступа) лицам из раздела 4, блокирование, удаление и уничтожение: с использованием средств автоматизации. Данные не продаём, для рекламы третьим лицам не передаём, решений, порождающих юридические последствия, только на основе автоматической обработки не принимаем.</p>
   <h2>4. Кому передаются данные</h2>
-  <ul><li>ООО «Яндекс» (Россия): Яндекс Метрика, подключается при входе на сайт, с уведомлением о cookie;</li>
+  <ul><li>ООО «Яндекс» (Россия): Яндекс Метрика, подключается при входе на сайт, с уведомлением о cookie и возможностью отказаться («Отклонить»);</li>
   <li>ООО «Яндекс» (Россия): Яндекс Почта: письма на ${SITE.pdEmail} хранятся в почтовом ящике оператора в Яндексе;</li>
   <li>хостинг-провайдер сервера сайта (Швеция): журнал веб-сервера из раздела 2;</li>
   <li>Telegram и WhatsApp: только переписка, если вы сами выбрали этот мессенджер для связи.</li></ul>
@@ -756,7 +756,7 @@ write('privacy/index.html', shell({
   <h2>7. Ваши права</h2>
   <p>Вы можете узнать, какие ваши данные у нас есть, потребовать уточнить, заблокировать или удалить их, отозвать согласие. Напишите: ${PD_CONTACT}. Ответим в течение 10 рабочих дней. Вы вправе обратиться в Роскомнадзор или в суд.</p>
   <h2>8. Cookie</h2>
-  <p>Cookie используются для статистики посещений (Яндекс Метрика, включая Вебвизор) и подключаются при входе на сайт; при первом посещении показывается уведомление. Отключить cookie можно в настройках браузера: сайт продолжит работать.</p>
+  <p>Cookie используются для статистики посещений (Яндекс Метрика, включая Вебвизор) и подключаются при входе на сайт; при первом посещении показывается уведомление с кнопками «Принять» и «Отклонить». Если нажать «Отклонить», Метрика отключается и больше не загружается в этом браузере, а её cookie удаляются. Если ничего не нажимать и продолжить пользоваться сайтом, это считается согласием. Передумать можно в любой момент: очистите данные сайта в браузере, и уведомление появится снова.</p>
   <h2>9. Изменения</h2>
   <p>Политика может обновляться; актуальная редакция всегда на этой странице. Согласие на обработку данных: <a href="/consent/">на отдельной странице</a>.</p></div>`,
 }))

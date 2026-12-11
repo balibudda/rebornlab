@@ -1322,3 +1322,6 @@ html[data-theme="light"] .about-me .me-end .btn-acc { color: #fff; }
 .px-hero { padding-top: clamp(22px, 2.6vw, 40px); }
 .px-hero-g { align-items: start; }
 .px-hero-g > .px-col { margin-top: 8px; }
+
+/* 11.12.2026: две кнопки в плашке cookie */
+.cookie .ck-btns{display:flex;gap:8px;flex:none}.cookie .ck-btns .btn{flex:1;padding:10px 18px}
