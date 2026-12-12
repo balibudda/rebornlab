@@ -40,4 +40,9 @@ CSS = r"""
 .gl-list img,.gl-one img{width:20px;height:20px;border-radius:5px;object-fit:contain;background:#fff}
 .gl-note{margin:14px 0 0;font-size:13.5px;color:#5c6762;line-height:1.5}
 .gl-one{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0 10px}.gl-one span{font-size:13.5px;color:#5c6762}
+
+/* 12.12 Ник: «выдели все кнопки, не видно» — кнопка «Сайт <хостинг> →» на /hosting/<хостинг>/ (tools-mk_proverka.py) */
+main a.btn[href^="/go/h-"]{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:#2f8a3a;border:1px solid #2f8a3a;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(47,138,58,.28);transition:background .2s,box-shadow .2s,transform .2s}
+main a.btn[href^="/go/h-"]:hover{background:#246e2e;border-color:#246e2e;box-shadow:0 10px 28px rgba(47,138,58,.38);transform:translateY(-1px)}
+.gl-one a{background:#2f8a3a;border-color:#2f8a3a;color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(47,138,58,.28)}.gl-one a:hover{background:#246e2e;border-color:#246e2e;color:#fff}
 """
