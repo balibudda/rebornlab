@@ -28,20 +28,8 @@ const ruDT = (p) => ru(p.date) + (p.time ? `, ${p.time} МСК` : '')
 const isoDT = (p) => (p.time ? `${p.date}T${p.time}:00+03:00` : p.date)
 // 06.11.2026 Ник: во всех новостях о Бегет (Beget) — ссылка на бота
 // 09.11.2026 (Ник): под каждой статьёй — «Поделиться». 10.11: комментарии убраны (Ник: «никто не пишет»)
-const SHARE_COMMENTS = (p) => {
-  // 12.11 (Ник): делимся через api.rebornlab.ru/s/… — роботы мессенджеров берут там превью (до ru Telegram не достаёт), люди сразу попадают на оригинал (301)
-  const url = `https://api.rebornlab.ru/s/journal/${p.slug}/`, u = encodeURIComponent(url), t = encodeURIComponent(p.title)
-  return `<div class="share" style="margin:40px 0 0;padding:20px 0;border-top:1px solid rgba(255,255,255,.12)"><b style="display:block;margin-bottom:12px">Поделиться статьёй</b>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="btn-sh" href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener">Telegram</a>
-<a class="btn-sh" href="https://vk.com/share.php?url=${u}&title=${t}" target="_blank" rel="noopener">ВКонтакте</a>
-<a class="btn-sh" href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a>
-<a class="btn-sh" href="https://connect.ok.ru/offer?url=${u}&title=${t}" target="_blank" rel="noopener">Одноклассники</a>
-<button type="button" class="btn-sh" data-copy="${url}">Скопировать ссылку</button></div></div>
-<script>(function(){
-document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='Ссылка скопирована'}});
-})();</script>`
-}
+// 12.12 Ник: «зачем столько ссылок в журнале… сайт выглядит как спам» — блок «Поделиться» убран, api.rebornlab.ru больше не используем
+const SHARE_COMMENTS = (p) => ''
 
 const BOT_BOX = `<div class="bot-box" style="margin:0 0 28px;padding:18px 20px;border:1px solid var(--acc);border-radius:16px;background:rgba(198,242,78,.06)"><b>🔔 Ждёте свой сайт на Бегет (Beget)?</b><br>Бесплатный Telegram-бот <a href="https://t.me/rebornlab_bot" style="color:var(--acc)">@rebornlab_bot</a> проверяет ваш сайт каждые 10 минут и пишет, когда включится сервер и когда сайт откроется. Живая статистика восстановления: <a href="/beget/" style="color:var(--acc)">rebornlab.ru/beget</a>.</div>`
 

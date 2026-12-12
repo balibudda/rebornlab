@@ -261,8 +261,14 @@ for dp, dn, fn in os.walk(OUT):
         if f.endswith('.html'):
             p = os.path.join(dp, f)
             s = open(p, encoding='utf-8').read()
-            s2 = nofollow.apply(s)
+            if not os.path.relpath(p, OUT).startswith('demo/'):   # /demo/ закрыт в robots, там сайты клиентов
+                s2 = nofollow.unlink(s)
+                if os.path.relpath(p, OUT).startswith('journal/'):
+                    s2 = nofollow.journal_body(s2)
+                s2 = nofollow.apply(s2)
+            else:
+                s2 = nofollow.apply(s)
             if s2 != s:
                 open(p, 'w', encoding='utf-8').write(s2)
                 nf += 1
-print('nofollow проставлен на страницах:', nf)
+print('nofollow проставлен на страницах:', nf, '· чужих ссылок снято:', len(nofollow.log))
