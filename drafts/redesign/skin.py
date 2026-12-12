@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import svc_icons
 import svc_page
 import gen_pages
+import prose_fx
 import cases_page
 import adv
 import about_page
@@ -91,7 +92,7 @@ shell_css = ('/* оболочка нового дизайна для внутр�
              + blk
              + '@media (max-width:1180px){.nx-hdr .nx-hdr-ic{display:flex!important;margin-left:auto;margin-right:14px}.nx-hdr-ic a{display:none!important}}\n')
 open(os.path.join(NX, 'shell.css'), 'w', encoding='utf-8').write(shell_css)
-open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
+open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + prose_fx.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
 open(os.path.join(NX, 'shell.js'), 'w', encoding='utf-8').write(r"""// меню и подсветка раздела в новой шапке
 (() => {
   const h = document.querySelector('.nx-hdr'); if (!h) return
@@ -222,6 +223,8 @@ for dp, dn, fn in os.walk(OUT):
                 hd = hd[:hd.rfind('</div>')]
                 s2 = s2[:a0] + '<div class="wrap svh-top"><div class="page-hd">' + hd + '</div>' + hb[len('<div class="wrap">'):-len('</div>')] + '</div>' + s2[k + len(hb):]
         s2 = nx_crumbs(s2)
+        if 'class="sv ' in s2:   # 12.12 Ник: «h1 один, h2–h3 по сути» — карточка консультации не заголовок
+            s2 = re.sub(r'(<div class="sv-cons">.*?)<h3>(.*?)</h3>', r'\1<p class="sv-cons-h">\2</p>', s2, count=1, flags=re.S)
         if rel.startswith('services/') or rel.startswith('journal/'):
             s2 = s2.replace('<body', '<body data-nx="svc"', 1)
         s2 = s2.replace('</body>', '<script src="/nx/shell.js?v=1" defer></script>\n</body>', 1)

@@ -304,6 +304,8 @@ def build(html, key):
     prose = re.sub(r'<div class="wrap"><div class="prose">\s*$', '', prose)
     if not prose.rstrip().endswith('</div></div>'):
         prose += '</div></div>'
+    import prose_fx
+    prose = prose_fx.fx(prose)
     fq = re.search(r'<div class="svc-faq">(.*?)</div></div></div></article>', main, re.S)
     faq = fq.group(1) if fq else ''
     faq = faq.replace('<details open>', '<details>', 1)

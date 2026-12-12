@@ -53,3 +53,7 @@ html{scroll-padding-top:90px}
 .svh-top .ad-hub-l{gap:18px}.svh-top .ad-clock{width:64px;height:64px}.svh-top .ad-clock svg{width:34px;height:34px}.svh-top .ad-hub-l b{font-size:clamp(20px,1.9vw,26px)}
 @media (max-width:1100px){.svh-top{grid-template-columns:1fr;gap:0}.svh-top .ad-hub{margin-top:24px}}
 .svh-top{align-items:start}.srv-hero:has(.nx-crumb) .wrap{align-items:start!important}
+
+/* 12.12: подписи разделов — h2 (для SEO), выглядят как раньше */
+h2.sv-k{font-size:17px!important;font-weight:600!important;letter-spacing:0!important;line-height:1.3!important;margin:0 0 22px!important;padding:0!important;border:0!important;font-family:var(--nx-font,inherit)!important;color:var(--ink,#16201a)!important}
+.sv-cons .sv-cons-h{margin:0 0 12px;font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.02em;max-width:320px;color:var(--ink,#16201a)}
