@@ -21,6 +21,7 @@ import restore_page
 import mission_page
 import rating_page
 import go_links
+import nofollow
 import prose_fx
 import cases_page
 import adv
@@ -252,3 +253,16 @@ for dp, dn, fn in os.walk(OUT):
         open(p, 'w', encoding='utf-8').write(s2)
         n += 1
 print('страниц в новом дизайне:', n, 'без старой шапки (оставлены как есть):', bad)
+
+# 12.12 Ник: «закрой все внешние ссылки на сайте в nofollow» — последним проходом по ВСЕМ страницам (главная, /nx/, старые)
+nf = 0
+for dp, dn, fn in os.walk(OUT):
+    for f in fn:
+        if f.endswith('.html'):
+            p = os.path.join(dp, f)
+            s = open(p, encoding='utf-8').read()
+            s2 = nofollow.apply(s)
+            if s2 != s:
+                open(p, 'w', encoding='utf-8').write(s2)
+                nf += 1
+print('nofollow проставлен на страницах:', nf)
