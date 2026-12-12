@@ -9,6 +9,7 @@ import os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import svc_icons
 import svc_page
+import gen_pages
 import cases_page
 import adv
 import about_page
@@ -90,7 +91,7 @@ shell_css = ('/* оболочка нового дизайна для внутр�
              + blk
              + '@media (max-width:1180px){.nx-hdr .nx-hdr-ic{display:flex!important;margin-left:auto;margin-right:14px}.nx-hdr-ic a{display:none!important}}\n')
 open(os.path.join(NX, 'shell.css'), 'w', encoding='utf-8').write(shell_css)
-open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
+open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
 open(os.path.join(NX, 'shell.js'), 'w', encoding='utf-8').write(r"""// меню и подсветка раздела в новой шапке
 (() => {
   const h = document.querySelector('.nx-hdr'); if (!h) return
@@ -154,6 +155,15 @@ body.srch-lock{overflow:hidden}
 css_home = open(os.path.join(NX, 'style.css'), encoding='utf-8').read() + HOME_CSS
 open(os.path.join(NX, 'style.css'), 'w', encoding='utf-8').write(css_home)
 
+# ── favicon (Ник 12.12: «favicon тоже обнови»): новая R на белом; /favicon.ico — для Яндекса ──
+FAV_OLD = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">'
+FAV = ('<link rel="icon" href="/nx/img/favicon.svg?v=2" type="image/svg+xml">\n<link rel="icon" href="/nx/img/favicon-32.png?v=2" sizes="32x32" type="image/png">\n'
+       '<link rel="apple-touch-icon" href="/nx/img/favicon-180.png?v=2">')
+shutil.copy(os.path.join(NX, 'img/favicon.ico'), os.path.join(OUT, 'favicon.ico'))
+shutil.copy(os.path.join(NX, 'img/favicon.svg'), os.path.join(OUT, 'assets/favicon.svg'))
+home = home.replace(FAV_OLD, FAV)
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home)
+
 # ── все страницы сайта ──
 SKV = hashlib.md5(open(os.path.join(NX, 'skin.css'), 'rb').read() + open(os.path.join(NX, 'shell.css'), 'rb').read() + css_home.encode() + open(os.path.join(NX, 'search.js'), 'rb').read()).hexdigest()[:8]
 home = home.replace('/nx/style.css?v=11', '/nx/style.css?v=' + SKV).replace('?v=SKV', '?v=' + SKV)
@@ -177,18 +187,20 @@ for dp, dn, fn in os.walk(OUT):
             s2 = re.sub(r'<script>window\.RL_METRIKA.*?</script>\n?', '', s2, flags=re.S)
             s2 = re.sub(r'<div class="cookie" id="cookie".*?</div></div>\n?', '', s2, flags=re.S)
             s2 = s2.replace('<meta name="robots" content="index, follow">', '')
-        s2 = s2.replace('</head>', HEAD_ADD + '</head>', 1)
+        s2 = s2.replace('</head>', HEAD_ADD + '</head>', 1).replace(FAV_OLD, FAV)
         if 'class="svh-i"' in s2:
             s2 = svc_icons.apply(s2)
         rel = os.path.relpath(dp, OUT)
         if rel == 'about':
             s2 = about_page.build(s2)
+        if rel == 'vosstanovlenie-sajta':
+            s2 = gen_pages.restore(s2)
         if rel == 'cases':
             s2 = cases_page.build(s2)
         if rel in svc_page.PAGES:
             s2 = svc_page.build(s2, rel)
             s2 = svc_icons.apply(s2)
-        elif rel.startswith('services/') or rel in ('servery', 'vosstanovlenie-sajta', 'monitoring-saitov'):
+        elif rel.startswith('services/') or rel in ('servery', 'monitoring-saitov'):
             s2 = svc_icons.service_page(s2, rel)
         if rel == 'services' or rel in adv.FAST:
             s2 = adv.apply(s2, rel, n)
