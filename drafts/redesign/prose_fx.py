@@ -152,7 +152,8 @@ CSS = r"""
 .pr-h3 p{font-size:15.5px;line-height:1.6;margin:0 0 10px}.pr-h3 ul{margin:6px 0 12px;font-size:15px}.pr-h3 li{margin:3px 0}
 .pr-sub{margin:14px 0 4px!important;font-size:13px!important;text-transform:uppercase;letter-spacing:.06em;color:var(--g)}
 .pr-h3 pre{margin:10px 0}
-.sv-more .prose pre{padding:14px 18px;border-radius:12px;background:#16201a;color:#d9f2dc;font-size:13.5px;overflow-x:auto}
+.sv-more .prose pre,.pr-h3 pre{padding:14px 18px;border-radius:12px;background:#16201a!important;border-color:#16201a!important;color:#d9f2dc;font-size:13.5px;overflow-x:auto}
+.sv-more .prose pre code,.pr-h3 pre code{color:#d9f2dc!important;background:none!important}
 .sv-more .prose :not(pre)>code{padding:1px 6px;border-radius:6px;background:#eef2ef;font-size:.88em;color:#1f6a2a}
 .pr-more{margin:12px 0 0!important}.pr-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;border:1px solid var(--g2);color:var(--g)!important;font-weight:600;font-size:14.5px;text-decoration:none!important}
 .pr-more a::after{content:"→"}.pr-more a:hover{background:var(--g2);color:#fff!important}
