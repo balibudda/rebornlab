@@ -484,7 +484,7 @@ const HUB_GROUPS = [
   ['01', 'Сайты и движки', 'Делаем новые сайты и доводим до ума старые: на том движке, который вам удобен.', ['redesign', 'site-optimization', 'php-update', 'web-development', 'bitrix', 'wordpress', 'cms', 'tilda-migration', 'design']],
   ['02', 'Перенос, серверы, восстановление', 'Переезд без простоя, сервер под ваш сайт, возвращение сайта после сбоя.', ['site-migration', 'servery', 'site-restore', 'site-fix']],
   ['03', 'Поддержка и защита', 'Чтобы сайт работал каждый день: обновления, копии, мониторинг, лечение.', ['support', 'backup', 'site-security', 'spam-protection', 'monitoring']],
-  ['04', 'Поиск', 'Почему сайт не растёт в Яндексе: находим и исправляем сами.', ['seo-audit', 'seo']],
+  ['04', 'Поиск', 'Почему сайт не растёт в Яндексе: находим и исправляем сами.', ['seo-audit']],
   ['05', 'Автоматизация и AI', 'Заявки, боты и помощники, которые снимают рутину.', ['automation', 'telegram-bots', 'ai']],
 ]
 const svLink = (k) => { const x = SVC_ALL[k]; return x ? `<a class="svh-i" href="${x[0]}"><b>${esc(x[1])}</b>${x[2] ? `<i>${esc(x[2])}</i>` : ''}<span class="arrow">→</span></a>` : '' }
