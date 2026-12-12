@@ -293,7 +293,16 @@ var RLS = (function () {
   var input = box.querySelector('input'), res = box.querySelector('.srch-r'), data = null, X = null, sel = -1;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function row(x) { return '<a href="' + esc(x.u) + '"><i>' + esc(x.k) + '</i><b>' + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</a>'; }
-  function hint() { res.innerHTML = '<div class="srch-e">Введите слово, адрес сайта или IP сервера.</div>'; }
+  // 12.12 Ник: в подсказке — что можно найти на сайте и быстрые ссылки
+  function hint() { res.innerHTML = '<div class="srch-e">Ищите услуги, кейсы, статьи, хостинги и ответы на вопросы. Впишите адрес сайта или IP сервера — проверим, открывается ли он.</div>' + [
+    { u: '/services/', k: 'Услуги', t: 'Все услуги', d: 'Сайты, перенос, восстановление, серверы, поддержка' },
+    { u: '/cases/', k: 'Кейсы', t: 'Наши работы', d: 'Что сделали для клиентов — с цифрами' },
+    { u: '/vosstanovlenie-sajta/', k: 'Услуги', t: 'Восстановление сайта', d: 'Сайт пропал или сломан — вернём' },
+    { u: '/monitoring-saitov/', k: 'Проверка', t: 'Проверка сайта', d: 'Открывается ли сайт, хостинг, сертификат, почта' },
+    { u: '/hosting/reyting-2027/', k: 'Хостинги', t: 'Рейтинг хостингов', d: 'Какие работают из России без перебоев' },
+    { u: '/journal/', k: 'Журнал', t: 'Статьи и инструкции', d: 'Разборы, кейсы, ответы на частые вопросы' },
+    { u: '/contact/', k: 'Контакты', t: 'Связаться с нами', d: 'Telegram, WhatsApp, почта' }
+  ].map(row).join(''); }
   function run() {
     sel = -1;
     var raw = input.value.trim(); if (!raw) return hint();
