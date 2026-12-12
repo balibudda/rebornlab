@@ -494,3 +494,65 @@ CSS += r"""
 @media (max-width:1000px){.rs-3c{grid-template-columns:1fr}.rs-stats{grid-template-columns:1fr;gap:12px}.rs-stats>div{border:0;justify-content:flex-start}}
 @media (max-width:640px){.rs-src{display:none}.rs-dead{width:40%}.rs-ok{width:62%}.rs-ok p{font-size:15px}.rs-cta{grid-template-columns:1fr}.rs-btns{grid-column:auto}.rs-cta>svg{display:none}}
 """
+
+
+# ───────────────────────── Разработка сайтов и веб-сервисов (Ник 12.12, макет «Не сайт ради сайта») ─────────────────────────
+WD_CHIPS = [('layers', 'Каталог', 'c1'), ('search', 'Умный поиск', 'c2'), ('sliders', 'Подбор', 'c3'), ('page', 'Заявка', 'c4'), ('wallet', 'Оплата', 'c5'), ('user', 'Личный кабинет', 'c6')]
+I.setdefault('wallet', ic('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>'))
+WD_ART = ('<div class="wd-art"><div class="wd-lap bk-lap"><img src="/assets/cases/vakacademy.jpg" alt=""></div><div class="wd-core">' + I['layers'] + '</div>'
+          + ''.join(f'<span class="wd-chip {c}">{I[i]}{t}</span>' for i, t, c in WD_CHIPS) + '</div>')
+WD_FLOW = ''.join(f'<div class="wd-f">{I[i]}<b>{t}</b></div>' for i, t, c in WD_CHIPS)
+WD_CASES = [('vak-academy', 'vakacademy', 'VAK.academy', ['Поиск по 3 243 записям перечня ВАК', '3 тарифа с оплатой', '3 825 страниц под поисковые запросы']),
+            ('turkprivod', 'turkprivod', 'TurkPrivod', ['Заявка и подбор аналога по фото шильдика', 'База подбора на 766 строк', '419 страниц каталога']),
+            ('ommatech', 'ommatech', 'ОММАТЕХ', ['33 325 товаров', 'Умный поиск: артикулы, раскладка, опечатки', 'Заявка с файлами до 5 шт.'])]
+wdc = ''
+for slug, img, name, pts in WD_CASES:
+    wdc += (f'<a class="gn-case rs-case" href="/cases/{slug}/"><div class="gn-case-i"><img src="/assets/cases/{img}.jpg" alt="" loading="lazy"></div><div><b>{name}</b><ul>'
+            + ''.join(f'<li>{I["check"]}{x}</li>' for x in pts) + f'</ul></div><span class="sv-go">{I["arrow"]}</span></a>')
+reg('services/web-development', {
+    'crumb': 'Разработка сайтов', 'about': 'разработкой сайтов', 'kicker': 'Разработка сайтов и веб-сервисов',
+    'h1': 'Не сайт ради сайта. <em>Инструмент, который работает.</em>',
+    'lead': 'Делаем сайты, каталоги и веб-сервисы, где у каждой страницы есть работа: продать, подобрать, принять оплату или довести заявку до нужного человека.',
+    'btn': 'Обсудить проект', 'btn2': ('Посмотреть кейсы', '#cases'), 'art': WD_ART, 'cls': 'wd',
+    'consult': ('Расскажите, <em>что должен делать ваш сайт.</em>', 'Начать можно с малого и быстро проверить идею.'),
+    'blocks': [
+        sec(k('От страницы — к работающему продукту') + f'<div class="wd-flow">{WD_FLOW}</div>', first=True),
+        sec(f'<div class="ds-sense wd-sense"><p class="ds-q">Сначала задача.<br>Потом технология.</p>'
+            + ''.join(f'<span class="wd-qq">{I[i]}{t}</span>' for i, t in [('target', 'Что человек хочет сделать?'), ('bolt', 'Что ему мешает сейчас?'), ('chart', 'Как поймём, что получилось?')]) + '</div>'),
+        sec(k('Реальные проекты') + f'<div class="gn-cases">{wdc}</div>', id_='cases'),
+        sec(k('Что мы создаём') + cards([('cart', 'Каталоги и магазины', 'Каталог, фильтры, карточки, корзина и заказы.'), ('wallet', 'Сервисы с оплатой', 'Тарифы, подписки, онлайн-оплата, чеки.'),
+                                         ('user', 'Личные кабинеты', 'Доступ, история заказов, документы и настройки.'), ('sliders', 'Подбор и калькуляторы', 'Помощь в выборе и расчёты.'),
+                                         ('gear', 'Заявки и автоматизация', 'Формы, уведомления, интеграции и сценарии.'), ('rocket', 'Первая версия продукта', 'Быстрый запуск, чтобы проверить идею на практике.')])),
+        sec(k('Выбираем подходящую технологию') + '<div class="wd-tech">' + ''.join(
+            f'<div class="sv-card cm-pl" style="--c:{c}"><i>{lg}</i><div><b>{n}</b><span>{d}</span></div></div>' for c, lg, n, d in [
+                ('#21759b', '<b class="lg-m">W</b>', 'WordPress', 'Гибкая платформа для сайтов, каталогов и блогов: быстрый запуск и простое управление.'),
+                ('#d5232b', '<b class="lg-m">Б</b>', '1С-Битрикс', 'Сложные проекты: большие каталоги, интеграция с 1С, права доступа и процессы.'),
+                ('#1f6a2a', I['code'], 'Свой код', 'Когда нужны нетиповые функции, высокая скорость или особая логика работы.')]) + '</div>'),
+        sec(k('От идеи до запуска') + steps([('Разбираемся в задаче', 'Цели, аудитория, функции и приоритеты'), ('Первая версия', 'Рабочий прототип на ваших материалах'),
+                                              ('Разработка и проверка', 'Функции, скорость и безопасность'), ('Запуск и развитие', 'Аналитика и доработки')])
+            + '<div class="wd-band">' + ''.join(f'<span>{I[i]}{t}</span>' for i, t in [('monitor', 'Первый показ — на ваших материалах'), ('phone', 'Проверка с телефона'), ('check', 'Формы и заявки тестируем'), ('code', 'Доступы и код остаются у вас')]) + '</div>'),
+        sec(k('Безопасность и надёжность') + cards([('shield', 'Проверка форм', 'Отсекаем спам и ошибочные отправки.'), ('filter', 'Ограничение обращений', 'Лимиты и блокировка вредных запросов.'),
+                                                   ('db', 'Резервные копии', 'Регулярно сохраняем сайт и базу.'), ('tg', 'Уведомления', 'Заявки приходят на почту и в Telegram.')], 'gn-4')),
+        sec(band('page', 'Мы не продаём <em>готовые шаблоны.</em>', 'Каждый проект собираем под вашу задачу: от простого сайта до веб-сервиса с оплатой, подбором и личным кабинетом.')),
+    ]})
+
+CSS += r"""
+/* ── Разработка ── */
+.wd-art{position:absolute;inset:0}
+.wd-lap{position:absolute;left:0;bottom:12%;width:44%}
+.wd-core{position:absolute;left:52%;top:34%;width:110px;height:110px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(63,179,74,.35),rgba(63,179,74,.1));border:2px solid rgba(63,179,74,.75);box-shadow:0 0 60px rgba(63,179,74,.5);transform:rotate(45deg)}.wd-core svg{width:54px;height:54px;color:#1f6a2a;transform:rotate(-45deg)}
+.wd-chip{position:absolute;display:flex;gap:8px;align-items:center;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.96);font-weight:600;font-size:13.5px;box-shadow:0 16px 30px -16px rgba(0,0,0,.45);animation:svFloat 6s ease-in-out infinite}.wd-chip svg{width:22px;height:22px;color:var(--g)}
+.wd-chip.c1{left:38%;top:6%}.wd-chip.c2{left:68%;top:2%;animation-delay:-1s}.wd-chip.c3{right:0;top:24%;animation-delay:-2s}.wd-chip.c4{right:2%;top:48%;animation-delay:-3s}.wd-chip.c5{left:64%;bottom:10%;animation-delay:-4s}.wd-chip.c6{left:30%;top:28%;animation-delay:-5s}
+.wd-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.wd-f{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px;border-radius:16px;background:linear-gradient(180deg,#f3faf2,#fbfcfb);border:1px solid var(--line);box-shadow:0 16px 30px -24px rgba(20,40,30,.45)}
+.wd-f svg{width:44px;height:44px;color:var(--g)}.wd-f b{font-size:15px}
+.wd-f:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--g2);font-weight:700;font-size:18px}
+.wd-sense{grid-template-columns:auto repeat(3,1fr)!important}.wd-qq{flex-direction:row!important;align-items:center;max-width:none!important;font-size:15px!important;padding-left:18px;border-left:1px solid var(--line)}.wd-qq svg{flex:none}
+.wd-tech{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wd-tech>*{min-width:0}.wd-tech .cm-pl b{font-size:18px!important}
+.wd-band{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;padding:16px 10px;border-radius:16px;background:linear-gradient(90deg,#eef7ec,#fbfcfb)}
+.wd-band span{display:flex;gap:12px;align-items:center;padding:0 16px;font-weight:600;font-size:14.5px;border-left:1px solid #d5ead3}.wd-band span:first-child{border:0}.wd-band svg{width:28px;height:28px;flex:none;color:var(--g)}
+@media (max-width:1180px){.wd-flow{grid-template-columns:repeat(3,1fr)}.wd-f:nth-child(3)::after{display:none}.wd-sense{grid-template-columns:1fr 1fr 1fr!important}.wd-sense .ds-q{grid-column:span 3}.wd-band{grid-template-columns:1fr 1fr;row-gap:14px}.wd-band span:nth-child(3){border:0}}
+@media (max-width:1000px){.wd-tech{grid-template-columns:1fr}}
+@media (max-width:640px){.wd-flow{grid-template-columns:1fr 1fr}.wd-f::after{display:none}.wd-sense{grid-template-columns:1fr!important}.wd-sense .ds-q{grid-column:auto}.wd-qq{border:0;padding:0}.wd-band{grid-template-columns:1fr}.wd-band span{border:0}
+ .wd-chip{font-size:11px;padding:6px 9px}.wd-chip svg{width:16px;height:16px}.wd-chip.c6,.wd-chip.c5{display:none}.wd-lap{width:52%}.wd-core{width:70px;height:70px}.wd-core svg{width:34px;height:34px}}
+"""
