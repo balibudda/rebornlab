@@ -62,6 +62,10 @@ def build(html):
         cid, h2, ctx, body = m.group(1), m.group(2), m.group(3), m.group(4)
         rows = _rows(body)
         if rows:
+            # 12.12 Ник: Бегет (партнёрка) — в списке сразу после REG.RU; в наш недельный замер он не входит, цифр не придумываем
+            k = next((i for i, r in enumerate(rows) if r['name'] == 'REG.RU'), None)
+            if k is not None and not any(r['name'] == 'Beget' for r in rows):
+                rows.insert(k + 1, dict(n=0, logo='/assets/hosting-logos/beget.png', name='Beget', pct='', fails=None, dns='—', price='—', go='/go/h-beget', page='/beget/'))
             cats.append((cid, h2, ctx, rows))
     tabs = ''.join(f'<button type="button" role="tab" data-t="{cid}" class="{"on" if k == 0 else ""}">{I[TABS.get(cid, ("srvr", ""))[0]]}{TABS.get(cid, ("", H.escape(h2)))[1]}</button>'
                    for k, (cid, h2, ctx, rows) in enumerate(cats))
@@ -73,6 +77,9 @@ def build(html):
         btn = (f'<a class="rt-go on" href="{r["go"]}" target="_blank" rel="sponsored nofollow noopener">Перейти {EXT}</a>' if own and r['go'] else
                f'<a class="rt-go" href="{r["page"]}">Подробнее {EXT}</a>' if r['page'] else '')
         good = r['fails'] == 0
+        if r['fails'] is None:   # вне замера (Бегет)
+            return (f'<tr class="nm"><td><span class="rt-n">·</span></td><td><span class="rt-h"><img src="{r["logo"]}" alt="" width="26" height="26" loading="lazy">{nm}</span></td>'
+                    f'<td colspan="4" class="rt-off">в наш недельный замер не входит</td><td>{btn}</td></tr>')
         return (f'<tr class="{"own" if own else ""}"><td><span class="rt-n">{r["n"]}</span></td><td><span class="rt-h"><img src="{r["logo"]}" alt="" width="26" height="26" loading="lazy">{nm}</span></td>'
                 f'<td class="{"g" if good else ""}">{r["pct"]} %</td><td>{r["fails"]}</td><td>{r["dns"]}</td><td>{r["price"]}</td><td>{btn}</td></tr>')
 
@@ -153,6 +160,7 @@ CSS = r"""
 .rt-h{display:flex;gap:10px;align-items:center}.rt-nm{font-size:16px;font-weight:700;color:#16201a;text-decoration:underline;text-decoration-color:#c9d3ce;text-underline-offset:3px}.rt-nm:hover{color:#1f8a3c;text-decoration-color:#1f8a3c}
 .rt-h img{width:26px;height:26px;border-radius:6px;object-fit:contain;background:#fff}.rt-h b{font-size:16px}
 .rt-own{font-style:normal;padding:3px 9px;border-radius:7px;background:#1f8a3c;color:#fff;font-size:12px;font-weight:600}
+.rt-off{color:#5c6762;font-size:14px}
 .rt-t td.g{color:#1f8a3c;font-weight:700}
 .rt-go{display:inline-flex;gap:4px;align-items:center;padding:7px 12px;border-radius:9px;background:#efeefd;color:#4b44c9;font-size:14px;font-weight:600;text-decoration:none}.rt-go svg{width:15px;height:15px}
 .rt-go.on{background:#1f8a3c;color:#fff}
