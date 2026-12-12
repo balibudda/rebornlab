@@ -68,7 +68,8 @@ def build(html):
 
     def tr(r):
         own = r['name'] == 'REG.RU'
-        nm = f'<b>{r["name"]}</b>' + ('<em class="rt-own">Пользуемся сами</em>' if own else '')
+        # 12.12 Ник: партнёрская ссылка — на названии компании (где она у нас есть), одна пометка под таблицей
+        nm = (f'<a class="rt-nm" href="{r["go"]}" target="_blank" rel="sponsored nofollow noopener">{r["name"]}</a>' if r['go'] else f'<b>{r["name"]}</b>') + ('<em class="rt-own">Пользуемся сами</em>' if own else '')
         btn = (f'<a class="rt-go on" href="{r["go"]}" target="_blank" rel="sponsored nofollow noopener">Перейти {EXT}</a>' if own and r['go'] else
                f'<a class="rt-go" href="{r["page"]}">Подробнее {EXT}</a>' if r['page'] else '')
         good = r['fails'] == 0
@@ -99,7 +100,7 @@ def build(html):
 <section class="sv-sec rt-main"><div class="sv-w">
   <div class="rt-tabs" role="tablist" aria-label="Категории">{tabs}</div>
   <div class="rt-grid"><div class="rt-left">{tables}
-    <div class="rt-note">{I["info2"]}<p><b>% без сбоя и число сбоев — это наши замеры за неделю</b>, а не гарантия качества для всех тарифов и случаев.</p></div></div>
+    <div class="rt-note">{I["info2"]}<p><b>% без сбоя и число сбоев — это наши замеры за неделю</b>, а не гарантия качества для всех тарифов и случаев. Ссылки на названиях хостингов партнёрские: если купить по ним, мы получим процент. На места в рейтинге это не влияет.</p></div></div>
   <aside class="rt-side"><div class="rt-rec"><p class="rt-rec-k">{I["crown"]}<b>Наша рекомендация</b></p><p class="rt-rec-n">REG.RU <em>Пользуемся сами</em></p>
     <p>Единственный хостинг, который рекомендуем сейчас; остальные — по результатам замеров.</p><p class="rt-rec-d">{rec_t}</p>
     <a class="rt-rec-b" href="/go/h-regru" target="_blank" rel="sponsored nofollow noopener" data-goal="regru_pick">Перейти на REG.RU {EXT}</a>
@@ -149,7 +150,8 @@ CSS = r"""
 .rt-t td{padding:10px 12px;border-top:1px solid #eef0ef;white-space:nowrap}
 .rt-t tr.own td{background:#eef8ef}
 .rt-n{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f2f4f3;font-weight:600}
-.rt-h{display:flex;gap:10px;align-items:center}.rt-h img{width:26px;height:26px;border-radius:6px;object-fit:contain;background:#fff}.rt-h b{font-size:16px}
+.rt-h{display:flex;gap:10px;align-items:center}.rt-nm{font-size:16px;font-weight:700;color:#16201a;text-decoration:underline;text-decoration-color:#c9d3ce;text-underline-offset:3px}.rt-nm:hover{color:#1f8a3c;text-decoration-color:#1f8a3c}
+.rt-h img{width:26px;height:26px;border-radius:6px;object-fit:contain;background:#fff}.rt-h b{font-size:16px}
 .rt-own{font-style:normal;padding:3px 9px;border-radius:7px;background:#1f8a3c;color:#fff;font-size:12px;font-weight:600}
 .rt-t td.g{color:#1f8a3c;font-weight:700}
 .rt-go{display:inline-flex;gap:4px;align-items:center;padding:7px 12px;border-radius:9px;background:#efeefd;color:#4b44c9;font-size:14px;font-weight:600;text-decoration:none}.rt-go svg{width:15px;height:15px}
