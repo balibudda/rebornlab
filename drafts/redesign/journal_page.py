@@ -54,8 +54,8 @@ def build(html):
 <div class="jx-top"><div><h1>Журнал лаборатории</h1><p class="sub">Разборы, кейсы и инструкции: то, что сами применяем в проектах.</p></div>
 <div class="jx-chips" role="group" aria-label="Темы">{chips}</div></div></div>
 <div class="wrap jx"><div class="jx-main"><h2 class="jx-sr">Все статьи</h2>
-<div class="jx-feat">{card(posts[0], True)}{card(posts[1], True)}</div>
-<div class="jx-grid" id="jx-grid" data-step="12">{"".join(card(x) for x in posts[2:])}</div>
+<div class="jx-feat"></div>
+<div class="jx-grid" id="jx-grid" data-step="16">{"".join(card(x) for x in posts)}</div>
 <p class="jx-morep"><button class="jx-more" id="jx-more" type="button">Показать ещё <span></span></button></p></div>
 <aside class="jx-side"><div class="jx-box"><p class="jx-box-h">Практика REBORN LAB</p><p>Пишем о реальных задачах, с которыми сталкиваемся в проектах: от сбоев хостинга до сложных доработок и восстановления сайтов.</p><ul>{side}</ul></div></aside></div>
 <script>(()=>{{const g=document.getElementById('jx-grid'),btn=document.getElementById('jx-more'),feat=document.querySelector('.jx-feat');if(!g)return;
