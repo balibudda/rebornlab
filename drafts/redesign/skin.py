@@ -88,7 +88,7 @@ if PROD:
 
 # ── стили оболочки: блоки шапки и подвала из style.css с классами и переменными nx- ──
 css = open(os.path.join(SITE, 'style.css'), encoding='utf-8').read()
-blk = css[css.index('/* ── шапка ── */'):css.index('/* ── первый экран ── */')] + css[css.index('/* подвал */'):css.index('@media (prefers-reduced-motion')]
+blk = css[css.index('/* ── шапка ── */'):css.index('/* ── первый экран ── */')] + css[css.index('/* подвал */'):css.index('@media (prefers-reduced-motion', css.index('/* подвал */'))]   # 12.12: ищем конец ПОСЛЕ подвала (выше есть своё reduced-motion у меню)
 blk = re.sub(r'\.(' + '|'.join(sorted(CLS, key=len, reverse=True)) + r')(?![\w-])', r'.nx-\1', blk)
 blk = re.sub(r'var\(--', 'var(--nx-', blk)
 blk = blk.replace('url(img/', 'url(/nx/img/')
