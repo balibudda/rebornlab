@@ -372,6 +372,8 @@ def build(html, key):
 '''
     if P.get('layout') in TOPS:
         k = new.index('<section class="sv sv-more">')
+        if P.get('noprose'):  # макет уже содержит весь текст страницы — второй раз его не показываем
+            k = new.index('</section>', k) + len('</section>')
         new = TOPS[P['layout']](P) + '\n' + new[k:]
     return html[:a + 6] + new + html[b:]
 
