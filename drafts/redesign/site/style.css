@@ -354,3 +354,11 @@ section{scroll-margin-top:80px}
 
 /* 12.12 Ник: адреса «Лепнины» и КРОСТ — текстом, без ссылки */
 .exp-d{display:block;margin-top:2px;font-size:13px;color:var(--mute);letter-spacing:.01em}
+
+/* 12.12 Ник: настоящие логотипы клиентов в «Реализованных проектах» (картинки с их сайтов; TurkPrivod и VAK.academy — как в их шапках, кодом) */
+.lg img{display:block;height:auto;max-height:36px;width:auto}
+.lg-tea img{max-height:44px}
+.tp-m{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#d3242b;color:#fff;font-weight:700;font-size:12.5px}
+.tp-t{font-weight:700;font-size:18px;letter-spacing:-.01em;color:#14213d}.tp-t span{color:#d3242b}
+.vak-m{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#0f2747;color:#fff;font-weight:800;font-size:11px}
+.lg-vak{color:#0f2747;font-weight:700;font-size:17px}
