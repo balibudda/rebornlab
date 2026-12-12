@@ -55,7 +55,7 @@ home = home.replace('https://rebornlab.ru/', '/')
 home = home.replace('href="#top" class="on">Главная', 'href="/" class="on">Главная')
 
 # ── шапка и подвал главной → общие для всех страниц (классы nx-*) ──
-CLS = ['hdr-in', 'hdr-ic', 'hdr', 'brand-r', 'brand-t', 'brand', 'nav', 'burger', 'mnav-ic', 'mnav', 'ftr-mnt', 'ftr-in', 'ftr-brand',
+CLS = ['hdr-in', 'hdr-ic', 'hdr', 'brand-r', 'brand-t', 'brand', 'nav', 'burger', 'mnav-hi-e', 'mnav-hi', 'mnav-ic', 'mnav', 'ftr-mnt', 'ftr-in', 'ftr-brand',
        'ftr-ic', 'ftr-low', 'ftr', 'fcol', 'wrap', 'on', 'sc']
 def nxcls(html):
     def fix(m):
