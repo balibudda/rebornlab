@@ -10,8 +10,8 @@ main = open(os.path.join(ROOT, 'drafts/servery-main.part.html'), encoding='utf-8
 pub = len(sys.argv) > 1 and sys.argv[1] == 'publish'
 URL = 'https://rebornlab.ru/servery/'
 TITLE = 'Настройка VPS и облачных серверов, защита от парсеров и ботов, сопровождение | REBORN LAB'
-DESC = ('Настрою VPS или облачный сервер под сайт, закрою от парсеров, сканеров и взлома без капчи, '
-        'сделаю копии в другой стране и запасной сервер. Мониторинг и сопровождение, сигнал в Telegram. Разбор бесплатно.')
+DESC = ('Настроим VPS или облачный сервер под сайт, закроем от парсеров, сканеров и взлома без капчи, '
+        'настроим копии вне хостинга и запасной сервер. Мониторинг и сопровождение, сигнал в Telegram.')
 
 head_end = tpl.index('<link rel="stylesheet"')
 head = tpl[:head_end]
