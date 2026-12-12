@@ -836,6 +836,28 @@ def opt_top(P):
   <p class="ph-p">Галерея русского искусства: удалили бэкап в открытой папке, лишние миниатюры, плагины и неиспользуемые видео, перевели фото в лёгкие форматы. Сайт стал быстрее и занимает в 4 раза меньше места.</p>
   <div class="rd-m"><div>{I["db"]}<p><b>23 → 5,3 ГБ</b><small>объём сайта</small></p></div><div>{I["gauge"]}<p><b>1,2 → 0,09 с</b><small>отдача страницы</small></p></div><div>{I["img"]}<p><b>0</b><small>битых картинок после чистки</small></p></div></div></div>
 </a></div></section>
+<section class="sv-sec" style="padding-top:0" id="calc"><div class="sv-w"><div class="oc">
+  <div class="oc-l"><p class="sv-k">Примерьте на свой сайт</p><h2 class="sv-h2">Сколько места <em>может освободиться?</em></h2>
+    <p class="ph-p">Введите, сколько сейчас занимает ваш сайт, и посмотрите, что было бы при таких же результатах, как в двух наших проектах. Это не обещание и не расчёт: что занимает место у вас, видно только после разбора.</p>
+    <label class="oc-in"><span>Ваш сайт занимает</span><input type="number" id="oc-gb" min="1" max="2000" step="1" value="40" inputmode="decimal"><b>ГБ</b></label>
+    <input type="range" id="oc-r" min="1" max="200" step="1" value="40" aria-label="Объём сайта, ГБ"></div>
+  <div class="oc-r">
+    <div class="oc-row"><div class="oc-h"><a href="/cases/funlight/">Магазин Funlight</a><span>было 86 ГБ, стало 18 ГБ</span></div>
+      <div class="oc-bar"><i class="oc-was"></i><i class="oc-now" data-k="0.2093"></i></div>
+      <p class="oc-res">Ваши <b class="oc-v">40</b> ГБ стали бы примерно <b class="oc-o" data-k="0.2093">8,4</b> ГБ</p>
+      <p class="oc-why">Что занимало место: медиатека 43 → 16 ГБ, лишние нарезки фото, база 1 023 → 845 МБ, 31 лишний плагин.</p></div>
+    <div class="oc-row"><div class="oc-h"><a href="/cases/vellum/">Галерея Vellum</a><span>было 23 ГБ, стало 5,3 ГБ</span></div>
+      <div class="oc-bar"><i class="oc-was"></i><i class="oc-now" data-k="0.2304"></i></div>
+      <p class="oc-res">Ваши <b class="oc-v">40</b> ГБ стали бы примерно <b class="oc-o" data-k="0.2304">9,2</b> ГБ</p>
+      <p class="oc-why">Что занимало место: бэкап 7,5 ГБ в открытой папке, 22 900 лишних миниатюр, тяжёлые видео, база 334 → 89 МБ.</p></div>
+    <p class="oc-note">Бывает, что лишнего почти нет — тогда так и скажем, и предложим, что ускорить без чистки.</p>
+  </div>
+</div></div></section>
+<script>(()=>{{const g=document.getElementById('oc-gb'),r=document.getElementById('oc-r');if(!g)return;
+const f=x=>x>=10?Math.round(x).toLocaleString('ru-RU'):x.toLocaleString('ru-RU',{{maximumFractionDigits:1}});
+const up=v=>{{v=Math.max(0,+v||0);document.querySelectorAll('.oc-v').forEach(e=>e.textContent=f(v));document.querySelectorAll('.oc-o').forEach(e=>e.textContent=f(v*e.dataset.k));
+document.querySelectorAll('.oc-now').forEach(e=>e.style.width=(e.dataset.k*100)+'%')}};
+g.addEventListener('input',()=>{{r.value=Math.min(200,g.value);up(g.value)}});r.addEventListener('input',()=>{{g.value=r.value;up(r.value)}});up(g.value)}})()</script>
 <section class="sv-sec" style="padding-top:0"><div class="sv-w"><p class="sv-k">Как проходит работа</p><ol class="sv-steps ph-steps op-steps">{steps}</ol></div></section>
 <section class="sv-sec" style="padding-top:0"><div class="sv-w"><div class="ph-cta op-yours">{I["shield"]}<div><h3>Сайт остаётся <em>вашим.</em></h3><p>Дизайн и адреса страниц остаются без изменений, если вы не просите иначе. Перед каждой правкой — копия, после — проверка, что всё работает.</p></div></div></div></section>
 </div>
@@ -844,6 +866,14 @@ def opt_top(P):
 
 CSS += r"""
 /* ── страница «Оптимизация» ── */
+.oc{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;padding:30px 34px;border-radius:22px;background:linear-gradient(130deg,#eef7ec,#fbfcfb 60%);border:1px solid #d6e8d2;box-shadow:0 24px 46px -34px rgba(20,40,30,.5)}.oc>*{min-width:0}
+.oc-in{display:flex;align-items:center;gap:12px;margin:20px 0 14px;font-size:16px;font-weight:600}.oc-in input{width:120px;padding:10px 14px;border-radius:12px;border:1px solid #bfd8b9;font:inherit;font-size:22px;text-align:right;background:#fff}
+.oc-in b{font-size:20px}#oc-r{width:100%;accent-color:var(--g2)}
+.oc-row{padding:16px 0;border-bottom:1px solid #d6e8d2}.oc-row:first-child{padding-top:0}
+.oc-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.oc-h a{font-weight:700;font-size:17px;color:var(--ink)}.oc-h span{font-size:14px;color:var(--ink2)}
+.oc-bar{position:relative;height:14px;border-radius:8px;background:#dfe6e1;overflow:hidden}.oc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}.oc-was{width:100%;background:repeating-linear-gradient(135deg,#d4dcd6 0 6px,#e4eae6 6px 12px)}.oc-now{background:var(--g2);transition:width .3s}
+.oc-res{margin:10px 0 4px;font-size:17px}.oc-res b{font-size:20px;color:var(--g)}.oc-why{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink2)}.oc-note{margin:14px 0 0;font-size:14.5px;color:var(--ink2)}
+@media (max-width:900px){.oc{grid-template-columns:1fr;padding:22px 18px}}
 .op-art{height:440px}
 .op-lap{width:min(420px,72%)!important;left:42%!important}
 .op-lap .sv-scr{padding:8px}.op-lap .sv-scr img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:5px}
