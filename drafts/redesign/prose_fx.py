@@ -50,6 +50,32 @@ def bold_p(b):
     return b.startswith('<p><strong>') and not re.fullmatch(r'<p><strong>.*?</strong></p>', b, re.S) and len(b) > 60
 
 
+ENG = [  # значки движков (Ник 12.12: «добавь движкам логотипы и значки где можно»)
+  (r'1С-Битрикс|Битрикс', '#d5232b', 'Б'), (r'WooCommerce', '#7f54b3', 'Wc'), (r'WordPress', '#21759b', 'W'),
+  (r'MODX', '#102c53', 'M'), (r'Тильд|Tilda', '#ff7a59', 'T'), (r'OpenCart', '#23a8e0', 'OC'),
+  (r'Webasyst|Shop-Script', '#ef8a1d', 'S'), (r'InSales', '#2f6fdb', 'In'), (r'Joomla', '#f44321', 'J'),
+  (r'PHP', '#777bb3', 'php'), (r'Linux', '#16191b', '&gt;_'), (r'Telegram', '#2aa3df', 'TG')]
+
+
+def badges(txt, many=False):
+    out = []
+    for pat, c, t in ENG:
+        m = re.match(r'\s*(' + pat + ')', txt) if not many else re.search(pat, txt)
+        if m and (many or True):
+            out.append((m.start(), f'<i class="pr-eng" style="--c:{c}" data-t="{t}" aria-hidden="true"></i>'))
+            if not many:
+                break
+    out.sort()
+    return ''.join(b for _, b in out[:3])
+
+
+def eng(html):
+    # первая ячейка таблицы и заголовки h2/h3, начинающиеся с названия движка
+    html = re.sub(r'(<tr><td>)([^<]{1,60})(</td>)', lambda m: m.group(1) + (f'<span class="pr-engs">{badges(m.group(2), True)}</span>' if badges(m.group(2), True) else '') + m.group(2) + m.group(3), html)
+    html = re.sub(r'(<h([23]) id="[^"]*">)([^<]{1,90})(</h\2>)', lambda m: m.group(1) + (badges(m.group(3)) if (m.group(2) == '3' or ':' in m.group(3)) else '') + m.group(3) + m.group(4), html)
+    return html
+
+
 def fx(html):
     a = html.find('<div class="prose">')
     if a < 0:
@@ -97,7 +123,7 @@ def fx(html):
         else:
             out.append(x)
         k += 1
-    return html[:a] + '\n'.join(out) + html[b:]
+    return html[:a] + eng('\n'.join(out)) + html[b:]
 
 
 CSS = r"""
@@ -138,5 +164,8 @@ CSS = r"""
 .sv-more .prose tr:nth-child(even) td{background:#f6f8f6}
 .pr-h3,.pr-q,.pr-cards li,.pr-steps li{min-width:0}.pr-h3 pre,.sv-more .prose pre{max-width:100%;white-space:pre}
 .sv-more .prose,.sv-more .prose>*{min-width:0;max-width:100%}
+.pr-eng{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .3em;margin-right:.45em;border-radius:.4em;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:.62em;letter-spacing:-.02em;vertical-align:.2em;font-family:Onest,sans-serif}
+.pr-eng::before{content:attr(data-t)}
+.pr-engs{display:inline-flex;gap:2px;margin-right:2px}.pr-engs .pr-eng{font-size:11px;margin-right:4px;vertical-align:1px}
 @media (max-width:800px){.pr-qs,.pr-h3s{grid-template-columns:1fr}.pr-h3{padding:20px}.sv-more .prose{font-size:16px}}
 """
