@@ -79,7 +79,7 @@ def build(html):
         good = r['fails'] == 0
         if r['fails'] is None:   # вне замера (Бегет)
             return (f'<tr class="nm"><td><span class="rt-n">·</span></td><td><span class="rt-h"><img src="{r["logo"]}" alt="" width="26" height="26" loading="lazy">{nm}</span></td>'
-                    f'<td colspan="4" class="rt-off">в наш недельный замер не входит</td><td>{btn}</td></tr>')
+                    f'<td colspan="4" class="rt-off">в замерах с 12.12 — место появится после первой полной недели</td><td>{btn}</td></tr>')
         return (f'<tr class="{"own" if own else ""}"><td><span class="rt-n">{r["n"]}</span></td><td><span class="rt-h"><img src="{r["logo"]}" alt="" width="26" height="26" loading="lazy">{nm}</span></td>'
                 f'<td class="{"g" if good else ""}">{r["pct"]} %</td><td>{r["fails"]}</td><td>{r["dns"]}</td><td>{r["price"]}</td><td>{btn}</td></tr>')
 
