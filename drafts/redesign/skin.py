@@ -164,6 +164,17 @@ shutil.copy(os.path.join(NX, 'img/favicon.svg'), os.path.join(OUT, 'assets/favic
 home = home.replace(FAV_OLD, FAV)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home)
 
+# ── хлебные крошки старых страниц → как в кейсах (Ник 12.12: «одна и та же высота») ──
+HOME_IC = svc_page.I['home']
+def nx_crumbs(html):
+    def rep(m):
+        parts = [x.strip() for x in m.group(2).split(' / ')]
+        out = []
+        for i, x in enumerate(parts):
+            out.append(x if x.startswith('<a') else f'<span>{x}</span>')
+        return f'<nav class="sv-crumb nx-crumb" aria-label="Хлебные крошки"><a href="/" aria-label="Главная">{HOME_IC}</a>›' + '›'.join(out) + '</nav>'
+    return re.sub(r'<div class="(crumbs|cs-crumbs)">(.*?)</div>', rep, html, count=1, flags=re.S)
+
 # ── все страницы сайта ──
 SKV = hashlib.md5(open(os.path.join(NX, 'skin.css'), 'rb').read() + open(os.path.join(NX, 'shell.css'), 'rb').read() + css_home.encode() + open(os.path.join(NX, 'search.js'), 'rb').read()).hexdigest()[:8]
 home = home.replace('/nx/style.css?v=11', '/nx/style.css?v=' + SKV).replace('?v=SKV', '?v=' + SKV)
@@ -204,6 +215,13 @@ for dp, dn, fn in os.walk(OUT):
             s2 = svc_icons.service_page(s2, rel)
         if rel == 'services' or rel in adv.FAST:
             s2 = adv.apply(s2, rel, n)
+        if rel == 'services':   # 12.12 Ник: «делаем быстро» — справа от заголовка, чтобы услуги были видны на первом экране
+            hb = adv.hub(); k = s2.find(hb); a0 = s2.find('<div class="wrap page-hd">')
+            if 0 <= a0 < k:
+                hd = s2[a0 + len('<div class="wrap page-hd">'):k]
+                hd = hd[:hd.rfind('</div>')]
+                s2 = s2[:a0] + '<div class="wrap svh-top"><div class="page-hd">' + hd + '</div>' + hb[len('<div class="wrap">'):-len('</div>')] + '</div>' + s2[k + len(hb):]
+        s2 = nx_crumbs(s2)
         if rel.startswith('services/') or rel.startswith('journal/'):
             s2 = s2.replace('<body', '<body data-nx="svc"', 1)
         s2 = s2.replace('</body>', '<script src="/nx/shell.js?v=1" defer></script>\n</body>', 1)

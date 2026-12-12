@@ -40,3 +40,16 @@ html{scroll-padding-top:90px}
 
 /* 12.12: плашка cookie на телефоне — текст сверху, кнопки снизу (кнопки чата больше нет, отступ справа не нужен) */
 @media (max-width:640px){.cookie:not(.mini){right:10px!important;flex-direction:column!important;align-items:stretch!important}.cookie .ck-btns .btn{flex:1}}
+
+/* 12.12 (Ник): хлебные крошки на всех страницах как в кейсах — 26 px под шапкой, тот же вид */
+.sv-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;line-height:1.5;color:var(--mute);margin:0 0 26px;font-family:var(--nx-font,inherit);letter-spacing:0;text-transform:none}
+.sv-crumb a{color:var(--mute);text-decoration:none}.sv-crumb a:hover{color:var(--g,#2f8a3a)}.sv-crumb svg{width:16px;height:16px}
+.page-hd:has(>.nx-crumb),.srv-hero:has(.nx-crumb),.cs-hero:has(.nx-crumb){padding-top:26px!important}
+.srv-hero .wrap>div:has(>.nx-crumb),.cs-hero .px-wrap:has(>.nx-crumb){padding-top:0!important;margin-top:0!important}
+/* 12.12: /services/ — блок «делаем быстро» справа от заголовка */
+.svh-top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-bottom:30px}
+.svh-top>.page-hd{padding:26px 0 0!important;margin:0}.svh-top h1{font-size:clamp(38px,4.4vw,64px)!important}
+.svh-top .ad-hub{grid-template-columns:1fr;margin:26px 0 0;gap:22px;padding:26px 28px}
+.svh-top .ad-hub-l{gap:18px}.svh-top .ad-clock{width:64px;height:64px}.svh-top .ad-clock svg{width:34px;height:34px}.svh-top .ad-hub-l b{font-size:clamp(20px,1.9vw,26px)}
+@media (max-width:1100px){.svh-top{grid-template-columns:1fr;gap:0}.svh-top .ad-hub{margin-top:24px}}
+.svh-top{align-items:start}.srv-hero:has(.nx-crumb) .wrap{align-items:start!important}
