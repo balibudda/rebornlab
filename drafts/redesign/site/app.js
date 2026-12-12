@@ -13,18 +13,21 @@
   m.addEventListener('click', e => { if (e.target.closest('a')) close() })
   addEventListener('resize', () => { if (innerWidth > 1180) close() })
 
+  // 12.12: точек под каруселью больше нет — без них скрипт падал и не доходил до «Ещё услуги»
   const t = document.getElementById('track'), dots = document.getElementById('dots')
+  if (!t) return
   const cards = [...t.children]
-  cards.forEach(() => dots.appendChild(document.createElement('i')))
+  if (dots) cards.forEach(() => dots.appendChild(document.createElement('i')))
   const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(t).columnGap || 20)
-  document.getElementById('prev').onclick = () => t.scrollBy({ left: -step(), behavior: 'smooth' })
-  document.getElementById('next').onclick = () => {
+  const pv = document.getElementById('prev'), nx = document.getElementById('next')
+  if (pv) pv.onclick = () => t.scrollBy({ left: -step(), behavior: 'smooth' })
+  if (nx) nx.onclick = () => {
     const end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4
     end ? t.scrollTo({ left: 0, behavior: 'smooth' }) : t.scrollBy({ left: step(), behavior: 'smooth' })
   }
   const mark = () => {
     const i = Math.round(t.scrollLeft / step())
-    ;[...dots.children].forEach((d, k) => d.classList.toggle('on', k === i))
+    if (dots) [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i))
   }
   t.addEventListener('scroll', mark, { passive: true }); mark()
 
