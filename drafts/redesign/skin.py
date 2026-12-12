@@ -22,6 +22,7 @@ import mission_page
 import rating_page
 import go_links
 import nofollow
+import flow_block
 import prose_fx
 import cases_page
 import adv
@@ -104,7 +105,7 @@ shell_css = ('/* оболочка нового дизайна для внутр�
              + blk
              + '@media (max-width:1180px){.nx-hdr .nx-hdr-ic{display:flex!important;margin-left:auto;margin-right:14px}.nx-hdr-ic a{display:none!important}}\n')
 open(os.path.join(NX, 'shell.css'), 'w', encoding='utf-8').write(shell_css)
-open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + migr_page.CSS + sec_page.CSS + journal_page.CSS + auto_page.CSS + tg_page.CSS + ai_page.CSS + fix_page.CSS + restore_page.CSS + mission_page.CSS + rating_page.CSS + go_links.CSS + prose_fx.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
+open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + migr_page.CSS + sec_page.CSS + journal_page.CSS + auto_page.CSS + tg_page.CSS + ai_page.CSS + fix_page.CSS + restore_page.CSS + mission_page.CSS + rating_page.CSS + go_links.CSS + prose_fx.CSS + cases_page.CSS + adv.CSS + about_page.CSS + flow_block.CSS)
 open(os.path.join(NX, 'shell.js'), 'w', encoding='utf-8').write(r"""// меню и подсветка раздела в новой шапке
 (() => {
   const h = document.querySelector('.nx-hdr'); if (!h) return
@@ -238,6 +239,8 @@ for dp, dn, fn in os.walk(OUT):
             s2 = svc_icons.service_page(s2, rel)
         if rel == 'services' or rel in adv.FAST:
             s2 = adv.apply(s2, rel, n)
+        if rel == 'services':   # 12.12 Ник (Image #83): «Как мы работаем» по макету
+            s2 = flow_block.apply(s2)
         if rel == 'services':   # 12.12 Ник: «делаем быстро» — справа от заголовка, чтобы услуги были видны на первом экране
             hb = adv.hub(); k = s2.find(hb); a0 = s2.find('<div class="wrap page-hd">')
             if 0 <= a0 < k:
