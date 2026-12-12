@@ -37,3 +37,6 @@ html{scroll-padding-top:90px}
 
 /* 12.12: страницы хостингов — широкая таблица в .card.seo листается внутри, страница не шире экрана */
 .pw .card.seo{min-width:0;max-width:100%;overflow-x:auto}
+
+/* 12.12: плашка cookie на телефоне — текст сверху, кнопки снизу (кнопки чата больше нет, отступ справа не нужен) */
+@media (max-width:640px){.cookie:not(.mini){right:10px!important;flex-direction:column!important;align-items:stretch!important}.cookie .ck-btns .btn{flex:1}}
