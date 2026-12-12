@@ -77,3 +77,8 @@ drafts/covers-old/
 drafts/EDITORIAL.md
 drafts/REVIEWS-0612.md
 _removed-*/
+
+# 12.12: редизайн — исходники в git (сборка на se), временный профиль Chrome и кэш питона не класть
+drafts/redesign/site/p2-*/
+drafts/redesign/__pycache__/
+drafts/redesign/site/*.png
