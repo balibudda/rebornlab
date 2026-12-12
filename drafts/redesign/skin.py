@@ -17,6 +17,8 @@ import auto_page
 import tg_page
 import ai_page
 import fix_page
+import restore_page
+import mission_page
 import prose_fx
 import cases_page
 import adv
@@ -99,7 +101,7 @@ shell_css = ('/* оболочка нового дизайна для внутр�
              + blk
              + '@media (max-width:1180px){.nx-hdr .nx-hdr-ic{display:flex!important;margin-left:auto;margin-right:14px}.nx-hdr-ic a{display:none!important}}\n')
 open(os.path.join(NX, 'shell.css'), 'w', encoding='utf-8').write(shell_css)
-open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + migr_page.CSS + sec_page.CSS + journal_page.CSS + auto_page.CSS + tg_page.CSS + ai_page.CSS + fix_page.CSS + prose_fx.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
+open(os.path.join(NX, 'skin.css'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.css'), encoding='utf-8').read() + svc_icons.CSS + svc_page.CSS + gen_pages.CSS + migr_page.CSS + sec_page.CSS + journal_page.CSS + auto_page.CSS + tg_page.CSS + ai_page.CSS + fix_page.CSS + restore_page.CSS + mission_page.CSS + prose_fx.CSS + cases_page.CSS + adv.CSS + about_page.CSS)
 open(os.path.join(NX, 'shell.js'), 'w', encoding='utf-8').write(r"""// меню и подсветка раздела в новой шапке
 (() => {
   const h = document.querySelector('.nx-hdr'); if (!h) return
@@ -188,6 +190,11 @@ SKV = hashlib.md5(open(os.path.join(NX, 'skin.css'), 'rb').read() + open(os.path
 home = home.replace('/nx/style.css?v=11', '/nx/style.css?v=' + SKV).replace('?v=SKV', '?v=' + SKV)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home)
 HEAD_ADD = ('' if PROD else '<meta name="robots" content="noindex, nofollow">\n') + '<link rel="stylesheet" href="/nx/shell.css?v=' + SKV + '">\n<link rel="stylesheet" href="/nx/skin.css?v=' + SKV + '">\n'
+# 12.12 Ник: новая страница /missiya/ — из собранной about/index.html (шапка, подвал, Метрика), в меню «Миссия»
+_ab = os.path.join(OUT, 'about', 'index.html')
+if os.path.exists(_ab):
+    os.makedirs(os.path.join(OUT, 'missiya'), exist_ok=True)
+    open(os.path.join(OUT, 'missiya', 'index.html'), 'w', encoding='utf-8').write(mission_page.page(open(_ab, encoding='utf-8').read()))
 n = bad = 0
 for dp, dn, fn in os.walk(OUT):
     if dp.startswith(NX):

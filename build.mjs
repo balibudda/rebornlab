@@ -824,7 +824,7 @@ for (const f of ['favicon.svg', 'og.jpg', 'logo.png', 'svoya-liniya-logo.jpg', '
 const HOSTING_PAGES = existsSync(path.join(ROOT, 'hosting')) ? readdirSync(path.join(ROOT, 'hosting')).filter((d) => existsSync(path.join(ROOT, 'hosting', d, 'index.html'))).sort() : []
 const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыто для индексации (страница собирается в ~/WebstormProjects/wb-dossier)
   ['/cases/', today, '0.9'], ...CASES.map((c) => [`/cases/${c.slug}/`, today, '0.7']), ['/instrumenty/', today, '0.6'],
-  ['/journal/', POSTS[0]?.date || today, '0.8'], ['/about/', today, '0.5'], ['/contact/', today, '0.6'], ['/beget/', today, '0.9'], ['/beget/server/', today, '0.8'], ['/beget/vosstanovit/', today, '0.8'], ['/beget/voprosy/', today, '0.8'], ['/vosstanovlenie-sajta/', today, '0.8'], ['/monitoring-saitov/', today, '0.9'], ['/servery/', today, '0.9'], ['/hosting/', today, '0.8'], ...HOSTING_PAGES.map((h) => [`/hosting/${h}/`, today, '0.7']), ['/beget/pravila/', today, '0.4'], ['/oferta/', today, '0.3'],
+  ['/journal/', POSTS[0]?.date || today, '0.8'], ['/about/', today, '0.5'], ['/missiya/', today, '0.5'], ['/contact/', today, '0.6'], ['/beget/', today, '0.9'], ['/beget/server/', today, '0.8'], ['/beget/vosstanovit/', today, '0.8'], ['/beget/voprosy/', today, '0.8'], ['/vosstanovlenie-sajta/', today, '0.8'], ['/monitoring-saitov/', today, '0.9'], ['/servery/', today, '0.9'], ['/hosting/', today, '0.8'], ...HOSTING_PAGES.map((h) => [`/hosting/${h}/`, today, '0.7']), ['/beget/pravila/', today, '0.4'], ['/oferta/', today, '0.3'],
   ['/services/', today, '0.9'], ...SERVICES.map((s) => [`/services/${s.slug}/`, today, '0.8']), ...SVC_NEW.map((p) => [`/services/${p.slug}/`, p.updated || today, '0.8']), ['/karta-sajta/', today, '0.3'], ...POSTS.map((p) => [`/journal/${p.slug}/`, p.updated || p.date, '0.7'])]
 // 09.11 (Ник): поиск по всему сайту — индекс /search.json (страницы, услуги, статьи, вопросы); noindex и закрытое сюда не попадает
 {
@@ -835,7 +835,8 @@ const urls = [['/', today, '1.0'], // 20.11 (Ник): досье WB открыт
     { t: 'Можно ли восстановить сайт', u: '/beget/vosstanovit/', d: 'Что сохранилось в веб-архиве и Яндекс Картинках', k: 'Бегет' },
     { t: 'Вопросы и ответы', u: '/beget/voprosy/', d: 'Сайт, почта, домен, копии, переезд', k: 'Бегет' },
     { t: 'Проверка сайта: открывается ли он у всех', u: '/monitoring-saitov/', d: 'Открывается ли сайт в России и из-за рубежа, хостинг, сертификат, домен, почта: и как исправить ошибку', k: 'Инструмент' },
-    { t: 'Серверы и защита сайта', u: '/servery/', d: 'Настройка VPS и облака, защита от парсеров, ботов и взлома, копии, запасной сервер, сопровождение', k: 'Услуги' },
+    { t: 'Миссия REBORN LAB', u: '/missiya/', d: 'Во что мы верим: сайт — актив бизнеса, понятные технологии, результат важнее обещаний', k: 'Студия' },
+  { t: 'Серверы и защита сайта', u: '/servery/', d: 'Настройка VPS и облака, защита от парсеров, ботов и взлома, копии, запасной сервер, сопровождение', k: 'Услуги' },
     { t: 'Мониторинг хостингов', u: '/hosting/', d: 'Какой хостинг не работает сейчас: панели, DNS и сайты клиентов', k: 'Инструмент' },
     ...HOSTING_PAGES.map((h) => { const f = readFileSync(path.join(ROOT, 'hosting', h, 'index.html'), 'utf8'); const n = (f.match(/<h1>Проверка ([^:<]+):/) || [])[1]
       if (!n) { const tt = ((f.match(/<title>([^<]+)<\/title>/) || [])[1] || h).replace(/\s*[|—]\s*REBORN LAB.*$/, '').trim(); const dd = (f.match(/name="description" content="([^"]+)"/) || [])[1] || ''; return { t: tt, u: `/hosting/${h}/`, d: dd, k: 'Рейтинг' } }   // 05.12: рейтинги — своё название, а не «Мониторинг reyting-2027»
