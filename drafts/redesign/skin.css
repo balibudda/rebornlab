@@ -72,3 +72,6 @@ figcaption{font-size:14px!important}
 .gn-lim p,.gn-lim li,.op-pains span{font-size:14.5px!important}
 .sv-crumb span,.sv-crumb a{font-size:14px!important}
 @media (max-width:640px){.nx-brand-t small{font-size:10px!important}.cookie p{font-size:13.5px!important}}
+
+/* 13.12: длинные имена в коде внутри текста переносятся, не распирают страницу на телефоне */
+.prose :not(pre)>code{overflow-wrap:anywhere}
