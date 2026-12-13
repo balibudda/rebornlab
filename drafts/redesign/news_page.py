@@ -86,15 +86,15 @@ def art_wp_users(cfg=None):
 
 def art_server(cfg=None):
     led = ''.join(f'<i style="top:{t}%"></i>' for t in (16, 34, 52, 70, 88))
-    rack = ''.join(f'<div class="sv-rk" style="top:{y}%"><b></b><b></b><b></b></div>' for y in (6, 30, 54, 78))
-    nlogo = ('<svg class="sv-n" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4 94 29v52L50 106 6 81V29z" fill="#0f9d3a" stroke="#7af08f" stroke-width="3"/>'
+    rack = ''.join(f'<div class="nsv-rk" style="top:{y}%"><b></b><b></b><b></b></div>' for y in (6, 30, 54, 78))
+    nlogo = ('<svg class="nsv-n" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4 94 29v52L50 106 6 81V29z" fill="#0f9d3a" stroke="#7af08f" stroke-width="3"/>'
              '<path d="M35 77V33h6l20 30V33h6v44h-6L41 47v30z" fill="#fff"/></svg>')
-    php = '<svg class="sv-php" viewBox="0 0 160 84" aria-hidden="true"><ellipse cx="80" cy="42" rx="77" ry="39" fill="#7a86b8" stroke="#3f4d82" stroke-width="3"/><text x="80" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="44" fill="#fff" stroke="#232a4a" stroke-width="1.5">php</text></svg>'
-    term = ('<div class="sv-term"><div class="sv-tbar"><i></i><i></i><i></i></div><pre>'
+    php = '<svg class="nsv-php" viewBox="0 0 160 84" aria-hidden="true"><ellipse cx="80" cy="42" rx="77" ry="39" fill="#7a86b8" stroke="#3f4d82" stroke-width="3"/><text x="80" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="44" fill="#fff" stroke="#232a4a" stroke-width="1.5">php</text></svg>'
+    term = ('<div class="nsv-term"><div class="nsv-tbar"><i></i><i></i><i></i></div><pre>'
             '<span class="c">$ nginx -v</span>\n<span>  nginx/1.24.0</span>\n\n<span class="c">$ dpkg -l nginx | tail -1</span>\n<span>  nginx  <b>1.24.0-2ubuntu7.21</b></span></pre></div>')
-    badge = f'<div class="sv-badge">{IC("shield")}<span>Исправления<br>установлены</span></div>'
-    return (f'<div class="sv" aria-hidden="true"><div class="sv-rack">{rack}</div>{term}{badge}'
-            f'<div class="sv-box"><div class="sv-grill"></div>{nlogo}{php}<div class="sv-leds">{led}</div></div></div>')
+    badge = f'<div class="nsv-badge">{IC("shield")}<span>Исправления<br>установлены</span></div>'
+    return (f'<div class="nsv" aria-hidden="true"><div class="nsv-rack">{rack}</div>{term}{badge}'
+            f'<div class="nsv-box"><div class="nsv-grill"></div>{nlogo}{php}<div class="nsv-leds">{led}</div></div></div>')
 
 
 def art_form(cfg):
@@ -126,9 +126,9 @@ def art_webmaster(cfg):
 
 
 def art_php(cfg):
-    return ('<div class="ph" aria-hidden="true"><div class="ph-win"><div class="fa-bar"><i></i><i></i><i></i></div>'
-            '<pre><span>&lt;?php</span>\n<span>echo PHP_VERSION;</span>\n<span class="ph-c">// 8.4 — оптимально для 2027</span></pre></div>'
-            '<div class="ph-tile"><b>PHP</b><i></i></div><div class="ph-stand"></div></div>')
+    return ('<div class="npx" aria-hidden="true"><div class="npx-win"><div class="fa-bar"><i></i><i></i><i></i></div>'
+            '<pre><span>&lt;?php</span>\n<span>echo PHP_VERSION;</span>\n<span class="npx-c">// 8.4 — оптимально для 2027</span></pre></div>'
+            '<div class="npx-tile"><b>PHP</b><i></i></div><div class="npx-stand"></div></div>')
 
 
 ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster, 'php': art_php}
@@ -248,7 +248,7 @@ def build(html, rel):
     hd = html[a + len('<article><div class="wrap page-hd">'):b]
     prose = html[b + len('<div class="wrap"><div class="prose">'):e]
     prose = re.sub(r'</div></div>\s*$', '', prose.rstrip())
-    crumb = re.search(r'<nav class="sv-crumb.*?</nav>', hd, re.S)
+    crumb = re.search(r'<nav class="nsv-crumb.*?</nav>', hd, re.S)
     kick = re.search(r'<div class="kicker"[^>]*>(.*?)</div>', hd, re.S)
     h1 = re.search(r'<h1[^>]*>(.*?)</h1>', hd, re.S)
     author = re.search(r'<p style="margin:12px 0 0;font-size:14px[^"]*">(.*?)</p>', hd, re.S)
@@ -417,7 +417,7 @@ CSS = r'''
 .nw-tl li{text-align:left}.nw-dot{position:absolute;left:-32px;top:2px;margin:0}
 .nw-pair{grid-template-columns:1fr}
 .wa{aspect-ratio:auto;max-width:440px;margin:0 auto;padding-bottom:6px}.wa-win{position:relative;left:0;top:0;width:100%;transform:none}.wa-stand,.wa-leaf{display:none}.wa-lens{width:28%;left:62%;top:46%}
-.sv{max-width:440px;margin:0 auto}
+.nsv{max-width:440px;margin:0 auto}
 }
 @media (max-width:640px){.nw h1{font-size:clamp(30px,8.6vw,40px)}.nw-lead{font-size:16.5px}.nw-chk li{grid-template-columns:26px 1fr}.nw-chk li span{grid-column:2}.nw-short dl>div{grid-template-columns:80px 1fr}}
 /* вкладки с командами */
@@ -435,23 +435,23 @@ CSS = r'''
 .nw .nw-ok li{display:flex;gap:10px;align-items:flex-start;margin:0!important;padding:0!important;font-size:15.5px;line-height:1.45}
 .nw .nw-ok li::before{display:none!important}.nw-ok .nw-ic{width:24px;height:24px;flex:none;color:var(--nwg2)}
 /* иллюстрация «сервер» */
-.sv{position:relative;width:100%;max-width:560px;margin-left:auto;aspect-ratio:560/430}
-.sv-rack{position:absolute;inset:0 0 18% 30%;border-radius:18px;background:linear-gradient(90deg,#e9ecea,#f7f8f7);overflow:hidden;opacity:.85}
-.sv-rk{position:absolute;left:8%;right:8%;height:18%;border-radius:6px;background:linear-gradient(180deg,#dfe3e0,#cfd4d1);display:flex;justify-content:flex-end;align-items:center;gap:6%;padding-right:8%}
-.sv-rk b{width:7px;height:7px;border-radius:50%;background:#5fe26f;box-shadow:0 0 8px #5fe26f}
-.sv-term{position:absolute;left:12%;top:12%;width:68%;background:#25292b;border-radius:14px;box-shadow:0 26px 50px -24px rgba(0,0,0,.6);border:1px solid #3a3f42;z-index:2}
-.sv-tbar{display:flex;gap:7px;padding:11px 14px}.sv-tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.sv-tbar i:nth-child(2){background:#febc2e}.sv-tbar i:nth-child(3){background:#28c840}
-.nw .sv-term pre{margin:0!important;padding:4px 18px 18px!important;background:none!important;border:0!important;color:#e9ecea;font-size:clamp(10px,1.25vw,16px);line-height:1.5;white-space:pre;overflow:hidden}
-.sv-term .c{color:#fff}.sv-term b{color:#7af08f;font-weight:600}
-.sv-badge{position:absolute;right:0;top:4%;z-index:3;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#2f9a3c,#1f7a2c);color:#fff;font-weight:700;font-size:clamp(12px,1.3vw,17px);line-height:1.2;padding:12px 18px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(31,107,42,.7);border:2px solid #b9f0b4}
-.sv-badge .nw-ic{width:34px;height:34px;stroke-width:1.8}
-.sv-badge::after{content:"";position:absolute;left:30px;bottom:-10px;width:18px;height:18px;background:#1f7a2c;transform:rotate(45deg);border-right:2px solid #b9f0b4;border-bottom:2px solid #b9f0b4}
-.sv-box{position:absolute;left:2%;right:2%;top:54%;height:34%;border-radius:12px;background:linear-gradient(180deg,#5b6064,#2c3033 30%,#1d2023);box-shadow:0 30px 50px -26px rgba(0,0,0,.6);display:flex;align-items:center;gap:6%;padding:0 6%;z-index:1}
-.sv-grill{width:26%;height:62%;border-radius:6px;background-color:#15181a;background-image:radial-gradient(#3b4044 1.6px,transparent 1.8px);background-size:7px 7px}
-.sv-n{width:13%;filter:drop-shadow(0 0 14px rgba(76,194,79,.8))}
-.sv-php{width:22%}
-.sv-leds{position:relative;margin-left:auto;width:12px;height:70%}.sv-leds i{position:absolute;left:0;width:10px;height:10px;border-radius:50%;background:#5fe26f;box-shadow:0 0 10px #5fe26f}
-@media (max-width:900px){.sv{max-width:460px;margin:0 auto}}
+.nsv{position:relative;width:100%;max-width:560px;margin-left:auto;aspect-ratio:560/430}
+.nsv-rack{position:absolute;inset:0 0 18% 30%;border-radius:18px;background:linear-gradient(90deg,#e9ecea,#f7f8f7);overflow:hidden;opacity:.85}
+.nsv-rk{position:absolute;left:8%;right:8%;height:18%;border-radius:6px;background:linear-gradient(180deg,#dfe3e0,#cfd4d1);display:flex;justify-content:flex-end;align-items:center;gap:6%;padding-right:8%}
+.nsv-rk b{width:7px;height:7px;border-radius:50%;background:#5fe26f;box-shadow:0 0 8px #5fe26f}
+.nsv-term{position:absolute;left:12%;top:12%;width:68%;background:#25292b;border-radius:14px;box-shadow:0 26px 50px -24px rgba(0,0,0,.6);border:1px solid #3a3f42;z-index:2}
+.nsv-tbar{display:flex;gap:7px;padding:11px 14px}.nsv-tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.nsv-tbar i:nth-child(2){background:#febc2e}.nsv-tbar i:nth-child(3){background:#28c840}
+.nw .nsv-term pre{margin:0!important;padding:4px 18px 18px!important;background:none!important;border:0!important;color:#e9ecea;font-size:clamp(10px,1.25vw,16px);line-height:1.5;white-space:pre;overflow:hidden}
+.nsv-term .c{color:#fff}.nsv-term b{color:#7af08f;font-weight:600}
+.nsv-badge{position:absolute;right:0;top:4%;z-index:3;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#2f9a3c,#1f7a2c);color:#fff;font-weight:700;font-size:clamp(12px,1.3vw,17px);line-height:1.2;padding:12px 18px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(31,107,42,.7);border:2px solid #b9f0b4}
+.nsv-badge .nw-ic{width:34px;height:34px;stroke-width:1.8}
+.nsv-badge::after{content:"";position:absolute;left:30px;bottom:-10px;width:18px;height:18px;background:#1f7a2c;transform:rotate(45deg);border-right:2px solid #b9f0b4;border-bottom:2px solid #b9f0b4}
+.nsv-box{position:absolute;left:2%;right:2%;top:54%;height:34%;border-radius:12px;background:linear-gradient(180deg,#5b6064,#2c3033 30%,#1d2023);box-shadow:0 30px 50px -26px rgba(0,0,0,.6);display:flex;align-items:center;gap:6%;padding:0 6%;z-index:1}
+.nsv-grill{width:26%;height:62%;border-radius:6px;background-color:#15181a;background-image:radial-gradient(#3b4044 1.6px,transparent 1.8px);background-size:7px 7px}
+.nsv-n{width:13%;filter:drop-shadow(0 0 14px rgba(76,194,79,.8))}
+.nsv-php{width:22%}
+.nsv-leds{position:relative;margin-left:auto;width:12px;height:70%}.nsv-leds i{position:absolute;left:0;width:10px;height:10px;border-radius:50%;background:#5fe26f;box-shadow:0 0 10px #5fe26f}
+@media (max-width:900px){.nsv{max-width:460px;margin:0 auto}}
 .nw .nw-toc a,.nw .nw-toc a:visited{color:var(--ink-2,#3b4146)!important;text-decoration:none!important}
 .nw .nw-toc a.on{color:var(--ink,#16191b)!important}
 .nw-side-h{font-size:20px!important}
@@ -590,19 +590,19 @@ CSS = r'''
 .nw .nw-lk a{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--ink,#16191b)!important;text-decoration:none!important;font-size:15px;line-height:1.4}
 .nw .nw-lk a span{color:var(--nwg2);font-size:20px}.nw .nw-lk a:hover{color:var(--nwg)!important}
 /* иллюстрация «PHP» */
-.ph{position:relative;width:100%;max-width:560px;margin-left:auto;aspect-ratio:560/360}
-.ph-win{position:absolute;left:2%;top:4%;width:70%;background:#25292b;border:1px solid #3a3f42;border-radius:16px;box-shadow:0 30px 60px -26px rgba(0,0,0,.6);transform:perspective(1400px) rotateY(-10deg) rotateX(4deg);transform-origin:left center;overflow:hidden;z-index:2}
-.ph-win .fa-bar{border-bottom:0}
-.nw .ph-win pre{margin:0!important;padding:10px 26px 30px!important;background:none!important;border:0!important;color:#eef0ef;font-size:clamp(12px,1.3vw,17px);line-height:1.7;font-style:italic;white-space:pre;overflow:hidden}
-.ph-c{color:#7af08f}
-.ph-tile{position:absolute;right:0;top:12%;width:30%;aspect-ratio:1;background:linear-gradient(160deg,#fff,#eef0ef);border-radius:22%;box-shadow:0 24px 40px -18px rgba(0,0,0,.35);display:grid;place-content:center;justify-items:center;z-index:3;transform:rotate(4deg)}
-.ph-tile b{font-size:clamp(28px,3.6vw,48px);font-weight:900;font-style:italic;letter-spacing:-.02em;color:#16191b;line-height:1}
-.ph-tile i{display:block;width:70%;height:6px;border-radius:6px;background:var(--nwg2);margin-top:6px;transform:rotate(-4deg)}
-.ph-stand{position:absolute;left:10%;right:10%;bottom:6%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#e3e0d9,#d2cdc3 60%,transparent 72%)}
+.npx{position:relative;width:100%;max-width:560px;margin-left:auto;aspect-ratio:560/360}
+.npx-win{position:absolute;left:2%;top:4%;width:70%;background:#25292b;border:1px solid #3a3f42;border-radius:16px;box-shadow:0 30px 60px -26px rgba(0,0,0,.6);transform:perspective(1400px) rotateY(-10deg) rotateX(4deg);transform-origin:left center;overflow:hidden;z-index:2}
+.npx-win .fa-bar{border-bottom:0}
+.nw .npx-win pre{margin:0!important;padding:10px 26px 30px!important;background:none!important;border:0!important;color:#eef0ef;font-size:clamp(12px,1.3vw,17px);line-height:1.7;font-style:italic;white-space:pre;overflow:hidden}
+.npx-c{color:#7af08f}
+.npx-tile{position:absolute;right:0;top:12%;width:30%;aspect-ratio:1;background:linear-gradient(160deg,#fff,#eef0ef);border-radius:22%;box-shadow:0 24px 40px -18px rgba(0,0,0,.35);display:grid;place-content:center;justify-items:center;z-index:3;transform:rotate(4deg)}
+.npx-tile b{font-size:clamp(28px,3.6vw,48px);font-weight:900;font-style:italic;letter-spacing:-.02em;color:#16191b;line-height:1}
+.npx-tile i{display:block;width:70%;height:6px;border-radius:6px;background:var(--nwg2);margin-top:6px;transform:rotate(-4deg)}
+.npx-stand{position:absolute;left:10%;right:10%;bottom:6%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#e3e0d9,#d2cdc3 60%,transparent 72%)}
 @media (max-width:1100px){.nw-row{grid-template-columns:1fr}}
-@media (max-width:900px){.ph{max-width:460px;margin:0 auto}.nw-ban{grid-template-columns:auto 1fr;gap:14px}.nw .nw-ban p{border:0;padding:0}.nw-ban span{grid-column:1/-1}}
+@media (max-width:900px){.npx{max-width:460px;margin:0 auto}.nw-ban{grid-template-columns:auto 1fr;gap:14px}.nw .nw-ban p{border:0;padding:0}.nw-ban span{grid-column:1/-1}}
 @media (max-width:640px){.nw .nw-ver ol{grid-template-columns:1fr 1fr;gap:10px}.nw .nw-ver ol::before{display:none}.nw-ver .nw-dot{display:none}.nw-ver li>div{height:auto}
 .nw-don-in{grid-template-columns:1fr;justify-items:center}.nw .nw-don ul{width:100%}
 .nw-kor{grid-template-columns:1fr;gap:8px}.nw .nw-kor-h{border:0;padding:0}
-.ph{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}.ph-win{position:relative;left:0;top:0;width:100%;transform:none}.ph-tile{display:none}.ph-stand{display:none}}
+.npx{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}.npx-win{position:relative;left:0;top:0;width:100%;transform:none}.npx-tile{display:none}.npx-stand{display:none}}
 '''
