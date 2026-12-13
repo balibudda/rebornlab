@@ -58,7 +58,7 @@ def logo(slug, name):
     return f'<img class="hl-logo" src="/assets/hosting-logos/{LOGOS[slug]}" alt="{html.escape(name)}" width="28" height="28" loading="lazy">' if slug in LOGOS else ''
 
 
-TRUST = {'regru', 'timeweb', 'sprinthost', 'mchost', 'majordomo', 'ihc', 'jino', 'ruweb', 'netangels', 'spaceweb', 'fornex', 'vdsina', 'adminvps', 'firstvds'}   # 21.11 Ник: партнёрские ссылки всем, у кого они есть (nofollow); рекомендуем только REG.RU
+TRUST = {'regru', 'beget', 'timeweb', 'sprinthost', 'mchost', 'majordomo', 'ihc', 'jino', 'ruweb', 'netangels', 'spaceweb', 'fornex', 'vdsina', 'adminvps', 'firstvds'}   # 21.11 Ник: партнёрские ссылки всем, у кого они есть (nofollow); рекомендуем только REG.RU
 
 
 def name_link(r):
@@ -113,6 +113,14 @@ trs = ''.join(
     f'<td class="num" data-l="DNS">{str(r["dns"]) + " мс" if r["dns"] is not None else "не проверяем"}</td>'
     f'<td class="num" data-l="Цена">{_price(r)}</td></tr>'
     for i, r in enumerate(rows))
+# 13.12 Ник: «в списке добавь Бегет тоже и партнёрскую ссылку» — пока нет недели замеров, строка без места сразу после REG.RU
+BEGET_ROW = ('<tr><td class="pl">—</td><td class="hc"><div class="hn">' + logo('beget', 'Beget') +
+             '<div><a href="/go/h-beget" target="_blank" rel="sponsored nofollow noopener">Beget</a>'
+             '<div class="ty">хостинг · в замерах с 12.12, место появится после первой полной недели</div></div></div></td>'
+             '<td class="num" data-l="Без сбоев">—</td><td class="num" data-l="DNS">—</td><td class="num" data-l="Цена">—</td></tr>')
+if 'beget' not in {r['slug'] for r in rows}:
+    _k = trs.find('/hosting/regru/'); _e = trs.find('</tr>', _k) + 5 if _k >= 0 else 0
+    trs = trs[:_e] + BEGET_ROW + trs[_e:]
 top3 = ', '.join(r['name'] for r in rows[:3])
 desc = (f'Рейтинг 27 хостингов по доступности за неделю {per}: панель и DNS, 336 проверок у каждого из России без VPN. '
         f'Без сбоев — {pl(len(clean), "хостинг", "хостинга", "хостингов")}. Обновляется по понедельникам.')[:160]
