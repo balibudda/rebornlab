@@ -305,7 +305,7 @@ def _tabs(t):
 
 
 def _stats(t):
-    it = ''.join(f'<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>' for a, b in t['items'])
+    it = ''.join(f'<div><b>{re.sub(r"(?<=\d) (?=\d)", "\u00a0", H.escape(a))}</b><span>{H.escape(b)}</span></div>' for a, b in t['items'])
     note = f'<p class="nw-st-n">{IC("check")}<span>{H.escape(t["note"])}</span></p>' if t.get('note') else ''
     return f'<div class="nw-stats"><div class="nw-st">{it}</div>{note}</div>'
 
@@ -410,6 +410,13 @@ def build(html, rel):
     prose = _checklist(prose, cfg.get('checklist_h', 'Чек-лист'))
     if cfg.get('tabs'):
         prose = prose.replace('<div data-nw="tabs"></div>', _tabs(cfg['tabs']))
+        # блок кода в тексте, целиком повторённый во вкладках, на странице не показываем (в md остаётся)
+        tl = {re.sub(r'\s+', ' ', l).strip() for x in cfg['tabs']['items'] for l in x.get('code', [])}
+        def _dup(m):
+            body = H.unescape(re.sub(r'<[^>]+>', '', m.group(0)))
+            ls = [re.sub(r'\s+', ' ', l).strip() for l in body.split('\n') if l.strip()]
+            return '' if ls and all(l in tl for l in ls) else m.group(0)
+        prose = re.sub(r'<pre>(?:(?!</pre>).)*</pre>', _dup, prose, flags=re.S)
     prose = re.sub(r'<p>\s*<div data-nw="[^"]*"></div>\s*</p>', '', prose)
     # оглавление по h2
     toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', prose, re.S))
@@ -538,7 +545,7 @@ CSS = r'''
 .nw-hero{grid-template-columns:1fr}.nw-art{min-height:0;max-width:520px}
 .nw-keys{grid-template-columns:1fr;padding:0 18px}.nw-key{padding:16px 0}.nw-key+.nw-key{border-left:0;border-top:1px solid var(--line,rgba(22,25,27,.1))}
 .nw-key .nw-ic{width:36px;height:36px}.nw-key b{font-size:16px}
-.nw-grid{display:block;margin-top:24px}.nw-side{position:static;margin-bottom:26px}.nw-toc{display:none}
+.nw-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:24px}.nw-grid>*{grid-column:1;grid-row:1;min-width:0}.nw-grid>.nw-side{grid-row:2;position:static;margin:34px 0 0}.nw-toc{display:none}
 .nw-tl ol{grid-template-columns:1fr;gap:16px;padding-left:32px}
 .nw-tl ol::before{left:9px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
 .nw-tl li{text-align:left}.nw-dot{position:absolute;left:-32px;top:2px;margin:0}
@@ -643,7 +650,7 @@ CSS = r'''
 .nw .nw-tlv li p{margin:2px 0 0!important}
 /* цифры */
 .nw-stats{margin:18px 0 24px}
-.nw-st{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line,rgba(22,25,27,.1));border-radius:18px;box-shadow:var(--sh)}
+.nw-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#fff;border:1px solid var(--line,rgba(22,25,27,.1));border-radius:18px;box-shadow:var(--sh)}
 .nw-st>div{padding:18px 22px}.nw-st>div+div{border-left:1px solid var(--line,rgba(22,25,27,.1))}
 .nw-st b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;color:var(--nwg2);line-height:1;letter-spacing:-.02em}
 .nw-st span{display:block;font-size:14.5px;color:var(--ink-2,#3b4146);margin-top:8px;line-height:1.35}
@@ -675,7 +682,7 @@ CSS = r'''
 .wm-base{position:absolute;left:0;right:0;bottom:4%;height:9%;background:linear-gradient(180deg,#d9dcda,#b9bdbb);border-radius:4px 4px 22px 22px;box-shadow:0 18px 30px -16px rgba(0,0,0,.4)}
 @media (max-width:900px){.wm{max-width:480px;margin:0 auto}}
 @media (max-width:640px){.nw .nw-tlv li{grid-template-columns:20px 1fr;gap:6px 12px}.nw .nw-tlv li p{grid-column:2}.nw .nw-tlv .nw-dot{position:static;grid-row:1}.nw .nw-tlv .nw-date{grid-column:2;grid-row:1}.nw .nw-tlv li p{grid-row:2}
-.nw-st{grid-template-columns:1fr 1fr 1fr}.nw-st>div{padding:14px 12px}.nw-st span{font-size:12.5px}
+.nw-st{grid-template-columns:1fr 1fr}.nw-st b{font-size:30px!important}.nw-st>div{padding:14px 12px}.nw-st span{font-size:12.5px}
 .wm{aspect-ratio:auto}.wm-scr{position:relative;left:0;width:100%;height:auto;transform:none;border-width:7px}.wm-base{display:none}
 .wm-menu li,.wm-r{font-size:11px}.wm-v{font-size:10px}.wm-body{grid-template-columns:1fr}.wm-menu{display:none}}
 .nw-pair>:only-child{grid-column:1/-1}

@@ -23,6 +23,8 @@ draft: false
 
 Есть и данные о росте. На vc.ru подсчитали, что корпоративные сайты и лендинги в 2026 году подорожали на 10–15 % к 2024-му, интернет-магазины примерно на 20 % ([vc.ru](https://vc.ru/dev/2802478-chestnye-tseny-na-razrabotku-sayta)). Другой автор там же делит рынок на диапазон от 50 тысяч до 5 миллионов в зависимости от задачи ([vc.ru](https://vc.ru/dev/2791814-skolko-stoit-sait-v-2026-godu)).
 
+<div data-nw="stats"></div>
+
 | Что | Ориентир рынка 2026 | Источник |
 |---|---|---|
 | Страница на конструкторе | несколько тысяч ₽ | Sostav |
@@ -82,6 +84,8 @@ draft: false
 <div data-w="calc"><b class="wt">Сколько стоит владеть сайтом за несколько лет</b><div class="wcl"><label>Разработка, ₽<input name="dev" value="0"></label><label>Домен в год, ₽<input name="dom" value="999"></label><label>Хостинг в месяц, ₽<input name="host" value="200"></label><label>Лицензия/продление в год, ₽<input name="lic" value="0"></label><label>Поддержка в месяц, ₽<input name="sup" value="0"></label><label>Лет<input name="y" value="3"></label></div><div class="wco"><div><b data-f="dev + y*(dom + host*12 + lic + sup*12)"></b><span>₽ всего за выбранный срок</span></div><div><b data-f="dom + host*12 + lic + sup*12"></b><span>₽ в год после запуска</span></div></div><span class="wn">Домен и хостинг по умолчанию — продление .ru у REG.RU (999 ₽) и тариф «Эконом» (200 ₽/мес), проверено 04–05.12.2026. Остальное — ваши цифры.</span></div>
 
 ![Из чего складывается стоимость владения сайтом: разработка, домен, хостинг, лицензия, поддержка, копии](/assets/journal/skolko-stoit-sajt-2027-2.jpg)
+
+<div data-nw="myths"></div>
 
 ## Почему у нас быстрее и что делает сайт дешевле
 
