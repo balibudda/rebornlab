@@ -30,6 +30,7 @@ _P = {
     'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     'check': '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.5 9.5"/>',
     'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    'bars': '<path d="M5 20V11M12 20V5M19 20v-7"/>',
     'tick': '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     'gear': '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
     'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
@@ -124,7 +125,13 @@ def art_webmaster(cfg):
             f'<div class="wm-base"></div></div>')
 
 
-ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster}
+def art_php(cfg):
+    return ('<div class="ph" aria-hidden="true"><div class="ph-win"><div class="fa-bar"><i></i><i></i><i></i></div>'
+            '<pre><span>&lt;?php</span>\n<span>echo PHP_VERSION;</span>\n<span class="ph-c">// 8.4 — оптимально для 2027</span></pre></div>'
+            '<div class="ph-tile"><b>PHP</b><i></i></div><div class="ph-stand"></div></div>')
+
+
+ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster, 'php': art_php}
 
 
 def _cfg(slug):
@@ -170,8 +177,8 @@ def _tabs(t):
     for i, x in enumerate(its):
         code = ''.join(f'<span>{H.escape(l)}</span>' for l in x.get('code', []))
         ok = ''.join(f'<li>{IC("check")}<span>{o}</span></li>' for o in x.get('ok', []))
-        pan += (f'<div class="nw-tp" role="tabpanel"{"" if i == 0 else " hidden"}><div class="nw-code"><pre><code>{code}</code></pre>'
-                f'<button type="button" class="nw-cp" aria-label="Скопировать команды">{IC("copy")}</button></div>' + (f'<ul class="nw-ok">{ok}</ul>' if ok else '') + '</div>')
+        cb = (f'<div class="nw-code"><pre><code>{code}</code></pre><button type="button" class="nw-cp" aria-label="Скопировать команды">{IC("copy")}</button></div>') if code else ''
+        pan += (f'<div class="nw-tp" role="tabpanel"{"" if i == 0 else " hidden"}>{cb}' + (f'<ul class="nw-ok">{ok}</ul>' if ok else '') + '</div>')
     return f'<div class="nw-tabs"><div class="nw-tb" role="tablist">{btn}</div>{pan}</div>'
 
 
@@ -182,13 +189,32 @@ def _stats(t):
 
 
 def _side(c):
-    if c.get('type') == 'steps':
+    if c.get('type') == 'links':
+        li = ''.join(f'<li><a href="{H.escape(u)}">{H.escape(t)}<span aria-hidden="true">→</span></a></li>' for t, u in c['items'])
+        body = f'<ul class="nw-sc nw-lk">{li}</ul>'
+    elif c.get('type') == 'steps':
         li = ''.join(f'<li><span class="nw-sn">{i + 1}</span><span>{H.escape(x)}</span></li>' for i, x in enumerate(c['items']))
         body = f'<ol class="nw-sc nw-sc-n">{li}</ol>'
     else:
         li = ''.join(f'<li>{IC("tick", "nw-ic nw-tk")}<span>{H.escape(x)}</span></li>' for x in c['items'])
         body = f'<ul class="nw-sc">{li}</ul>'
     return f'<div class="nw-short"><p class="nw-side-h">{IC(c.get("ic", "check"))}{H.escape(c["h"])}</p>{body}</div>'
+
+
+def _versions(v):
+    it = ''.join(f'<li class="nv-{H.escape(c)}"><span class="nw-dot"></span><div><b>{H.escape(n)}</b><em>{H.escape(st)}</em><span>{H.escape(d)}</span></div></li>' for n, st, d, c in v['items'])
+    return f'<div class="nw-card nw-ver"><p class="nw-card-h">{IC("cal")}{H.escape(v["h"])}</p><ol style="--n:{len(v["items"])}">{it}</ol></div>'
+
+
+def _donut(d):
+    tot = sum(x[1] for x in d['items']); acc = 0; stops = []
+    for lbl, n, col in d['items']:
+        a = acc / tot * 100; acc += n; b = acc / tot * 100
+        stops.append(f'{col} {a:.2f}% {b:.2f}%')
+    leg = ''.join(f'<li><i style="background:{c}"></i><span>{H.escape(l)}</span><b>{n}</b><em>{round(n / tot * 100)} %</em></li>' for l, n, c in d['items'])
+    return (f'<div class="nw-card nw-don"><p class="nw-card-h">{IC("bars")}{H.escape(d["h"])}</p><div class="nw-don-in">'
+            f'<div class="nw-ring" style="background:conic-gradient({", ".join(stops)})"><div><b>{tot}</b><span>{H.escape(d["c"])}</span></div></div>'
+            f'<ul>{leg}</ul></div></div>')
 
 
 def _steps(t):
@@ -242,7 +268,11 @@ def build(html, rel):
     m = re.match(r'\s*<p>(.*?)</p>\s*', prose, re.S)
     if m:
         lead, prose = m.group(1), prose[m.end():]
-    prose = re.sub(r'<blockquote><p><strong>Коротко\.</strong>.*?</blockquote>\s*', '', prose, count=1, flags=re.S)
+    if cfg.get('keep_short'):   # «Коротко» остаётся в тексте зелёной плашкой
+        prose = re.sub(r'<blockquote><p><strong>Коротко\.</strong>\s*(.*?)</p></blockquote>', lambda m: f'<div class="nw-kor"><p class="nw-kor-h">{IC("info")}Коротко</p><p>{m.group(1)}</p></div>', prose, count=1, flags=re.S)
+    else:
+        prose = re.sub(r'<blockquote><p><strong>Коротко\.</strong>.*?</blockquote>\s*', '', prose, count=1, flags=re.S)
+    prose = re.sub(r'<div data-nw="hide"></div>\s*<div class="tbl">.*?</table></div>', '', prose, flags=re.S)   # таблица уже показана блоком сверху
     def put(mark, block, drop):   # drop: таблица сразу после блока повторяет его — на странице прячем (в md остаётся для поиска)
         pat = re.escape(f'<div data-nw="{mark}"></div>') + (r'\s*<div class="tbl">.*?</table></div>' if drop else '')
         return re.sub(pat, lambda m: block, prose, count=1, flags=re.S)
@@ -274,7 +304,14 @@ def build(html, rel):
     aside = (f'<aside class="nw-side"><nav class="nw-toc" aria-label="В статье"><p class="nw-side-h">В статье</p><ol>{toc}</ol></nav>'
              + ''.join(_side(c) for c in cfg.get('side', []))
              + (f'<div class="nw-short"><p class="nw-side-h">{IC(cfg.get("short_ic", "folder"))}{H.escape(cfg.get("short_h", "Коротко"))}</p><dl>{short}</dl></div>' if short else '') + '</aside>')
-    body = f'<div class="wrap nw-grid">{aside}<div class="prose nw-prose">{prose}</div></div>'
+    top = ''
+    if cfg.get('banner'):
+        b = cfg['banner']
+        top += f'<div class="wrap"><div class="nw-ban">{IC("shield")}<p><b>{H.escape(b["t"])}</b></p><span>{H.escape(b["s"])}</span></div></div>'
+    row = (_versions(cfg['versions']) if cfg.get('versions') else '') + (_donut(cfg['donut']) if cfg.get('donut') else '')
+    if row:
+        top += f'<div class="wrap nw-row">{row}</div>'
+    body = top + f'<div class="wrap nw-grid">{aside}<div class="prose nw-prose">{prose}</div></div>'
     js = ('<script>(function(){var l=[].slice.call(document.querySelectorAll(".nw-toc a"));if(!l.length||!("IntersectionObserver"in window))return;'
           'var m={};l.forEach(function(a){m[a.getAttribute("href").slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(e){'
           'if(e.isIntersecting){l.forEach(function(a){a.classList.remove("on")});var a=m[e.target.id];a&&a.classList.add("on")}})},{rootMargin:"-20% 0px -70% 0px"});'
@@ -515,4 +552,57 @@ CSS = r'''
 .wm{aspect-ratio:auto}.wm-scr{position:relative;left:0;width:100%;height:auto;transform:none;border-width:7px}.wm-base{display:none}
 .wm-menu li,.wm-r{font-size:11px}.wm-v{font-size:10px}.wm-body{grid-template-columns:1fr}.wm-menu{display:none}}
 .nw-pair>:only-child{grid-column:1/-1}
+/* полоса-вывод */
+.nw-ban{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:22px;background:linear-gradient(90deg,#1f6b2a,#2a8a37);color:#fff;border-radius:16px;padding:16px 28px;margin:26px 0 0;box-shadow:0 18px 36px -22px rgba(31,107,42,.8)}
+.nw-ban .nw-ic{width:44px;height:44px;stroke-width:1.6}
+.nw .nw-ban p{margin:0!important;font-size:clamp(18px,1.9vw,25px);line-height:1.2;padding-right:22px;border-right:1px solid rgba(255,255,255,.35)}
+.nw-ban span{font-size:15px;line-height:1.4;opacity:.95}
+/* верхний ряд: сроки + диаграмма */
+.nw-row{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:18px}
+.nw-card{background:#fff;border:1px solid var(--line,rgba(22,25,27,.1));border-radius:18px;padding:18px 20px;box-shadow:var(--sh)}
+.nw .nw-card-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;margin:0 0 14px!important;color:var(--ink,#16191b)}
+.nw-card-h .nw-ic{width:26px;height:26px;color:var(--nwg2)}
+.nw .nw-ver ol{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;position:relative}
+.nw .nw-ver ol::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:2px;background:linear-gradient(90deg,#d65c5c,#e3b23c 25%,var(--nwg2) 45%)}
+.nw .nw-ver li{margin:0!important;padding:0!important;text-align:center;position:relative}.nw .nw-ver li::before{display:none!important}
+.nw-ver .nw-dot{margin:0 auto 10px}
+.nw-ver li>div{border-radius:12px;padding:12px 6px;background:#f4f8f3;height:calc(100% - 30px)}
+.nw-ver b{display:block;font-size:17px}
+.nw .nw-ver em{display:inline-block;font-style:normal;font-family:inherit;font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;margin:6px 0;background:#dcebd8;color:var(--nwg)}
+.nw-ver li>div>span{display:block;font-size:13px;line-height:1.35;color:var(--ink-2,#3b4146)}
+.nv-end li>div,.nw-ver .nv-end>div{background:#fdf1f0}.nw-ver .nv-end em{background:#f6d5d2;color:#b23434}.nw-ver .nv-end .nw-dot{border-color:#d65c5c;background:#fbe3e1}
+.nw-ver .nv-last>div{background:#fdf7ea}.nw-ver .nv-last em{background:#f5e6c4;color:#8a6412}.nw-ver .nv-last .nw-dot{border-color:#e3b23c;background:#fff}
+.nw-ver .nv-best>div{background:#e7f3e4;box-shadow:inset 0 0 0 2px #9fd39b}.nw-ver .nv-best em{background:var(--nwg2);color:#fff}
+.nw-don-in{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.nw-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.nw-ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.nw-ring b{font-size:30px;font-weight:800;line-height:1}.nw-ring span{font-size:11px;color:var(--ink-2,#3b4146);line-height:1.25;margin-top:4px;padding:0 8px}
+.nw .nw-don ul{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:9px}
+.nw .nw-don li{display:grid;grid-template-columns:12px 1fr auto 44px;gap:8px;align-items:center;margin:0!important;padding:0!important;font-size:14px}
+.nw .nw-don li::before{display:none!important}
+.nw-don li i{width:12px;height:12px;border-radius:50%}.nw .nw-don li em{font-style:normal;font-family:inherit;color:var(--ink-2,#3b4146);text-align:right;font-weight:500}
+/* «Коротко» в тексте */
+.nw-kor{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:#eef6ec;border:1px solid #dcebd8;border-radius:16px;padding:18px 22px;margin:4px 0 26px}
+.nw .nw-kor-h{display:flex;align-items:center;gap:10px;margin:0!important;font-weight:700;font-size:19px;padding-right:20px;border-right:1px solid #cfe3ca}
+.nw-kor-h .nw-ic{width:26px;height:26px;color:var(--nwg2)}
+.nw .nw-kor>p:last-child{margin:0!important;font-size:15px;line-height:1.5}
+/* ссылки справа */
+.nw .nw-lk a{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--ink,#16191b)!important;text-decoration:none!important;font-size:15px;line-height:1.4}
+.nw .nw-lk a span{color:var(--nwg2);font-size:20px}.nw .nw-lk a:hover{color:var(--nwg)!important}
+/* иллюстрация «PHP» */
+.ph{position:relative;width:100%;max-width:560px;margin-left:auto;aspect-ratio:560/360}
+.ph-win{position:absolute;left:2%;top:4%;width:70%;background:#25292b;border:1px solid #3a3f42;border-radius:16px;box-shadow:0 30px 60px -26px rgba(0,0,0,.6);transform:perspective(1400px) rotateY(-10deg) rotateX(4deg);transform-origin:left center;overflow:hidden;z-index:2}
+.ph-win .fa-bar{border-bottom:0}
+.nw .ph-win pre{margin:0!important;padding:10px 26px 30px!important;background:none!important;border:0!important;color:#eef0ef;font-size:clamp(12px,1.3vw,17px);line-height:1.7;font-style:italic;white-space:pre;overflow:hidden}
+.ph-c{color:#7af08f}
+.ph-tile{position:absolute;right:0;top:12%;width:30%;aspect-ratio:1;background:linear-gradient(160deg,#fff,#eef0ef);border-radius:22%;box-shadow:0 24px 40px -18px rgba(0,0,0,.35);display:grid;place-content:center;justify-items:center;z-index:3;transform:rotate(4deg)}
+.ph-tile b{font-size:clamp(28px,3.6vw,48px);font-weight:900;font-style:italic;letter-spacing:-.02em;color:#16191b;line-height:1}
+.ph-tile i{display:block;width:70%;height:6px;border-radius:6px;background:var(--nwg2);margin-top:6px;transform:rotate(-4deg)}
+.ph-stand{position:absolute;left:10%;right:10%;bottom:6%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#e3e0d9,#d2cdc3 60%,transparent 72%)}
+@media (max-width:1100px){.nw-row{grid-template-columns:1fr}}
+@media (max-width:900px){.ph{max-width:460px;margin:0 auto}.nw-ban{grid-template-columns:auto 1fr;gap:14px}.nw .nw-ban p{border:0;padding:0}.nw-ban span{grid-column:1/-1}}
+@media (max-width:640px){.nw .nw-ver ol{grid-template-columns:1fr 1fr;gap:10px}.nw .nw-ver ol::before{display:none}.nw-ver .nw-dot{display:none}.nw-ver li>div{height:auto}
+.nw-don-in{grid-template-columns:1fr;justify-items:center}.nw .nw-don ul{width:100%}
+.nw-kor{grid-template-columns:1fr;gap:8px}.nw .nw-kor-h{border:0;padding:0}
+.ph{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}.ph-win{position:relative;left:0;top:0;width:100%;transform:none}.ph-tile{display:none}.ph-stand{display:none}}
 '''
