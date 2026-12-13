@@ -1,0 +1,20 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "terminal",
+  "title": "Уникальность страниц услуг",
+  "lines": [
+   "$ python3 uniq.py services",
+   "- 72 %  НИЖЕ 90  /.",
+   "+ 92 %  ок  /bitrix",
+   "+ 93 %  ок  /cms",
+   "+ 91 %  ок  /support"
+  ],
+  "badge": [
+   "ok",
+   "91–95 % своего текста",
+   "18 страниц услуг"
+  ]
+ }
+}

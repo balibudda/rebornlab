@@ -1,0 +1,41 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "bars",
+  "title": "Продление .ru в год · 05.12.2026",
+  "badge": [
+   "info",
+   "Разброс в 10 раз",
+   "одинаковый домен .ru"
+  ],
+  "bars": [
+   [
+    "atname",
+    299,
+    false
+   ],
+   [
+    "Timeweb (скидка)",
+    399,
+    false
+   ],
+   [
+    "Selectel",
+    450,
+    false
+   ],
+   [
+    "REG.RU",
+    999,
+    false
+   ],
+   [
+    "RU-CENTER",
+    3075,
+    true
+   ]
+  ],
+  "unit": " ₽"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "terminal",
+  "title": "Служебные файлы · до запуска",
+  "badge": [
+   "warn",
+   "25 проверок до запуска",
+   "вёрстка, SEO, формы, ключи"
+  ],
+  "lines": [
+   "# ждём 403 или 404, а не 200",
+   "$ for p in .git/config .env phpinfo.php",
+   "  curl -s -o /dev/null -w \"%{http_code} $p\"",
+   "+ 403 или 404: файл закрыт",
+   "- 200: файл открыт всем"
+  ]
+ }
+}

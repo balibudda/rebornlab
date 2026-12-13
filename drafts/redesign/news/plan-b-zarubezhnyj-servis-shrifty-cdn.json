@@ -1,0 +1,21 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "browser",
+  "title": "Сайт ждёт чужой шрифт",
+  "badge": [
+   "bad",
+   "Нет ответа за 15 с",
+   "YouTube и Telegram, 10 ноября"
+  ],
+  "status": "warn",
+  "msg": "Белый экран до тайм-аута",
+  "chips": [
+   [
+    "ok",
+    "Шрифты у себя"
+   ]
+  ]
+ }
+}

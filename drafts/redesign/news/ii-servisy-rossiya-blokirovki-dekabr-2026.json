@@ -1,0 +1,40 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "panel",
+  "title": "ИИ-сервисы и Россия · дек. 2026",
+  "badge": [
+   "bad",
+   "Россию не поддерживают",
+   "ChatGPT, Claude, Gemini"
+  ],
+  "rows": [
+   [
+    "bad",
+    "Claude",
+    "нет в списке"
+   ],
+   [
+    "bad",
+    "ChatGPT",
+    "нет в списке"
+   ],
+   [
+    "bad",
+    "Cursor",
+    "не отвечает"
+   ],
+   [
+    "bad",
+    "GitHub Copilot",
+    "не продаётся"
+   ],
+   [
+    "bad",
+    "Gemini API",
+    "нет в списке"
+   ]
+  ]
+ }
+}

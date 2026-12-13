@@ -1,0 +1,20 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "terminal",
+  "title": "Проверка за 10 минут",
+  "lines": [
+   "$ nslookup mysite.ru 77.88.8.8",
+   "NXDOMAIN: домена нет в DNS",
+   "$ whois mysite.ru",
+   "$ curl -sI -A \"Mozilla/5.0\" mysite.ru/",
+   "- 403: фильтр ботов, а не поломка"
+  ],
+  "badge": [
+   "info",
+   "У всех или у вас",
+   "DNS, сервер, сертификат"
+  ]
+ }
+}

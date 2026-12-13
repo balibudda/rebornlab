@@ -186,7 +186,68 @@ def _quotes(q):
     return f'<div class="nwq" style="--n:{len(q)}">{it}</div>'
 
 
-ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster, 'php': art_php, 'mobile': art_mobile, 'outbound': art_outbound, 'backup': art_backup, 'metrika': art_metrika, 'indexnow': art_indexnow}
+# ── 13.12: типовые сцены для обложек и героя старых статей (cfg.art = 'g', cfg.g = {...}) ──
+_NXG_IC = {'ok': '✓', 'bad': '✕', 'warn': '!', 'info': 'i'}
+
+
+_NXG_SVG = {'ok': '<path d="M5 12.5l4.2 4L19 7"/>', 'bad': '<path d="M7 7l10 10M17 7L7 17"/>',
+            'warn': '<path d="M12 6v8M12 18v.5"/>', 'info': '<path d="M12 11v7M12 6.5v.5"/>'}
+
+
+def _nxg_dot(k):
+    return (f'<span class="nxg-d {H.escape(k)}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" '
+            f'stroke-linecap="round" stroke-linejoin="round">{_NXG_SVG.get(k, _NXG_SVG["ok"])}</svg></span>')
+
+
+def _nxg_num(v):
+    # 47000 → «47 000», 3.5 → «3,5»
+    if isinstance(v, (int, float)):
+        t = f'{v:,.2f}'.rstrip('0').rstrip('.') if isinstance(v, float) else f'{v:,}'
+        return t.replace(',', ' ').replace('.', ',')
+    return str(v)
+
+
+def _nxg_body(g):
+    k = g.get('kind', 'panel'); e = H.escape
+    if k == 'panel':
+        return '<div class="nxg-rows">' + ''.join(f'<div class="nxg-row">{_nxg_dot(st)}<b>{e(t)}</b><em class="{e(st)}">{e(v)}</em></div>' for st, t, v in g['rows']) + '</div>'
+    if k == 'bars':
+        m = max(float(x[1]) for x in g['bars']) or 1
+        u = e(g.get('unit', ''))
+        return ('<div class="nxg-bars">' + ''.join(
+            f'<div class="nxg-bar{" hl" if len(x) > 2 and x[2] else ""}"><span>{e(x[0])}</span><i><s style="width:{max(3, float(x[1]) / m * 100):.0f}%"></s></i><b>{e(_nxg_num(x[1]))}{u}</b></div>'
+            for x in g['bars']) + '</div>')
+    if k == 'terminal':
+        return '<pre class="nxg-term">' + '\n'.join(
+            (f'<span class="c">{e(l)}</span>' if l.startswith('$') else f'<span class="ok">{e(l[1:].strip())}</span>' if l.startswith('+') else f'<span class="bad">{e(l[1:].strip())}</span>' if l.startswith('-') else e(l))
+            for l in g['lines']) + '</pre>'
+    if k == 'stats':
+        return '<div class="nxg-stats" style="--n:%d">' % len(g['items']) + ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in g['items']) + '</div>'
+    if k == 'compare':
+        side = lambda x, c: f'<div class="nxg-cmp {c}"><p>{_nxg_dot("bad" if c == "a" else "ok")}{e(x["t"])}</p>' + ''.join(f'<span>{e(r)}</span>' for r in x['rows']) + '</div>'
+        return '<div class="nxg-cmps">' + side(g['a'], 'a') + side(g['b'], 'b') + '</div>'
+    if k == 'steps':
+        return '<ol class="nxg-steps">' + ''.join(f'<li><i>{n + 1}</i><div><b>{e(t)}</b>' + (f'<span>{e(d)}</span>' if d else '') + '</div></li>' for n, (t, d) in enumerate(g['items'])) + '</ol>'
+    if k == 'browser':
+        st = g.get('status', 'ok')
+        return (f'<div class="nxg-site"><b></b><i></i><i></i><i class="s"></i><div class="nxg-hero"></div>'
+                f'<div class="nxg-msg {e(st)}">{_nxg_dot(st)}<span>{e(g.get("msg", ""))}</span></div></div>')
+    return ''
+
+
+def art_g(cfg):
+    g = cfg['g']; e = H.escape
+    win = (f'<div class="nxg-win"><div class="nxa-bar"><i></i><i></i><i></i><span>{e(g.get("title", ""))}</span></div>'
+           f'<div class="nxg-body">{_nxg_body(g)}</div></div>')
+    badge = ''
+    if g.get('badge'):
+        st, t = g['badge'][0], g['badge'][1]; sub = g['badge'][2] if len(g['badge']) > 2 else ''
+        badge = f'<div class="nxg-badge {e(st)}">{_nxg_dot(st)}<div><b>{e(t)}</b>' + (f'<span>{e(sub)}</span>' if sub else '') + '</div></div>'
+    chips = ''.join(f'<div class="nxa-chip {"ok" if st == "ok" else "bad"}"><span>{"✓" if st == "ok" else "✕"}</span>{e(t)}</div>' for st, t in g.get('chips', [])[:2])
+    return f'<div class="nxa nxg nxg-k-{e(g.get("kind", "panel"))}" aria-hidden="true">{win}{badge}' + (f'<div class="nxg-chips">{chips}</div>' if chips else '') + '</div>'
+
+
+ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster, 'php': art_php, 'mobile': art_mobile, 'outbound': art_outbound, 'backup': art_backup, 'metrika': art_metrika, 'indexnow': art_indexnow, 'g': art_g}
 
 
 def _cfg(slug):
@@ -204,7 +265,13 @@ def slug_of(rel):
 
 def has(rel):
     s = slug_of(rel)
-    return bool(s) and os.path.exists(os.path.join(DIR, s + '.json'))
+    if not s or '/' in s:
+        return False
+    # 13.12 (Ник): все статьи журнала — в шаблоне; без своего json — обложка справа и «Коротко» плашкой
+    return rel.startswith('journal/') or os.path.exists(os.path.join(DIR, s + '.json'))
+
+
+DEFAULT = {'art': 'cover', 'keep_short': True}
 
 
 def _timeline(t):
@@ -292,7 +359,7 @@ def _checklist(prose, h):
 
 
 def build(html, rel):
-    cfg = _cfg(slug_of(rel))
+    cfg = _cfg(slug_of(rel)) or (dict(DEFAULT) if rel.startswith('journal/') else None)
     if not cfg:
         return html
     a = html.find('<article><div class="wrap page-hd">')
@@ -303,7 +370,7 @@ def build(html, rel):
     hd = html[a + len('<article><div class="wrap page-hd">'):b]
     prose = html[b + len('<div class="wrap"><div class="prose">'):e]
     prose = re.sub(r'</div></div>\s*$', '', prose.rstrip())
-    crumb = re.search(r'<nav class="nsv-crumb.*?</nav>', hd, re.S)
+    crumb = re.search(r'<nav class="sv-crumb.*?</nav>', hd, re.S)
     kick = re.search(r'<div class="kicker"[^>]*>(.*?)</div>', hd, re.S)
     h1 = re.search(r'<h1[^>]*>(.*?)</h1>', hd, re.S)
     author = re.search(r'<p style="margin:12px 0 0;font-size:14px[^"]*">(.*?)</p>', hd, re.S)
@@ -347,7 +414,12 @@ def build(html, rel):
     # оглавление по h2
     toc = ''.join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', prose, re.S))
     short = ''.join(f'<div><dt>{H.escape(x)}:</dt><dd>{H.escape(y)}</dd></div>' for x, y in cfg.get('short', []))
-    art = ART.get(cfg.get('art'), lambda c: '')(cfg)
+    if cfg.get('art') == 'cover':
+        og = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+        src = re.sub(r'^https?://[^/]+', '', og.group(1)) if og else ''
+        art = f'<div class="nxa-cov"><img src="{H.escape(src)}" alt="" width="1200" height="630" fetchpriority="high"></div>' if src else ''
+    else:
+        art = ART.get(cfg.get('art'), lambda c: '')(cfg)
     nkeys = len(cfg.get('keys', []))
     keys = ''.join(f'<div class="nw-key">{IC(x[0])}<p><b>{H.escape(x[1])}</b>' + (f'<span>{H.escape(x[2])}</span>' if len(x) > 2 else '') + '</p></div>' for x in cfg.get('keys', []))
     meta = (f'<div class="nw-meta"><span class="nw-cat">{cat.strip()}</span><span class="nw-sep">•</span><span>{date}</span>'
@@ -669,7 +741,7 @@ CSS = r'''
 .nxa{position:relative;width:100%;max-width:580px;margin-left:auto;aspect-ratio:580/400;font-family:inherit}
 .nxa-scr{position:absolute;background:#fff;border:1px solid #dfe3e1;border-radius:16px;box-shadow:0 28px 50px -26px rgba(20,40,30,.45);overflow:hidden}
 .nxa-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f3f5f4;border-bottom:1px solid #e6e9e7}
-.nxa-bar i{width:10px;height:10px;border-radius:50%;background:#e66b5b}.nxa-bar i:nth-child(2){background:#e8b847}.nxa-bar i:nth-child(3){background:#58b85f}
+.nxa .nxa-bar i,.nxa-bar i{width:10px;height:10px;flex:none;border-radius:50%;background:#e66b5b;margin:0;padding:0}.nxa-bar i:nth-child(2){background:#e8b847}.nxa-bar i:nth-child(3){background:#58b85f}
 .nxa-bar span{margin-left:10px;font-size:13px;color:#5b6267;background:#fff;border-radius:7px;padding:3px 12px;border:1px solid #e3e6e4}
 .nxa-chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 12px 26px -14px rgba(0,0,0,.35);white-space:nowrap}
 .nxa-chip span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px}
@@ -732,4 +804,41 @@ CSS = r'''
 .nxa-bot svg{width:64%;fill:#eef6ec;stroke:#2f8f3a;stroke-width:2.5}.nxa-bot svg .e{fill:#2f8f3a;stroke:none}.nxa-bot span{display:block;font-size:12.5px;color:#3b4146;margin-top:4px}
 @media (max-width:900px){.nwq{grid-template-columns:1fr}.nxa{max-width:480px;margin:0 auto}}
 @media (max-width:640px){.nxa-chip{font-size:12px;padding:7px 10px}.nxa-svc{font-size:12px}.nxa-bar span{font-size:11px}.nxa-ix-h{font-size:13px}.nxa-cloud>b{font-size:14px}.nxa-pc-s{font-size:12px;padding:10px}.nxa-gap b{font-size:13px}}
+/* обложка статьи справа в герое (статьи без своей картинки) */
+.nxa-cov{width:100%;max-width:600px;margin-left:auto}
+.nxa-cov img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -30px rgba(20,40,30,.45)}
+/* типовые сцены nxg-* */
+.nxg-win{position:absolute;left:0;top:21%;width:84%;height:77%;background:#fff;border:1px solid #dfe3e1;border-radius:16px;box-shadow:0 28px 50px -26px rgba(20,40,30,.45);overflow:hidden;display:flex;flex-direction:column}
+.nxg-body{flex:1;overflow:hidden;padding:10px 18px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.nxg-d{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11px;font-weight:700;background:#2f8f3a}
+.nxg-win .nxa-bar span{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nxg-d svg{width:13px;height:13px;display:block}.nxg-d.bad{background:#d64545}.nxg-d.warn{background:#e0a325}.nxg-d.info{background:#3d6fd1}
+.nxg-row{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #eef0ef;font-size:13.5px}.nxg-row:first-child{border-top:0}
+.nxg-row b{font-weight:600;color:#16191b}.nxg-row em{font-style:normal;font-size:12.5px;color:#2f8f3a;text-align:right}.nxg-row em.bad{color:#d64545}.nxg-row em.warn{color:#b07a10}.nxg-row em.info{color:#3d6fd1}
+.nxg-bars{display:flex;flex-direction:column;gap:11px}
+.nxg-bar{display:grid;grid-template-columns:34% 1fr auto;gap:10px;align-items:center;font-size:13.5px;color:#3b4146}
+.nxg-bar i{height:14px;border-radius:7px;background:#eef1ef;overflow:hidden}.nxg-bar s{display:block;height:100%;border-radius:7px;background:#b8c2bd;text-decoration:none}
+.nxg-bar.hl s{background:linear-gradient(90deg,#58b85f,#2f8f3a)}.nxg-bar b{white-space:nowrap;min-width:44px;text-align:right;color:#16191b;font-variant-numeric:tabular-nums}.nxg-bar.hl span{color:#2f8f3a;font-weight:600}
+.nw .nxg-term{margin:0!important;padding:0!important;background:none!important;border:0!important;font:14px/1.75 ui-monospace,Menlo,monospace;color:#3b4146;white-space:pre-wrap}
+.nxg-term .c{color:#16191b;font-weight:600}.nxg-term .ok{color:#2f8f3a}.nxg-term .bad{color:#d64545}
+.nxg-stats{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px}
+.nxg-stats div{background:#f4f8f3;border-radius:14px;padding:14px 12px}.nxg-stats b{display:block;white-space:nowrap;font-size:clamp(20px,2.3vw,30px);font-weight:800;color:#2f8f3a;line-height:1.05;letter-spacing:-.02em}
+.nxg-stats span{display:block;font-size:12.5px;color:#3b4146;margin-top:6px;line-height:1.3}
+.nxg-cmps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nxg-cmp{border-radius:14px;padding:12px 14px;background:#fdf1f0}.nxg-cmp.b{background:#eef6ec}
+.nw .nxg-cmp p{display:flex;gap:8px;align-items:center;margin:0 0 8px!important;font-size:14px;font-weight:700;color:#16191b}
+.nxg-cmp>span{display:block;font-size:12.5px;color:#3b4146;padding:6px 0;border-top:1px solid rgba(0,0,0,.06);line-height:1.3}
+.nw .nxg-steps{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:6px}
+.nw .nxg-steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;margin:0!important;padding:0!important}.nw .nxg-steps li::before{display:none!important}
+.nxg-steps i{width:28px;height:28px;font-size:13px;border-radius:50%;background:#e2f0df;color:#2f8f3a;font-style:normal;font-weight:800;display:grid;place-items:center}
+.nxg-steps b{display:block;font-size:13.5px;line-height:1.25;color:#16191b}.nxg-steps span{display:block;font-size:12.5px;color:#5b6267;line-height:1.3}
+.nxg-site{position:relative;height:100%}.nxg-site b{display:block;height:16px;width:50%;background:#16191b;border-radius:5px;margin-bottom:12px}
+.nxg-site i{display:block;height:9px;width:85%;background:#e3e7e5;border-radius:5px;margin-bottom:8px}.nxg-site i.s{width:60%}
+.nxg-hero{margin-top:14px;height:42%;border-radius:12px;background:linear-gradient(120deg,#dcefd8,#b9dfb3)}
+.nxg-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe3e1;border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px -20px rgba(0,0,0,.4);font-size:14.5px;font-weight:600;color:#16191b;white-space:nowrap}
+.nxg-msg.bad{border-color:#f1d2cf}
+.nxg-badge{position:absolute;right:0;top:0;min-width:0;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dfe3e1;border-radius:16px;padding:12px 16px;box-shadow:0 22px 44px -22px rgba(0,0,0,.45);max-width:52%;z-index:2}
+.nxg-badge b{display:block;font-size:15px;color:#16191b;line-height:1.2}.nxg-badge>div>span{display:block;font-size:12px;color:#5b6267;margin-top:2px;line-height:1.25}
+.nxg-badge.bad{border-left:4px solid #d64545}.nxg-badge.ok{border-left:4px solid #2f8f3a}.nxg-badge.warn{border-left:4px solid #e0a325}.nxg-badge.info{border-left:4px solid #3d6fd1}
+.nxg-chips{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:2}
+@media (max-width:640px){.nxg-row{font-size:12.5px}.nxg-bar{font-size:11.5px;grid-template-columns:36% 1fr auto}.nw .nxg-term{font-size:11.5px}.nxg-badge b{font-size:13px}.nxg-steps b{font-size:12.5px}.nxg-cmp span{font-size:11px}.nxg-msg{font-size:12.5px}}
 '''

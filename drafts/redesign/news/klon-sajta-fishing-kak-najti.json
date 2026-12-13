@@ -1,0 +1,21 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "terminal",
+  "title": "Поиск клонов · crt.sh и dig",
+  "badge": [
+   "bad",
+   "98 копий сайтов",
+   "нашла F6 в июле 2026"
+  ],
+  "lines": [
+   "# все сертификаты с вашим доменом",
+   "$ curl -s \"crt.sh/?q=site.ru&output=json\"",
+   "  | jq -r '.[].name_value' | sort -u",
+   "name_value · issuer_name · not_before",
+   "$ dig +short \"site-official.ru\" A",
+   "- есть IP: похожий домен занят"
+  ]
+ }
+}

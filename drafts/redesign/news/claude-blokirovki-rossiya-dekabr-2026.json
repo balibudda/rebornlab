@@ -1,0 +1,41 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "panel",
+  "title": "Supported Regions Policy",
+  "badge": [
+   "bad",
+   "Правила с 12 ноября",
+   "России нет в списке стран"
+  ],
+  "rows": [
+   [
+    "bad",
+    "Claude.ai",
+    "недоступен"
+   ],
+   [
+    "bad",
+    "Claude Code",
+    "недоступен"
+   ],
+   [
+    "bad",
+    "Cowork",
+    "недоступен"
+   ],
+   [
+    "bad",
+    "API",
+    "недоступен"
+   ]
+  ],
+  "chips": [
+   [
+    "ok",
+    "Проекты в git"
+   ]
+  ]
+ }
+}

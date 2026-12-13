@@ -1,0 +1,41 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "bars",
+  "title": "Сбои панели и DNS · из 336",
+  "badge": [
+   "ok",
+   "4 без сбоев",
+   "неделя 23–30 ноября"
+  ],
+  "bars": [
+   [
+    "REG.RU",
+    0,
+    true
+   ],
+   [
+    "VK Cloud",
+    1,
+    false
+   ],
+   [
+    "HOSTKEY",
+    5,
+    false
+   ],
+   [
+    "Aeza",
+    9,
+    false
+   ],
+   [
+    "AdminVPS",
+    15,
+    false
+   ]
+  ],
+  "unit": ""
+ }
+}

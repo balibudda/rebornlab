@@ -1,0 +1,21 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "terminal",
+  "title": "Проверка почты домена · 10 минут",
+  "badge": [
+   "warn",
+   "Без SPF, DKIM, DMARC",
+   "письма могут уйти в спам"
+  ],
+  "lines": [
+   "$ dig +short TXT ваш-сайт.ru | grep spf",
+   "- пусто: записи SPF нет",
+   "$ dig +short TXT _dmarc.ваш-сайт.ru",
+   "- пусто: DMARC нет",
+   "$ dig +short TXT s1._domainkey.ваш-сайт.ru",
+   "+ ответ есть: ключ DKIM на месте"
+  ]
+ }
+}

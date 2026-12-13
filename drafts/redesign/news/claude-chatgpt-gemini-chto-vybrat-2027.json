@@ -1,0 +1,40 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "panel",
+  "title": "Нейросети из России · декабрь 2026",
+  "rows": [
+   [
+    "ok",
+    "Alice AI LLM",
+    "Yandex AI Studio"
+   ],
+   [
+    "info",
+    "GigaChat 3 Ultra",
+    "Freemium в API"
+   ],
+   [
+    "warn",
+    "YandexGPT Lite 5",
+    "отключён 15.11"
+   ],
+   [
+    "bad",
+    "Cursor",
+    "не отвечает в РФ"
+   ],
+   [
+    "bad",
+    "Copilot",
+    "не продают в РФ"
+   ]
+  ],
+  "badge": [
+   "info",
+   "Сначала задача",
+   "потом модель"
+  ]
+ }
+}

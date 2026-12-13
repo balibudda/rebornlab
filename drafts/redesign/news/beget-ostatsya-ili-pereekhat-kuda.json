@@ -1,0 +1,47 @@
+{
+ "art": "g",
+ "keep_short": true,
+ "g": {
+  "kind": "bars",
+  "title": "Куда уехали 120 сайтов",
+  "bars": [
+   [
+    "REG.RU",
+    26,
+    true
+   ],
+   [
+    "Сеть АО «ИОТ»",
+    14,
+    false
+   ],
+   [
+    "SpaceWeb",
+    9,
+    false
+   ],
+   [
+    "Selectel",
+    7,
+    false
+   ],
+   [
+    "Sprinthost",
+    6,
+    false
+   ]
+  ],
+  "unit": "",
+  "badge": [
+   "info",
+   "Уехал каждый десятый",
+   "120 из 1 190 сайтов"
+  ],
+  "chips": [
+   [
+    "ok",
+    "1 070 остались"
+   ]
+  ]
+ }
+}
