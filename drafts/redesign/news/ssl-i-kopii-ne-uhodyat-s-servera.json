@@ -1,0 +1,33 @@
+{
+ "cat": "Серверы",
+ "art": "outbound",
+ "quotes": [
+  [
+   "Исходящие соединения от сервера к серверам Google, letsencrypt.org, Cloudflare не доходят",
+   "searchengines.guru · 13 декабря 2026"
+  ],
+  [
+   "Не выпускается SSL и не работают бэкапы на Google Drive",
+   "там же, 13 декабря 2026"
+  ]
+ ],
+ "short": [],
+ "side": [
+  {
+   "h": "Полезно по теме",
+   "ic": "gear",
+   "type": "links",
+   "items": [
+    [
+     "Бэкап и мониторинг сайта: связки, которые работают",
+     "/journal/bekapy-i-monitoring-sajta-svyazki/"
+    ],
+    [
+     "nginx2root: как проверить и обновить сервер",
+     "/journal/nginx2root-php-obnovit-server/"
+    ]
+   ]
+  }
+ ],
+ "keep_short": true
+}

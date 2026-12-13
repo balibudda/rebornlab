@@ -131,7 +131,62 @@ def art_php(cfg):
             '<div class="npx-tile"><b>PHP</b><i></i></div><div class="npx-stand"></div></div>')
 
 
-ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster, 'php': art_php}
+def _nx_scr(title, body, cls=''):
+    return (f'<div class="nxa-scr {cls}"><div class="nxa-bar"><i></i><i></i><i></i><span>{title}</span></div>{body}</div>')
+
+
+def art_mobile(cfg):
+    lap = _nx_scr('ваш-сайт.ru', '<div class="nxa-page"><b></b><i></i><i></i><i class="s"></i><div class="nxa-blk"></div></div>', 'nxa-lap')
+    phone = ('<div class="nxa-ph"><div class="nxa-ph-st"><b>МТС</b><span>4G</span><em><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:13px"></i></em></div>'
+             '<div class="nxa-ph-err"><span class="nxa-x">✕</span><b>Не удаётся открыть сайт</b><small>Время ожидания истекло</small></div></div>')
+    chips = ('<div class="nxa-chip ok"><span>✓</span>Wi-Fi: открывается</div>'
+             '<div class="nxa-chip bad"><span>✕</span>Мобильный: нет ответа</div>')
+    return f'<div class="nxa nxa-mob" aria-hidden="true">{lap}{phone}<div class="nxa-chips">{chips}</div></div>'
+
+
+def art_outbound(cfg):
+    rows = [('Let\'s Encrypt', 'ok', 'отвечает'), ('Google', 'ok', 'отвечает'), ('Cloudflare', 'ok', 'отвечает'), ('Telegram', 'bad', 'нет соединения'), ('Облако Mail', 'ok', 'отвечает')]
+    svc = ''.join(f'<div class="nxa-svc {k}"><span class="nxa-dot">{"✓" if k == "ok" else "✕"}</span><b>{t}</b><em>{v}</em></div>' for t, k, v in rows)
+    srv = ('<div class="nxa-srv"><div class="nxa-srv-h">Сервер · Россия</div>' + ''.join('<div class="nxa-srv-u"><i></i><i></i><b></b></div>' for _ in range(3)) + '</div>')
+    return (f'<div class="nxa nxa-out" aria-hidden="true">{srv}<svg class="nxa-lines" viewBox="0 0 100 100" preserveAspectRatio="none">'
+            + ''.join(f'<path d="M0 50 C40 50 40 {y} 100 {y}" class="{c}"/>' for y, c in ((10, 'ok'), (30, 'ok'), (50, 'ok'), (70, 'bad'), (90, 'ok')))
+            + f'</svg><div class="nxa-svcs"><p>Исходящие соединения · 13.12</p>{svc}</div></div>')
+
+
+def art_backup(cfg):
+    host = ('<div class="nxa-host"><div class="nxa-srv-h">Хостинг</div>' + ''.join('<div class="nxa-srv-u off"><i></i><i></i><b></b></div>' for _ in range(3))
+            + '<div class="nxa-down">✕ недоступен</div></div>')
+    days = ''.join(f'<li class="{"on" if i < 4 else ""}"><b>{d}</b><span>{"копия" if i < 4 else ""}</span></li>' for i, d in enumerate(['пн', 'вт', 'ср', 'чт', 'пт']))
+    cloud = ('<div class="nxa-cloud"><svg viewBox="0 0 120 70"><path d="M30 62h62a20 20 0 0 0 2-40A28 28 0 0 0 40 18a22 22 0 0 0-10 44z"/></svg>'
+             f'<b>Облако · 4 копии</b><ul>{days}</ul></div>')
+    pc = '<div class="nxa-pc"><div class="nxa-pc-s"><span>✓</span>копия у вас</div><div class="nxa-pc-b"></div></div>'
+    return f'<div class="nxa nxa-bk" aria-hidden="true">{host}<div class="nxa-arr">→</div>{cloud}{pc}</div>'
+
+
+def art_metrika(cfg):
+    a = [62, 70, 66, 78, 74, 86, 82]; b = [40, 36, 30, 28, 22, 20, 18]
+    bars = lambda v, c: ''.join(f'<i class="{c}" style="height:{x}%"></i>' for x in v)
+    return ('<div class="nxa nxa-mv" aria-hidden="true">'
+            + _nx_scr('Клики из поиска', f'<div class="nxa-ch"><div class="nxa-bars">{bars(a, "w")}</div><div class="nxa-lg"><span class="w"></span>Вебмастер: клики</div></div>', 'nxa-c1')
+            + _nx_scr('Визиты', f'<div class="nxa-ch"><div class="nxa-bars">{bars(b, "m")}</div><div class="nxa-lg"><span class="m"></span>Метрика: визиты</div></div>', 'nxa-c2')
+            + '<div class="nxa-gap"><b>в разы меньше</b><span>страница не загрузилась, счётчик не сработал</span></div></div>')
+
+
+def art_indexnow(cfg):
+    row = lambda d, n, k, t, w, c: (f'<div class="nxa-ix {c}"><div class="nxa-ix-h"><b>{d}</b><span>{n} адресов</span></div>'
+                                   f'<div class="nxa-ix-bar"><i style="width:{w}%"></i></div><div class="nxa-ix-f"><b>{k}</b> открыл робот · {t}</div></div>')
+    bot = ('<div class="nxa-bot"><svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="34" rx="12"/><circle cx="25" cy="34" r="5" class="e"/><circle cx="39" cy="34" r="5" class="e"/>'
+           '<path d="M32 18V8"/><circle cx="32" cy="7" r="3"/></svg><span>YandexBot</span></div>')
+    return ('<div class="nxa nxa-in" aria-hidden="true">' + _nx_scr('IndexNow → Яндекс',
+            row('12 декабря', 105, '2', '~20 часов', 2, 'slow') + row('13 декабря', 5, '5', '~10 минут', 100, 'fast')) + bot + '</div>')
+
+
+def _quotes(q):
+    it = ''.join(f'<figure class="nwq-c"><blockquote>«{H.escape(t)}»</blockquote><figcaption>{H.escape(w)}</figcaption></figure>' for t, w in q)
+    return f'<div class="nwq" style="--n:{len(q)}">{it}</div>'
+
+
+ART = {'wp-users': art_wp_users, 'server': art_server, 'form': art_form, 'webmaster': art_webmaster, 'php': art_php, 'mobile': art_mobile, 'outbound': art_outbound, 'backup': art_backup, 'metrika': art_metrika, 'indexnow': art_indexnow}
 
 
 def _cfg(slug):
@@ -300,7 +355,7 @@ def build(html, rel):
     hero = (f'<div class="wrap nw-top">{crumb.group(0) if crumb else ""}<div class="nw-hero"><div class="nw-hl">{meta}'
             f'<h1>{h}</h1>' + (f'<p class="nw-lead">{lead}</p>' if lead else '') +
             (f'<p class="nw-by">{author.group(1)}</p>' if author else '') +
-            f'</div><div class="nw-art">{art}</div></div>' + (f'<div class="nw-keys" style="--k:{nkeys}">{keys}</div>' if keys else '') + '</div>')
+            f'</div><div class="nw-art">{art}</div></div>' + (f'<div class="nw-keys" style="--k:{nkeys}">{keys}</div>' if keys else '') + (_quotes(cfg['quotes']) if cfg.get('quotes') else '') + '</div>')
     aside = (f'<aside class="nw-side"><nav class="nw-toc" aria-label="В статье"><p class="nw-side-h">В статье</p><ol>{toc}</ol></nav>'
              + ''.join(_side(c) for c in cfg.get('side', []))
              + (f'<div class="nw-short"><p class="nw-side-h">{IC(cfg.get("short_ic", "folder"))}{H.escape(cfg.get("short_h", "Коротко"))}</p><dl>{short}</dl></div>' if short else '') + '</aside>')
@@ -547,7 +602,7 @@ CSS = r'''
 .wm-v{font-size:clamp(7px,.8vw,11px);color:#6c7479}.wm-v.ok{color:#2f8f3a;font-weight:600}
 .wm-base{position:absolute;left:0;right:0;bottom:4%;height:9%;background:linear-gradient(180deg,#d9dcda,#b9bdbb);border-radius:4px 4px 22px 22px;box-shadow:0 18px 30px -16px rgba(0,0,0,.4)}
 @media (max-width:900px){.wm{max-width:480px;margin:0 auto}}
-@media (max-width:640px){.nw .nw-tlv li{grid-template-columns:20px 1fr;gap:6px 12px}.nw .nw-tlv li p{grid-column:2}
+@media (max-width:640px){.nw .nw-tlv li{grid-template-columns:20px 1fr;gap:6px 12px}.nw .nw-tlv li p{grid-column:2}.nw .nw-tlv .nw-dot{position:static;grid-row:1}.nw .nw-tlv .nw-date{grid-column:2;grid-row:1}.nw .nw-tlv li p{grid-row:2}
 .nw-st{grid-template-columns:1fr 1fr 1fr}.nw-st>div{padding:14px 12px}.nw-st span{font-size:12.5px}
 .wm{aspect-ratio:auto}.wm-scr{position:relative;left:0;width:100%;height:auto;transform:none;border-width:7px}.wm-base{display:none}
 .wm-menu li,.wm-r{font-size:11px}.wm-v{font-size:10px}.wm-body{grid-template-columns:1fr}.wm-menu{display:none}}
@@ -605,4 +660,76 @@ CSS = r'''
 .nw-don-in{grid-template-columns:1fr;justify-items:center}.nw .nw-don ul{width:100%}
 .nw-kor{grid-template-columns:1fr;gap:8px}.nw .nw-kor-h{border:0;padding:0}
 .npx{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}.npx-win{position:relative;left:0;top:0;width:100%;transform:none}.npx-tile{display:none}.npx-stand{display:none}}
+/* цитаты на первом экране */
+.nwq{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin-top:22px}
+.nwq-c{margin:0;background:#fff;border:1px solid var(--line,rgba(22,25,27,.1));border-left:4px solid var(--nwg2);border-radius:14px;padding:16px 18px;box-shadow:var(--sh)}
+.nw .nwq-c blockquote{margin:0!important;padding:0!important;border:0!important;background:none!important;font-size:15.5px;line-height:1.45;color:var(--ink,#16191b);font-style:normal}
+.nwq-c figcaption{margin-top:10px;font-size:12.5px;color:var(--ink-2,#5b6267)}
+/* иллюстрации новостей nxa-* (светлые, чёткие) */
+.nxa{position:relative;width:100%;max-width:580px;margin-left:auto;aspect-ratio:580/400;font-family:inherit}
+.nxa-scr{position:absolute;background:#fff;border:1px solid #dfe3e1;border-radius:16px;box-shadow:0 28px 50px -26px rgba(20,40,30,.45);overflow:hidden}
+.nxa-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f3f5f4;border-bottom:1px solid #e6e9e7}
+.nxa-bar i{width:10px;height:10px;border-radius:50%;background:#e66b5b}.nxa-bar i:nth-child(2){background:#e8b847}.nxa-bar i:nth-child(3){background:#58b85f}
+.nxa-bar span{margin-left:10px;font-size:13px;color:#5b6267;background:#fff;border-radius:7px;padding:3px 12px;border:1px solid #e3e6e4}
+.nxa-chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 12px 26px -14px rgba(0,0,0,.35);white-space:nowrap}
+.nxa-chip span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px}
+.nxa-chip.ok span{background:#2f8f3a}.nxa-chip.bad span{background:#d64545}
+/* 1. телефон и ноутбук */
+.nxa-lap{left:0;top:4%;width:74%;height:70%}
+.nxa-page{padding:18px}.nxa-page b{display:block;height:16px;width:55%;background:#16191b;border-radius:5px;margin-bottom:12px}
+.nxa-page i{display:block;height:9px;width:85%;background:#e3e7e5;border-radius:5px;margin-bottom:8px}.nxa-page i.s{width:60%}
+.nxa-blk{margin-top:14px;height:70px;border-radius:12px;background:linear-gradient(120deg,#dcefd8,#b9dfb3)}
+.nxa-ph{position:absolute;right:4%;top:14%;width:34%;height:80%;background:#16191b;border-radius:30px;padding:10px;box-shadow:0 30px 50px -20px rgba(0,0,0,.55)}
+.nxa-ph-st{display:flex;gap:8px;align-items:center;color:#fff;font-size:12px;padding:4px 10px}.nxa-ph-st em{margin-left:auto;display:flex;align-items:flex-end;gap:2px}.nxa-ph-st em i{width:3px;background:#fff;border-radius:1px}
+.nxa-ph-err{background:#fff;border-radius:22px;height:calc(100% - 30px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:8px}
+.nxa-x{width:46px;height:46px;border-radius:50%;background:#fde8e6;color:#d64545;display:grid;place-items:center;font-size:20px;font-weight:700}
+.nxa-ph-err b{font-size:14px;line-height:1.25;color:#16191b}.nxa-ph-err small{font-size:11.5px;color:#6c7479}
+.nxa-chips{position:absolute;left:4%;bottom:2%;display:flex;flex-direction:column;gap:8px}
+/* 2. исходящие соединения */
+.nxa-srv,.nxa-host{position:absolute;left:0;top:14%;width:30%;height:72%;background:linear-gradient(180deg,#2a2f33,#1b1f22);border-radius:16px;padding:12px;box-shadow:0 26px 46px -22px rgba(0,0,0,.6)}
+.nxa-srv-h{color:#cfd5d2;font-size:12.5px;margin:2px 2px 10px}
+.nxa-srv-u{display:flex;align-items:center;gap:6px;background:#353b3f;border-radius:8px;height:22%;padding:0 10px;margin-bottom:8px}
+.nxa-srv-u i{width:7px;height:7px;border-radius:50%;background:#5fdc6f;box-shadow:0 0 8px #5fdc6f}.nxa-srv-u b{margin-left:auto;width:40%;height:5px;background:#4a5156;border-radius:3px}
+.nxa-srv-u.off i{background:#d64545;box-shadow:0 0 8px #d64545}
+.nxa-lines{position:absolute;left:30%;top:10%;width:20%;height:80%;overflow:visible}
+.nxa-lines path{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}.nxa-lines .ok{stroke:#5bb865}.nxa-lines .bad{stroke:#d64545;stroke-dasharray:5 5}
+.nxa-svcs{position:absolute;right:0;top:4%;width:50%;height:92%;background:#fff;border:1px solid #dfe3e1;border-radius:16px;padding:12px 14px;box-shadow:0 28px 50px -26px rgba(20,40,30,.45);display:flex;flex-direction:column;justify-content:space-between}
+.nw .nxa-svcs p{margin:0!important;font-size:12px;white-space:nowrap;color:#5b6267;font-weight:600}
+.nxa-svc{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:7px 0;border-top:1px solid #eef0ef}
+.nxa-dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;background:#2f8f3a}
+.nxa-svc.bad .nxa-dot{background:#d64545}.nxa-svc em{font-style:normal;font-size:12px;color:#2f8f3a}.nxa-svc.bad em{color:#d64545}
+/* 3. копии */
+.nxa-host{top:18%;width:28%;height:64%}
+.nxa-down{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:#d64545;color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.nxa-arr{position:absolute;left:30%;top:44%;font-size:30px;color:#9aa39f}
+.nxa-cloud{position:absolute;left:38%;top:0;width:62%;background:#fff;border:1px solid #dfe3e1;border-radius:16px;padding:14px 16px;box-shadow:0 28px 50px -26px rgba(20,40,30,.45)}
+.nxa-cloud svg{width:56px;height:34px;fill:#e2efe0;stroke:#2f8f3a;stroke-width:3}
+.nxa-cloud>b{display:block;font-size:16px;margin:4px 0 10px;color:#16191b}
+.nxa .nxa-cloud ul{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nxa .nxa-cloud li{margin:0!important;padding:8px 2px!important;border-radius:9px;background:#f2f4f3;text-align:center;font-size:12px}.nxa .nxa-cloud li::before{display:none!important}
+.nxa-cloud li.on{background:#e2f0df}.nxa-cloud li b{display:block;color:#16191b}.nxa-cloud li span{color:#2f8f3a;font-size:10.5px}
+.nxa-pc{position:absolute;left:50%;bottom:2%;width:44%}
+.nxa-pc-s{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe3e1;border-radius:12px 12px 4px 4px;padding:16px 14px;font-size:14px;font-weight:600;color:#16191b;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+.nxa-pc-s span{width:22px;height:22px;border-radius:50%;background:#2f8f3a;color:#fff;display:grid;place-items:center;font-size:12px}
+.nxa-pc-b{height:12px;margin:0 -8%;background:linear-gradient(180deg,#d9dcda,#b9bdbb);border-radius:2px 2px 12px 12px}
+/* 4. Метрика и Вебмастер */
+.nxa-c1{left:0;top:0;width:60%;height:60%}.nxa-c2{right:0;bottom:6%;width:60%;height:60%;z-index:2}
+.nxa-ch{padding:12px 16px;height:calc(100% - 40px);display:flex;flex-direction:column}
+.nxa-bars{flex:1;display:flex;align-items:flex-end;gap:7%;padding:0 4px;border-bottom:1px solid #e3e6e4}
+.nxa-bars i{flex:1;border-radius:6px 6px 0 0}.nxa-bars i.w{background:linear-gradient(180deg,#6ab6ff,#3d7fd1)}.nxa-bars i.m{background:linear-gradient(180deg,#ffb36b,#ef7d2f)}
+.nxa-lg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3b4146;margin-top:8px}.nxa-lg span{width:12px;height:12px;border-radius:3px}
+.nxa-lg span.w{background:#3d7fd1}.nxa-lg span.m{background:#ef7d2f}
+.nxa-gap{position:absolute;left:2%;bottom:4%;width:34%;background:#fff;border:1px solid #f1d2cf;border-left:4px solid #d64545;border-radius:12px;padding:10px 12px;box-shadow:0 18px 34px -20px rgba(0,0,0,.4)}
+.nxa-gap b{display:block;font-size:15px;color:#d64545;margin-bottom:3px}.nxa-gap span{display:block;font-size:12px;color:#3b4146;line-height:1.3}
+/* 5. IndexNow */
+.nxa-in .nxa-scr{left:0;top:3%;width:74%;height:94%}
+.nxa-ix{padding:13px 16px;border-bottom:1px solid #eef0ef}.nxa-ix:last-child{border-bottom:0}
+.nxa-ix-h{display:flex;justify-content:space-between;font-size:15px}.nxa-ix-h span{color:#5b6267}
+.nxa-ix-bar{height:12px;border-radius:7px;background:#eef1ef;margin:9px 0 6px;overflow:hidden}.nxa-ix-bar i{display:block;height:100%;border-radius:7px;min-width:8px}
+.nxa-ix.slow .nxa-ix-bar i{background:#ef7d2f}.nxa-ix.fast .nxa-ix-bar i{background:linear-gradient(90deg,#58b85f,#2f8f3a)}
+.nxa-ix-f{font-size:13px;color:#3b4146}.nxa-ix-f b{font-size:18px;color:#16191b}
+.nxa-bot{position:absolute;right:0;bottom:30%;width:24%;background:#fff;border:1px solid #dfe3e1;border-radius:16px;padding:12px;text-align:center;box-shadow:0 24px 44px -22px rgba(0,0,0,.45)}
+.nxa-bot svg{width:64%;fill:#eef6ec;stroke:#2f8f3a;stroke-width:2.5}.nxa-bot svg .e{fill:#2f8f3a;stroke:none}.nxa-bot span{display:block;font-size:12.5px;color:#3b4146;margin-top:4px}
+@media (max-width:900px){.nwq{grid-template-columns:1fr}.nxa{max-width:480px;margin:0 auto}}
+@media (max-width:640px){.nxa-chip{font-size:12px;padding:7px 10px}.nxa-svc{font-size:12px}.nxa-bar span{font-size:11px}.nxa-ix-h{font-size:13px}.nxa-cloud>b{font-size:14px}.nxa-pc-s{font-size:12px;padding:10px}.nxa-gap b{font-size:13px}}
 '''
