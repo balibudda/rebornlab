@@ -496,6 +496,7 @@ CSS = r'''
 .nw-short dl>div:first-child{border-top:0;padding-top:0}
 .nw-short dt{font-size:13px;color:var(--mute,#5d656b)}.nw-short dd{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink,#16191b)}
 .nw-prose h2{scroll-margin-top:90px}
+.nw-prose p strong,.nw-prose li strong{font-weight:650;color:var(--ink,#16191b);background:linear-gradient(180deg,transparent 58%,#dcecd5 58%,#dcecd5 92%,transparent 92%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* 14.12 Ник: важное в тексте — жирным с мягким маркером */
 .nw-tl{background:linear-gradient(180deg,#eef6ec,#f6faf5);border:1px solid #dcebd8;border-radius:20px;padding:22px 22px 24px;margin:22px 0 26px}
 .nw .nw-tl-h{font-size:24px;font-weight:700;margin:0 0 20px;color:var(--ink,#16191b);line-height:1.2}
 .nw-tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;position:relative}
