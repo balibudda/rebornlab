@@ -245,10 +245,10 @@ const caseImg = (c) => `/assets/cases/${c.img}.jpg`
 const hasFile = (f) => existsSync(path.join(ROOT, 'src/assets/cases', f))
 // 10.12: longOk (длинный снимок кейса) убран вместе с блоком
 const bframe = (c, lazy = true) => `<div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>${esc(c.domain)}</span></div><img src="${caseImg(c)}" alt="${esc(c.name)}: ${esc(c.industry)}" width="1440" height="900"${lazy ? ' loading="lazy"' : ''} decoding="async"></div>`
-const typeTag = (c) => `<span class="cc-t ${c.type}">${CASE_TYPES[c.type]}</span>${c.redesign ? '<span class="cc-t rd">Редизайн</span>' : ''}`
+const typeTag = (c) => `<span class="cc-t ${c.type}">${CASE_TYPES[c.type]}</span>${c.concept && c.type !== 'concept' ? '<span class="cc-t concept">Концепт</span>' : ''}${c.redesign ? '<span class="cc-t rd">Редизайн</span>' : ''}`
 function caseCard(c, cls = '') {
   const nums = (c.metrics || []).slice(0, cls === 'big' ? 4 : cls === 'third' ? 2 : 3)
-  return `<a class="cc rv ${cls}" href="/cases/${c.slug}/" data-type="${c.type}"${c.redesign ? ' data-rd="1"' : ''} data-goal="case_${c.slug}">${bframe(c)}
+  return `<a class="cc rv ${cls}" href="/cases/${c.slug}/" data-type="${c.type}"${c.redesign ? ' data-rd="1"' : ''}${c.concept ? ' data-cc="1"' : ''} data-goal="case_${c.slug}">${bframe(c)}
   <div class="cc-b"><div class="cc-m">${typeTag(c)}<span>${esc(c.industry)}</span></div><h3>${esc(c.title)}</h3>${cls === 'third' ? '' : `<p>${esc(c.lead)}</p>`}
   ${nums.length ? `<div class="cc-n">${nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
   <div class="cc-f"><span>Смотреть кейс <span class="arrow">→</span></span><span class="d">${esc(c.domain)}</span></div></div></a>`
@@ -371,7 +371,7 @@ write('index.html', home)
 
 // ---------- /cases/ ----------
 const CASE_LD = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Кейсы REBORN LAB', itemListElement: CASES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/cases/${c.slug}/`, name: c.title })) }
-const cnt = (t) => CASES.filter((c) => !t || (t === 'redesign' ? c.redesign : c.type === t)).length
+const cnt = (t) => CASES.filter((c) => !t || (t === 'redesign' ? c.redesign : c.type === t || (t === 'concept' && c.concept))).length
 write('cases/index.html', shell({
   title: 'Кейсы REBORN LAB — сайты, каталоги и восстановление сайтов со ссылками на проекты',
   description: `${CASES.length} проектов студии: b2b-каталоги на 1С-Битрикс, сервисы с оплатой, восстановление сайтов из веб-архива за часы, лендинги и концепты. С цифрами и ссылками на живые сайты.`,
@@ -388,7 +388,7 @@ ${REV_BLOCK(REVIEWS)}
   <div class="side"><div><div class="px-k">Ваш проект: следующий</div><h2>Обсудим, каким <em>может стать</em> ваш сайт</h2></div><p>Покажем демо на вашем контенте до основного договора: решите, когда увидите результат.</p></div>
   <div>${leadForm('f-cases', 'Обсудить проект', true)}</div>
 </div></div></section>
-<script>(function(){var b=document.querySelectorAll('.cs-flt button'),c=document.querySelectorAll('[data-cases] .cc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&(f==='redesign'?k.dataset.rd!=='1':k.dataset.type!==f);k.classList.add('in')})}})})();</script>`,
+<script>(function(){var b=document.querySelectorAll('.cs-flt button'),c=document.querySelectorAll('[data-cases] .cc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&(f==='redesign'?k.dataset.rd!=='1':k.dataset.type!==f&&!(f==='concept'&&k.dataset.cc==='1'));k.classList.add('in')})}})})();</script>`,
 }))
 CASES.forEach((c, i) => {
   const nx = CASES[(i + 1) % CASES.length], pv = CASES[(i - 1 + CASES.length) % CASES.length]
@@ -401,7 +401,7 @@ CASES.forEach((c, i) => {
     body: `<section class="cs-hero"><div class="px-wrap">
   <div class="cs-crumbs"><a href="/">Главная</a> / <a href="/cases/">Кейсы</a> / ${esc(c.name)}</div>
   <h1>${esc(c.title)}</h1>
-  <div class="cs-meta"><div><span>Клиент</span><b>${esc(c.name)}</b></div><div><span>Отрасль</span><b>${esc(c.industry)}</b></div><div><span>Работа</span><b>${CASE_TYPES[c.type]}</b></div><div><span>${live ? 'Сайт' : c.type === 'concept' ? 'Концепт' : 'Наша версия'}</span><b><a href="${c.url}" target="_blank" rel="${c.nofollow ? 'nofollow noopener' : 'noopener'}"${c.nofollow ? ' data-nf' : ''} data-goal="case_open">${esc(c.domain)} ↗</a></b></div></div>
+  <div class="cs-meta"><div><span>Клиент</span><b>${esc(c.name)}</b></div><div><span>Отрасль</span><b>${esc(c.industry)}</b></div><div><span>Работа</span><b>${CASE_TYPES[c.type]}${c.concept && c.type !== 'concept' ? ' / Концепт' : ''}</b></div><div><span>${c.concept ? 'Концепт' : live ? 'Сайт' : c.type === 'concept' ? 'Концепт' : 'Наша версия'}</span><b><a href="${c.url}" target="_blank" rel="${c.nofollow ? 'nofollow noopener' : 'noopener'}"${c.nofollow ? ' data-nf' : ''} data-goal="case_open">${esc(c.domain)} ↗</a></b></div></div>
 </div></section>
 <section><div class="px-wrap"><div class="cs-shot">${bframe(c, false)}${hasFile(`${c.img}-m.jpg`) ? `<div class="phone"><img src="/assets/cases/${c.img}-m.jpg" alt="${esc(c.name)}: мобильная версия" width="390" height="844" loading="lazy"></div>` : ''}</div></div></section>
 ${(c.also || []).filter((a) => hasFile(`${a.img}.jpg`)).map((a) => `<section class="px-sec" style="padding-bottom:0"><div class="px-wrap"><div class="px-k rv" style="margin-bottom:22px">Второй сайт · ${esc(a.domain)}</div><div class="cs-shot">${bframe({ ...c, ...a })}${hasFile(`${a.img}-m.jpg`) ? `<div class="phone"><img src="/assets/cases/${a.img}-m.jpg" alt="${esc(a.domain)}: мобильная версия" width="390" height="844" loading="lazy"></div>` : ''}</div></div></section>`).join('')}

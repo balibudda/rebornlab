@@ -9,7 +9,7 @@ MID = ['turkprivod', 'vak-academy', 'tkanimix']
 
 
 def load():
-    js = 'import("./src/cases.mjs").then(m=>console.log(JSON.stringify(m.CASES.map(c=>({slug:c.slug,img:c.img,type:c.type,rd:!!c.redesign,name:c.name,domain:c.domain,industry:c.industry,metrics:c.metrics||[]})))))'
+    js = 'import("./src/cases.mjs").then(m=>console.log(JSON.stringify(m.CASES.map(c=>({slug:c.slug,img:c.img,type:c.type,rd:!!c.redesign,cc:!!c.concept,name:c.name,domain:c.domain,industry:c.industry,metrics:c.metrics||[]})))))'
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=REPO))
 
 
@@ -35,7 +35,7 @@ def shot(c, cls):
 
 
 def card(c, tier):
-    attrs = f'data-type="{c["type"]}" data-rd="{1 if c["rd"] else 0}"'
+    attrs = f'data-type="{c["type"]}" data-rd="{1 if c["rd"] else 0}" data-cc="{1 if c.get("cc") else 0}"'
     if tier == 'big':
         return (f'<a class="cx cx-big" href="/cases/{c["slug"]}/" {attrs}><div class="cx-t"><h3>{c["name"]}</h3><p class="cx-ind">{c["industry"]}</p>'
                 f'<div class="cx-m">{metrics(c, 3)}</div></div>{shot(c, "cx-s")}<span class="sv-go">{I["arrow"]}</span></a>')
@@ -52,7 +52,7 @@ def build(html):
     n = len(C)
     cnt = lambda f: sum(1 for c in C if f(c))
     chips = [('', 'Все', n), ('build', 'Разработка', cnt(lambda c: c['type'] == 'build')), ('rescue', 'Восстановление', cnt(lambda c: c['type'] == 'rescue')),
-             ('rd', 'Редизайн', cnt(lambda c: c['rd'])), ('concept', 'Концепты', cnt(lambda c: c['type'] == 'concept'))]
+             ('rd', 'Редизайн', cnt(lambda c: c['rd'])), ('concept', 'Концепты', cnt(lambda c: c['type'] == 'concept' or c.get('cc')))]
     flt = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if not k else "false"}">{t}<sup>{q}</sup></button>' for k, t, q in chips)
     big = ''.join(card(by[s], 'big') for s in BIG if s in by)
     mid = ''.join(card(by[s], 'mid') for s in MID if s in by)
@@ -74,7 +74,7 @@ def build(html):
   <div class="cx-all" id="cx-all"><div class="cx-g2">{big}</div><div class="cx-g3">{mid}</div><div class="cx-g5">{sm}</div></div>
 </div></section>
 </div>
-<script>(()=>{{const w=document.getElementById('cx-all'),bs=document.querySelectorAll('.cx-flt button');bs.forEach(b=>b.addEventListener('click',()=>{{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));w.classList.toggle('cx-f',!!f);w.querySelectorAll('.cx').forEach(c=>{{c.hidden=!!f&&!(f==='rd'?c.dataset.rd==='1':c.dataset.type===f)}})}}))}})()</script>
+<script>(()=>{{const w=document.getElementById('cx-all'),bs=document.querySelectorAll('.cx-flt button');bs.forEach(b=>b.addEventListener('click',()=>{{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));w.classList.toggle('cx-f',!!f);w.querySelectorAll('.cx').forEach(c=>{{c.hidden=!!f&&!(f==='rd'?c.dataset.rd==='1':c.dataset.type===f||(f==='concept'&&c.dataset.cc==='1'))}})}}))}})()</script>
 '''
     a = html.find('<main>') + 6
     i = html.find('<section class="px-sec" style="padding-top:0">', a)  # отзывы — со старой страницы

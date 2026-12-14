@@ -1,6 +1,7 @@
 // 28.11.2026 (Ник: «внедряй всё… премиум уровня… покажи кейсы со ссылками»). Только реальные проекты и цифры из CLAUDE.md проектов.
 // Не писать здесь: имена людей, «прошлых подрядчиков», троян рядом с ommatech/electricbrakes.
 // img — файл в src/assets/cases/<img>.jpg (+ -m.jpg телефон, -long.jpg прокрутка). Снимки: node drafts/cases/shots.mjs [img…]
+// concept: true при другом type — две метки («Восстановление / Концепт»), кейс и в фильтре «Концепты» (tkanimix 14.12)
 // type: build — сайт разработан · rescue — восстановлен · concept — концепт/демо (сделан, но клиенту не ушёл или ещё не запущен)
 
 // 29.11 (Ник: «делаем РЕДИЗАЙН — многим нравится», «по сути почти все сайты тут редизайн — обновление кода и прочее»; без метки — где оставили старый вид или сделали с нуля): redesign: true — кейс показывается и в фильтре «Редизайн», с отдельной меткой
@@ -278,7 +279,7 @@ export const CASES = [
     stack: ['WordPress', 'Elementor', 'OAI-PMH', 'Crossref'],
   },
   {
-    slug: 'tkanimix', redesign: true, nofollow: true, img: 'tkanimix-demo', type: 'rescue', name: 'ТканиМикс', domain: 'rebornlab.ru/demo/tkanimix', url: 'https://rebornlab.ru/demo/tkanimix/',
+    slug: 'tkanimix', redesign: true, nofollow: true, img: 'tkanimix-demo', type: 'rescue', concept: true, name: 'ТканиМикс', domain: 'rebornlab.ru/demo/tkanimix', url: 'https://rebornlab.ru/demo/tkanimix/',
     industry: 'Оптовая продажа тканей, Москва', year: 'Декабрь 2026', featured: 5,
     before: { img: 'tkanimix-before', domain: 'tkanimix.ru', note: 'Было — tkanimix.ru сейчас: сайт вернули после атаки на хостинг, ускорили и привели в порядок в прежнем дизайне. Стало — концепт нового дизайна на реальных данных их каталога: 227 расцветок с артикулами, составом и плотностью, фильтры и запрос по метражу.' },
     title: 'После атаки на хостинг: сайт вернулся, стал в 10 раз быстрее и получил концепт нового дизайна',
