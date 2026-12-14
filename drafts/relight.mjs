@@ -8,6 +8,7 @@ const [html, scale, ...pairs] = process.argv.slice(2)
 const PORT = 9391, C = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'relight-'))
 const ch = spawn(C, ['--headless=new', '--remote-debugging-port=' + PORT, '--user-data-dir=' + tmp, '--disable-gpu', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' })
 const kill = setTimeout(() => { ch.kill('SIGKILL'); process.exit(2) }, 120000); const sl = (ms) => new Promise((r) => setTimeout(r, ms))
+process.on('exit', () => { try { ch.kill('SIGKILL') } catch {} }); process.on('uncaughtException', (e) => { console.error(e.message); process.exit(1) }); process.on('unhandledRejection', (e) => { console.error(String(e)); process.exit(1) })   // 14.12: при ошибке Chrome оставался висеть и мешал Нику открыть свой
 for (let i = 0; i < 40; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json`); break } catch { await sl(250) } }
 const t = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((x) => x.type === 'page')
 const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r))
