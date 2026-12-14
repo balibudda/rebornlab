@@ -47,7 +47,7 @@ def build(html):
     pr = [('target', 'Результат', 'Решаем реальные задачи бизнеса, а не пишем отчёты.'), ('layers', 'Надёжность', 'Делаем так, чтобы работало долго: копии, проверки, сторожа.'),
           ('chat', 'Понятный диалог', 'Говорим на понятном языке и держим в курсе каждого шага.'), ('leaf', 'Развитие', 'Думаем на перспективу и помогаем проекту расти.')]
     pl = ''.join(f'<div class="sv-card">{I[i]}<b>{t}</b><span>{d}</span></div>' for i, t, d in pr)
-    shots = ''.join(f'<img src="/assets/cases/{n}.jpg" alt="" loading="lazy">' for n in ('ommatech', 'vellum', 'tkanimix', 'electricbrakes'))
+    shots = ''.join(f'<img src="/assets/cases/{n}.jpg" alt="" loading="lazy">' for n in ('ommatech', 'vellum', 'tkanimix-demo', 'electricbrakes'))
     top = f'''
 <div class="sv ab">
 <section class="sv-hero ab-hero"><div class="sv-w sv-hero-in">

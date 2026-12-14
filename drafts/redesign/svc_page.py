@@ -86,7 +86,7 @@ PAGES = {
   'crumb': 'WordPress', 'about': 'WordPress',
   'h1': 'WordPress. Сайт, который <em>работает на ваш бизнес.</em>',
   'lead': 'Создаём сайты, интернет-магазины и цифровые проекты на WordPress. Делаем удобный дизайн, полезные функции, настраиваем скорость и при необходимости восстанавливаем работу сайта.',
-  'hero': 'shots', 'shots': [('komnatyspb', 'komnatyspb.ru'), ('tkanimix', 'tkanimix.ru'), ('vakacademy', 'vak.academy'), ('progressive', 'progressive-economy.ru')],
+  'hero': 'shots', 'shots': [('komnatyspb', 'komnatyspb.ru'), ('tkanimix-demo', 'rebornlab.ru/demo/tkanimix'), ('vakacademy', 'vak.academy'), ('progressive', 'progressive-economy.ru')],
   'btn2': ('Примеры работ', '#cases'),
   'kinds_h': 'Что можно создать на WordPress',
   'kinds': [('komnatyspb', 'laptop', 'Корпоративный сайт', 'Для компании, услуг и бренда'),
@@ -104,7 +104,7 @@ PAGES = {
   ],
   'cases_layout': 'grid',
   'cases': [
-    {'slug': 'tkanimix', 'img': 'tkanimix', 'mark': '<span class="sv-tm">Tkani<b>Mix</b></span>', 'title': 'После атаки на хостинг',
+    {'slug': 'tkanimix', 'img': 'tkanimix-demo', 'mark': '<span class="sv-tm">Tkani<b>Mix</b></span>', 'title': 'После атаки на хостинг',
      'text': 'Вернули сайт, починили тему под PHP 8.4, убрали 15 263 лишних файла, перевели картинки в WebP. Страница отдаётся за 0,04 с вместо 0,5–0,9 с.'},
     {'slug': 'komnatyspb', 'img': 'komnatyspb', 'mark': '<span class="sv-sr">Комнаты</span>', 'title': 'Сайт мини-отеля',
      'text': 'Своя тема вместо упавшего Битрикса: номера с ценами и галереями, бронирование TravelLine, 20 ответов в FAQ. Страница из кэша — 0,6 с.'},
@@ -402,7 +402,7 @@ PAGES['services/php-update'] = {
      'text': 'Платную тему и конструкторы без лицензии поправили вручную в десяти местах, прошли 118–121 страницу админки каждого сайта — ни одной ошибки.'},
     {'slug': 'funlight', 'img': 'funlight', 'mark': '<span class="sv-fl">FUNLIGHT</span>', 'title': 'Переход на PHP 8.2',
      'text': 'Магазин электротехники на WooCommerce: PHP 8.2, объём на хостинге 86 → 18 ГБ, раздел без кэша 12 → 2,7 с.'},
-    {'slug': 'tkanimix', 'img': 'tkanimix', 'mark': '<span class="sv-tm">Tkani<b>Mix</b></span>', 'title': 'Починка под PHP 8.4',
+    {'slug': 'tkanimix', 'img': 'tkanimix-demo', 'mark': '<span class="sv-tm">Tkani<b>Mix</b></span>', 'title': 'Починка под PHP 8.4',
      'text': '«Критическая ошибка» на PHP 8.4: старый конструктор виджетов и функция без скобок в шапке темы. Исправили, сайт работает.'},
   ],
   'result': ['Актуальная версия PHP (например, 8.3 или 8.4)', 'Стабильная и быстрая работа сайта', 'Совместимость с нужными плагинами и модулями', 'Проверка и настройка окружения на сервере'],
@@ -916,7 +916,7 @@ PAGES['services/support'] = {
 SUP_DO = [('refresh', 'Обновления сайта', 'Движок, модули и PHP.'), ('wrench', 'Исправление ошибок', 'Формы, страницы и сбои.'), ('mail', 'Почта и заявки', 'Настройка отправки писем, чтобы заявки не терялись.'),
           ('gauge', 'Скорость работы', 'Кэш, изображения и база данных.'), ('shield', 'Защита сайта', 'Закрытие уязвимостей и фильтр ботов.'), ('db', 'Резервные копии', 'Регулярные копии сайта и базы, проверка восстановления.')]
 SUP_CASES = [
-  {'slug': 'tkanimix', 'img': 'tkanimix', 'mark': '<span class="sv-tm">Tkani<b>Mix</b></span>', 'title': 'Вернули и ускорили',
+  {'slug': 'tkanimix', 'img': 'tkanimix-demo', 'mark': '<span class="sv-tm">Tkani<b>Mix</b></span>', 'title': 'Вернули и ускорили',
    'text': 'Восстановили сайт после атаки, убрали 15 263 лишних файла; страница из кэша отдаётся за 0,04 с вместо 0,5–0,9 с.'},
   {'slug': 'komnatyspb', 'img': 'komnatyspb', 'mark': '<span class="sv-sr">Мини-отель «Комнаты»</span>', 'title': 'Защита и кэш',
    'text': 'Фильтр ботов, журнал посещений, защита входа и кэш: страница отдаётся примерно за 0,6 с.'},
