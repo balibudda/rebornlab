@@ -1,6 +1,5 @@
 User-agent: *
 Disallow: /admin/
-Disallow: /demo/
 Disallow: /api/
 Disallow: /go/
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&q
