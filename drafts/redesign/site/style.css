@@ -398,3 +398,15 @@ section{scroll-margin-top:80px}
   .exp-c span{font-size:12.5px}
   .exp-c .exp-d{font-size:12px}
 }
+
+/* 17.12 О студии — текст для поиска (Ник) */
+.hseo{padding:70px 0 76px;border-top:1px solid var(--line)}
+.hseo-in{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+.hseo-hd{position:sticky;top:110px}
+.hseo-tx{columns:2 340px;column-gap:48px;font-size:17px;line-height:1.62;color:var(--ink-2)}
+.hseo-tx p{margin:0 0 18px;break-inside:avoid}
+.hseo-tx strong{color:var(--ink);font-weight:600;background:linear-gradient(transparent 58%,#e2ead3 58%);padding:0 2px}
+.hseo-tx a{color:var(--g);text-decoration:underline;text-decoration-color:rgba(31,107,42,.35);text-underline-offset:3px}
+.hseo-tx a:hover{text-decoration-color:currentColor}
+@media (max-width:1100px){.hseo-in{grid-template-columns:1fr;gap:26px}.hseo-hd{position:static}}
+@media (max-width:640px){.hseo{padding:50px 0 54px}.hseo-tx{font-size:16px;columns:1}}
