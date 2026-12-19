@@ -93,14 +93,6 @@
    "type": "links",
    "items": [
     [
-     "VPS на Beget 5 ноября: из 1601 отвечает один",
-     "/journal/beget-vps-ne-rabotayut/"
-    ],
-    [
-     "Как мы подняли сайт клиента без доступа к хостингу",
-     "/journal/beget-ne-rabotaet-kak-podnyali-sajt/"
-    ],
-    [
      "Как проверить, включён ли сервер сайта",
      "/journal/beget-kak-proverit-server-sajta/"
     ]
