@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="modulepreload" href="js/three.module.min.js">
 </head>
 <body>
@@ -215,6 +215,39 @@
     </ul>
   </div>
 </section>
+
+<!-- 19.12 (Ник): ролик «Вдохнём жизнь» со старой главной (assets/video/reel2.mp4). Классы nxreel-*, скрипт свой — main.js на главной нет. -->
+<section class="nxreel" id="reel" aria-labelledby="nxreel-h">
+  <div class="wrap nxreel-in">
+    <div class="nxreel-txt">
+      <p class="kicker"><span></span>40 секунд о студии</p>
+      <h2 class="h2" id="nxreel-h">Вдохнём в ваш сайт <em>вторую жизнь.</em></h2>
+      <p class="nxreel-sub">Нажмите на пункт, и ролик перемотается к нему.</p>
+      <ol class="nxreel-list">
+        <li><button type="button" data-t="6.8"><span>01</span>Первый результат: через 2–3 часа</button></li>
+        <li><button type="button" data-t="11"><span>02</span>Серверы, переезд, почта, защита от парсинга, автоматизация</button></li>
+        <li><button type="button" data-t="15.4"><span>03</span>Битрикс, WordPress, MODX, Webasyst, Tilda: любой движок</button></li>
+        <li><button type="button" data-t="19.8"><span>04</span>Современный дизайн, продуманная логика, свой кабинет</button></li>
+        <li><button type="button" data-t="24"><span>05</span>ИИ-помощник отвечает клиентам круглые сутки</button></li>
+        <li><button type="button" data-t="30.2"><span>06</span>Сайт и Telegram-бот: одна система, заявки сразу вам</button></li>
+      </ol>
+    </div>
+    <div class="nxreel-phone">
+      <video class="nxreel-v" muted loop playsinline preload="none" poster="/assets/video/reel2-poster.jpg" aria-label="Ролик REBORN LAB «Вдохнём в ваш сайт вторую жизнь»" data-src="/assets/video/reel2.mp4"></video>
+      <button type="button" class="nxreel-snd" aria-label="Включить звук">🔈 Со звуком</button>
+      <div class="nxreel-prog"><i></i></div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const s=document.getElementById('reel');if(!s)return;const v=s.querySelector('video'),snd=s.querySelector('.nxreel-snd'),bar=s.querySelector('.nxreel-prog i'),bs=[...s.querySelectorAll('.nxreel-list button')];let ok=false;
+const load=()=>{if(!ok){v.src=v.dataset.src;ok=true}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load();v.play().catch(()=>{})}else v.pause()}),{threshold:.35});io.observe(v);
+snd.addEventListener('click',()=>{load();v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}snd.classList.toggle('on',!v.muted);snd.textContent=v.muted?'🔈 Со звуком':'🔇 Без звука';snd.setAttribute('aria-label',v.muted?'Включить звук':'Выключить звук');try{window.ym&&ym(113418511,'reachGoal','reel_sound')}catch(e){}});
+bs.forEach(b=>b.addEventListener('click',()=>{load();const go=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})}));
+v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';let k=-1;bs.forEach((b,i)=>{if(v.currentTime>=+b.dataset.t-.05)k=i});bs.forEach((b,i)=>b.classList.toggle('on',i===k))});
+})();
+</script>
 
 <section class="hseo" id="about-studio">
   <div class="wrap hseo-in">
