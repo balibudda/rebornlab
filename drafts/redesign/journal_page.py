@@ -16,6 +16,21 @@ SIDE = [('layers', 'Живые проекты', 'Разбираем реальн
         ('code', 'Технические разборы', 'Показываем, как устроено изнутри: команды, настройки, решения.')]
 ORDER = ['Сайты', 'Разработка', 'SEO', 'Бизнес', 'Инструменты', 'AI', 'GEO', 'Кейсы']
 
+# 19.12.2026 (Ник: страница в Вебмастере «малоценная» — добавить полезный текст): блок о журнале под списком статей.
+# Только проверяемые факты: 27 хостингов и 30 минут — hosting/reyting-2027 и tools-mk_proverka.py; Швеция с 09.12 — CLAUDE.md;
+# проверка 105 статей 06.12 — CLAUDE.md «ТЕКУЩЕЕ СОСТОЯНИЕ (06.12)»; частота бота — WATCH_BOX в tools-mk_proverka.py.
+ABOUT = '''<section class="wrap jx-ab" aria-labelledby="jx-ab-h"><h2 id="jx-ab-h">О чём этот журнал и откуда в нём цифры</h2>
+<p class="jx-ab-lead">Сейчас в журнале {n} материалов. Почти все они выросли из работы: сайт клиента перестал открываться, хостинг не отвечал, каталог грузился по десять секунд, и после этого мы записывали, что случилось и как это чинили. <b>Пересказов чужих новостей здесь нет</b>, а разбор без своих данных мы обычно не публикуем.</p>
+<div class="jx-ab-g">
+<div class="jx-ab-c"><h3>Темы</h3><p>Сайты на WordPress, Битриксе, MODX и без движка, хостинги и серверы, восстановление после сбоев и взломов, поисковая оптимизация, автоматизация и нейросети в небольшом бизнесе. Фильтр над списком делит статьи на те же разделы, на которые делится наша работа. Если сломалось что-то конкретное, начните с «Сайтов» и «Разработки». Если выбираете хостинг или подрядчика, загляните в «Инструменты» и «Бизнес».</p></div>
+<div class="jx-ab-c"><h3>Откуда цифры</h3><p>Большинство цифр мы посчитали сами. <b>Мониторинг следит за 27 хостингами</b> и раз в 30 минут смотрит, отвечают ли их панели, DNS и сайты на их серверах. С 9 декабря 2026 года проверки идут с нашего сервера в Швеции, и в новых текстах мы так и пишем. Второй источник: бесплатный бот @rebornlab_bot, в который люди добавляют свои сайты. Лежащий сайт он проверяет каждые 10 минут, работающий раз в 3 часа. В статьи попадают <b>только общие итоги бота, без адресов и имён</b>. Третий источник: наши проекты. Сколько страниц нашлось в веб-архиве, сколько весил сайт до чистки и после, за сколько секунд открывался раздел каталога.</p></div>
+<div class="jx-ab-c"><h3>Как проверяем</h3><p>6 декабря 2026 года мы перечитали все статьи журнала, их тогда было 105, и <b>сверили каждую цифру с источником</b>: журналами сервера, кодом проектов, законами и официальной справкой сервисов. Что не подтвердилось, исправили или убрали. В части статей прямо сказано, что было в первой версии, чтобы читатель видел правку. Законы приводим по их тексту, чужие исследования с выборкой и периодом. <b>Если чего-то не знаем, так и пишем</b>, вместо того чтобы угадывать.</p></div>
+<div class="jx-ab-c"><h3>Даты и цены</h3><p>Дата у статьи означает день публикации. Задним числом мы ничего не ставим, а если текст правили, под заголовком появляется пометка «обновлено» с днём правки. Цен в статьях почти нет: стоимость работы зависит от объёма, и Николай называет её, когда посмотрит сайт. Ссылки на хостинги, по которым нам платят, подписаны как партнёрские. <b>На место хостинга в замерах они не влияют</b>.</p></div>
+<div class="jx-ab-c jx-ab-w"><h3>Кто пишет</h3><p>Статьи пишет и проверяет Николай Чечельницкий, основатель REBORN LAB. Черновики части статей готовим с помощью ИИ, и об этом прямо сказано под заголовком каждой из них. Но <b>случаи, цифры и выводы берём из своей работы</b>, а перед публикацией перечитываем текст и сверяем его с данными. Нашли ошибку или устаревшую цифру, напишите нам: исправим и отметим в статье, что изменилось и когда. Часть статей выросла из вопросов владельцев сайтов, поэтому свой случай тоже можно прислать: если он поможет другим, разберём его без названий и адресов.</p></div>
+</div>
+<p class="jx-ab-end">Если вы пришли с конкретной бедой, быстрее начать с инструментов. <a href="/monitoring-saitov/">Проверка сайта</a> покажет, открывается ли он из России и из-за рубежа, а <a href="/hosting/">мониторинг хостингов</a> покажет, всё ли в порядке у вашего хостинга прямо сейчас. Справа в каждой статье есть короткая выжимка и ссылки на материалы по теме. Не нашли ответа, <a href="/contact/">напишите нам</a>: посмотрим ваш случай.</p>
+</section>'''
+
 
 def ic(k):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{S_IC[k]}</svg>'
@@ -48,6 +63,9 @@ def build(html):
                 f'<span class="jx-cat">{x["cat"]}</span><h3>{x["title"]}</h3><p>{x["desc"]}</p>'
                 f'<div class="jx-f"><span>{CAL}{x["date"]}</span><b>{"Читать статью " if big else ""}{ARR}</b></div></div></a>')
 
+    n = len(posts)
+    word = 'материал' if n % 10 == 1 and n % 100 != 11 else ('материала' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'материалов')
+    about_html = ABOUT.replace('{n} материалов', f'{n} {word}')
     chips = '<button type="button" class="on" data-f="">Все</button>' + ''.join(f'<button type="button" data-f="{H.escape(c)}">{c}</button>' for c in cats)
     side = ''.join(f'<li>{ic(i)}<p><b>{t}</b>{d}</p></li>' for i, t, d in SIDE)
     new = f'''<div class="wrap page-hd jx-hd"><div class="crumbs"><a href="/">Главная</a> / Журнал</div>
@@ -65,7 +83,8 @@ function show(){{let list=all.filter(c=>!f||c.dataset.cat===f);feat.style.displa
  all.forEach(c=>{{c.style.display=c.parentNode===g?'none':''}});grid.forEach((c,i)=>c.style.display=i<shown?'':'none');
  const left=grid.length-shown;btn.parentNode.style.display=left>0?'':'none';btn.querySelector('span').textContent=left>0?Math.min(step,left)+' из '+left:''}}
 document.querySelectorAll('.jx-chips button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.jx-chips button').forEach(x=>x.classList.toggle('on',x===b));f=b.dataset.f;shown=step;show()}});
-btn.onclick=()=>{{shown+=step;show()}};show()}})()</script>'''
+btn.onclick=()=>{{shown+=step;show()}};show()}})()</script>
+{about_html}'''
     # шапку и список заменяем, остальное (блок связи) оставляем
     hd = re.search(r'<div class="wrap page-hd">.*?</div>\s*(?=<div class="wrap"><h2)', main, re.S)
     start = hd.start() if hd else main.find('<div class="wrap"><h2')
@@ -101,6 +120,16 @@ CSS = r"""
 .jx-box-h{margin:0 0 10px;font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.jx-box>p{margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--ink2,#4a5650)}
 .jx-box ul{list-style:none;margin:0;padding:0}.jx-box li{display:flex;gap:14px;padding:14px 0;border-top:1px solid #d6e8d2}
 .jx-box li svg{width:30px;height:30px;flex:none;color:#1f7a2e}.jx-box li p{margin:0;font-size:14px;line-height:1.45;color:var(--ink2,#4a5650)}.jx-box li b{display:block;font-size:16px;color:var(--ink,#16201a);margin-bottom:2px}
+.jx-ab{padding-top:34px;padding-bottom:44px;border-top:1px solid var(--line,#e3e8e5);margin-top:24px}
+.jx-ab h2{margin:0 0 12px;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1.15}
+.jx-ab-lead,.jx-ab-end{max-width:900px;margin:0 0 22px;font-size:17px;line-height:1.65;color:var(--ink,#16201a)}.jx-ab-end{margin:22px 0 0}
+.jx-ab-end a,.jx-ab-c a{color:#1f7a2e}
+.jx-ab-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.jx-ab-c{padding:20px 22px;border-radius:16px;background:#fff;border:1px solid var(--line,#e3e8e5)}
+.jx-ab-w{grid-column:1/-1}
+.jx-ab-c h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}.jx-ab-c p{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink2,#4a5650)}
+.jx-ab b{color:var(--ink,#16201a);background:linear-gradient(transparent 62%,#e2ead3 62%)}
+@media (max-width:800px){.jx-ab-g{grid-template-columns:1fr}}
 @media (max-width:1280px){.jx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1100px){.jx{grid-template-columns:1fr}.jx-side{position:static;order:-1}.jx-box ul{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.jx-box li{border:0;padding:0}
  .jx-feat{grid-template-columns:1fr}}
