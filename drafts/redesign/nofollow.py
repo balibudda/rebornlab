@@ -55,6 +55,9 @@ def _unlink(m):
     url = h.group(2).strip()
     if not re.match(r'(?:https?:)?//', url, re.I) or _OURS.match(url):
         return m.group(0)
+    # 22.12 Ник: «сделай активную ссылку на клиента» — строка «Сайт» в карточке кейса остаётся ссылкой (nofollow ставит apply)
+    if 'data-goal="case_open"' in attrs and not re.match(r'^\s*(Открыть|Перейти)', re.sub(r'<[^>]+>', '', inner)):
+        return m.group(0)
     txt = re.sub(r'<[^>]+>', '', inner).strip()
     log.append((url, txt))
     if re.match(r'^(Открыть сайт|Перейти на сайт)', txt):   # кнопка без адреса не нужна
