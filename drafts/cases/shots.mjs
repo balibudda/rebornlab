@@ -15,7 +15,7 @@ const kill = setTimeout(() => { ch.kill('SIGKILL'); process.exit(2) }, 420000); 
 const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m.result || m.error); delete pend[m.id] } };
 const s = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({id: i, method, params})) });
-await s('Page.enable'); await s('Runtime.enable'); await s('Network.enable'); await s('Network.setCookie', {name: 'beget', value: 'begetok', domain: 'www.funlight.ru', path: '/'}); await s('Network.setUserAgentOverride', {userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
+await s('Page.enable'); await s('Runtime.enable'); await s('Network.enable'); await s('Network.setCookie', {name: 'beget', value: 'begetok', domain: 'www.funlight.ru', path: '/'}); for (const d of ['helvetart.ch','influencegallery.com']) await s('Network.setCookie', {name: 'beget', value: 'begetok', domain: d, path: '/'}); await s('Network.setUserAgentOverride', {userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'});
 const hideCookie = `document.querySelectorAll('[id*=cookie i],[class*=cookie i],[class*=consent i],#fl-ck,.demo-note').forEach(e=>{if(e.offsetHeight<400)e.style.display='none'});window.scrollTo(0,0)`
 for (const [k, url] of LIST) {
   try {
