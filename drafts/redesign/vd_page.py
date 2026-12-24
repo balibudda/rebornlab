@@ -225,9 +225,9 @@ for(let i=0;i<NP;i++)P.push({x:Math.random(),y:Math.random(),vx:0,vy:-(.0002+Mat
 // форма удара сердца (P-QRS-T) по фазе 0..1
 function beat(p){if(p<.08)return Math.sin(p/.08*Math.PI)*.08;if(p<.14)return 0;if(p<.16)return -.12;if(p<.19)return 1;if(p<.22)return -.35;if(p<.26)return 0;if(p<.4)return Math.sin((p-.26)/.14*Math.PI)*.18;return 0}
 let audio=null;function beep(f,d){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
-let sound=0,zap=0,zapT=-1e9;
+let sound=0,zap=0,zapT=-1e9,bpm0=0,jit=0,jitT=0;
 function shock(withSound){
-  zap=90;zapT=performance.now();
+  zap=90;zapT=performance.now();bpm0=bpm;
   if(withSound){sound=7;beep(180,.35)}
   R.classList.remove('vdk-zap');void R.offsetWidth;R.classList.add('vdk-zap');shake=1;
   for(const p of P){const dx=p.x-.5,dy=p.y-.55,d=Math.hypot(dx,dy)+.02;p.vx+=dx/d*.012*(.5+Math.random());p.vy+=dy/d*.012*(.5+Math.random())}
@@ -255,7 +255,8 @@ function frame(now){
     const al=p.a*(alive?1:.45)*(.6+.4*Math.sin(p.t*2));cx.fillStyle=alive?`rgba(242,196,110,${al})`:`rgba(180,190,200,${al*.6})`;cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,6.283);cx.fill()}
   // монитор: бегущая линия
   const n=buf.length,step=2,base=H-(innerWidth<700?52:105),amp=innerWidth<700?50:80;
-  const target=alive?Math.min(72,Math.round((now-aliveT)/25)):0;if(bpm!==target){bpm=target;document.getElementById('vdk-bpm').textContent=bpm}
+  if(alive&&now-jitT>900){jitT=now;jit=Math.max(-4,Math.min(4,jit+(Math.random()-.5)*3))}
+  const tz=now-zapT,target=alive?Math.round(tz<350?bpm0+(150-bpm0)*tz/350:72+78*Math.exp(-(tz-350)/2600)+jit*Math.min(1,tz/6000)):0;if(bpm!==target){bpm=target;document.getElementById('vdk-bpm').textContent=bpm}
   const per=alive?Math.max(60,6000/Math.max(bpm,40)*0.9):1e9;
   const adv=Math.max(1,Math.round(dt*.18));
   const boost=1+1.4*Math.exp(-(now-zapT)/2600);
