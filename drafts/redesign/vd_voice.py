@@ -110,8 +110,7 @@ def html():
     ch = ''
     for i, (e, t, d, h, ps) in enumerate(CHAPTERS):
         ch += (f'<article class="vdv-ch" id="vdv-{i + 1}" data-i="{i}"><header class="vdv-chh">'
-               f'<div class="vdv-meta"><span class="vdv-emo" aria-hidden="true">{e}</span><span class="vdv-rec">🎙 голосовое {i + 1} из {len(CHAPTERS)} · {d}</span>'
-               f'<span class="vdv-wave" aria-hidden="true">{WAVE}</span></div><h3>{h}</h3></header>'
+               f'<div class="vdv-meta"><span class="vdv-emo" aria-hidden="true">{e}</span><span class="vdv-rec">часть {i + 1} из {len(CHAPTERS)} · из голосового {d}</span></div><h3>{h}</h3></header>'
                + ''.join(_para(p) for p in ps) + '</article>')
     ms = ''.join(f'<button type="button" class="vdv-m" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}"><b>{a}</b><span>{c}</span></button>'
                  for i, (a, n, c, d, r) in enumerate(MEASURE))
@@ -119,13 +118,13 @@ def html():
     return f'''<section class="vdv" id="vdv">
   <canvas class="vdv-cv" id="vdv-cv" aria-hidden="true"></canvas>
   <div class="vdv-top"><div class="vdk-w vdv-head">
-    <p class="vdv-k">🎙 Голос автора</p>
+    <p class="vdv-k">🎙 → ✍️ Голосовые, переведённые в текст</p>
     <h2>Слово от Николая. <em>Записано на прогулке в лесу.</em></h2>
-    <p class="vdv-lead">Ниже восемь моих голосовых. Я наговорил их, пока гулял, и оставил как есть: поправлены только знаки и абзацы. Читайте, как будто слушаете меня.</p>
+    <p class="vdv-lead">Я наговорил это голосом, пока гулял по лесу, а потом перевёл в текст. Записей здесь нет, только мои слова как есть: поправлены лишь знаки и абзацы. Читайте, как будто слушаете меня.</p>
   </div></div>
   <div class="vdv-rise" aria-hidden="true"><div class="vdv-dawn"><i></i></div></div>
   <div class="vdk-w vdv-grid">
-    <nav class="vdv-toc" aria-label="Голосовые"><p>Восемь голосовых</p><ol>{toc}</ol><div class="vdv-bar"><i id="vdv-bar"></i></div></nav>
+    <nav class="vdv-toc" aria-label="Части текста"><p>Восемь частей</p><ol>{toc}</ol><div class="vdv-bar"><i id="vdv-bar"></i></div></nav>
     <div class="vdv-body">{ch}
       <div class="vdv-welcome"><div class="vdv-sun" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="vdv-wk">Если что-то откликнулось</p>
