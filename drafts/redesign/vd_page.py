@@ -14,9 +14,21 @@ import subprocess
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 URL = 'https://rebornlab.ru/veb-doktor/'
-TITLE = 'Веб-доктор: кризис-менеджмент, рост продаж и развитие компании — Николай, REBORN LAB'
-DESC = ('Личная работа Николая из REBORN LAB: разбираю ваш бизнес и сайт, нахожу, где проект встал, и помогаю вернуть заказы и рост. '
-        'Помесячно, только проекты, за которые готов отвечать. Пришлите проект в Telegram или WhatsApp.')
+TITLE = 'Веб-доктор — кризис-менеджмент и рост продаж для бизнеса | REBORN LAB'
+DESC = ('Веб-доктор REBORN LAB: кризис-менеджмент, увеличение продаж и развитие компании. Разбираю бизнес и сайт, нахожу, '
+        'где проект встал, и работаю с ним помесячно. Пришлите проект в Telegram.')
+OG = 'https://rebornlab.ru/assets/og-veb-doktor.jpg'
+FAQ = [
+    ('Что такое «Веб-доктор»?', 'Это моя личная помесячная работа с вашим проектом: кризис-менеджмент, увеличение продаж и развитие компании. '
+     'Я разбираю бизнес целиком, нахожу, где он встал, и вместе со студией REBORN LAB делаю то, что нужно, чтобы заказы пошли снова.'),
+    ('Чем это отличается от маркетолога или агентства?', 'Агентство обычно продаёт одну услугу: рекламу, SEO или сайт. Я смотрю на всё сразу и отвечаю за результат целиком. '
+     'Если дело не в рекламе, я не стану её продавать. А всё, что касается сайта и техники, делает моя же студия, без лишних звеньев.'),
+    ('Сколько стоит работа?', 'Стоимость называю после того, как посмотрю проект. Она зависит от масштаба бизнеса и объёма работы. Оплата помесячная.'),
+    ('С какими проектами вы работаете?', 'Интернет-магазины, производство, услуги, школы, студии, клиники, сервисы. Главное условие одно: я должен видеть, чем могу помочь, и быть готов отвечать за проект. Если нет, говорю об этом сразу.'),
+    ('Когда будет результат?', 'Первые правки на сайте и в обработке заявок студия делает в первые дни. А вот рост продаж зависит от рынка и от самого проекта, поэтому сроки и цифры заранее не обещаю. После разбора скажу, чего реально ждать.'),
+    ('Нужен ли новый сайт?', 'Не обязательно. Иногда хватает нескольких точных правок. Иногда нужен новый сайт или премиальный лендинг. А иногда проблема вообще не в сайте, и тогда я так и скажу.'),
+    ('Как начать?', 'Напишите в Telegram или WhatsApp: ссылка на сайт и пара слов о том, что происходит. Можно голосовым. Я посмотрю и отвечу сам.'),
+]
 TG = 'https://t.me/Reborn_Lab'
 WA = 'https://wa.me/79680306779'
 
@@ -69,7 +81,6 @@ AREAS = [
 MANIFEST = ('Моё внимание всегда стоило денег. И всегда давало результат тем, кто ко мне обращался. '
             'Никакой магии. Просто так работает: я даю внимание, а вы отбиваете вложенное и получаете новое.')
 
-SHOTS = ['libmonster', 'funlight', 'ommatech', 'electricbrakes', 'helvetart']
 
 
 def _data():
@@ -94,26 +105,14 @@ def _num(v):
 
 
 def page(about_html):
-    D = _data()
-    cm = D['c']
-    mv = lambda slug, i=0: ((cm.get(slug) or {}).get('m') or [['', '']])[i]
-    proofs = [(str(D['n']), 'проект в кейсах. У живых есть ссылки: откройте и проверьте сами'),
-              (mv('ommatech')[0], 'товаров: каталог вернули с нуля и перевели на 1С-Битрикс'),
-              (mv('libmonster')[0], 'материала перенесли со старой платформы без потери адресов'),
-              (mv('funlight')[0], 'весил магазин электротехники на хостинге до и после нашей работы')]
-    pr = ''.join(f'<li class="vdk-rv-up"><b{" data-n=" + chr(34) + _num(v) + chr(34) if _num(v) else ""}>{v}</b><span>{t}</span></li>' for v, t in proofs if v)
-    rv = ''.join(f'<figure class="vdk-rv-up"><blockquote>«{_short(r["text"])}»</blockquote><figcaption><b>{r["who"]}</b>{(", " + r["role"]) if r["role"] else ""}<small>{r["src"]}</small></figcaption></figure>'
-                 for r in D['r'][:3])
-    shots = ''.join(f'<a class="vdk-shot vdk-shot-{i + 1}" href="/cases/" tabindex="-1" aria-hidden="true"><span><i></i><i></i><i></i>{cm[s]["d"]}</span>'
-                    f'<img src="/assets/cases/{cm[s]["img"]}.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>'
-                    for i, s in enumerate(x for x in SHOTS if x in cm))
     gh = ''.join(f'<span style="--gx:{(i * 37 + 9) % 88 + 4}%;--gy:{(i * 53 + 17) % 78 + 8}%;--gd:{(i * 0.7) % 5:.1f}s;--gs:{0.8 + (i % 4) * 0.22:.2f}">{w}</span>' for i, w in enumerate(GHOSTS))
     sy = ''.join(f'<li class="vdk-card" tabindex="0"><div class="vdk-card-in"><div class="vdk-card-f"><i>симптом {i + 1:02d}</i><b>{a}</b><span>{b}</span><em>навести · лечение</em></div>'
                  f'<div class="vdk-card-b"><i>что делаю</i><p>{c}</p></div></div></li>' for i, (a, b, c) in enumerate(SYMPTOMS))
     st = ''.join(f'<li class="vdk-step" data-i="{i}"><i>{i + 1:02d}</i><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(STEPS))
     ar = ''.join(f'<li class="vdk-glow vdk-rv-up">{i}<h3>{a}</h3><p>{b}</p></li>' for i, a, b in AREAS)
     mw = ''.join(f'<span>{w} </span>' for w in MANIFEST.split(' '))
-    btns = (f'<a class="vdk-b vdk-b1 vdk-mag" href="{TG}" data-goal="vd_telegram">{TGI}<span>Прислать проект</span></a>'
+    faq = ''.join(f'<details class="vdk-rv-up"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
+    btns = (f'<a class="vdk-b vdk-b1" href="{TG}" data-goal="vd_telegram">{TGI}<span>Прислать проект</span></a>'
             f'<a class="vdk-b vdk-b2" href="{WA}" data-goal="whatsapp">{WAI}<span>WhatsApp</span></a>')
     body = f'''<div class="vdk" id="vdk">
 <section class="vdk-hero" id="vdk-hero">
@@ -130,7 +129,7 @@ def page(about_html):
       <button type="button" class="vdk-b vdk-shock" id="vdk-shock">{BOLT}<span>Разряд</span></button>
       {btns}
     </div>
-    <div class="vdk-hud" aria-hidden="true"><div><small>пульс</small><b id="vdk-bpm">0</b><small>уд/мин</small></div><div><small>статус</small><b class="vdk-hud-s">нет ритма</b></div><div class="vdk-hud-hint">поводите курсором по экрану: видно, что мешает проекту</div></div>
+    <div class="vdk-hud" aria-hidden="true"><div class="vdk-cd"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="vdk-cd-bg"/><circle cx="50" cy="50" r="44" class="vdk-cd-ar" id="vdk-cd-ar"/></svg><b id="vdk-cd">5</b><small>до разряда</small></div><div><small>пульс</small><b id="vdk-bpm">0</b><small>уд/мин</small></div><div><small>статус</small><b class="vdk-hud-s">нет ритма</b></div><div class="vdk-hud-hint">поводите курсором по экрану: видно, что мешает проекту</div></div>
   </div>
   <a class="vdk-down" href="#vdk-sym" aria-label="Листать ниже"><i></i></a>
 </section>
@@ -164,14 +163,6 @@ def page(about_html):
   </div>
 </div></section>
 
-<section class="vdk-sec vdk-proof-s"><div class="vdk-shots" aria-hidden="true">{shots}</div><div class="vdk-w">
-  <p class="vdk-k vdk-rv-up">Анамнез</p>
-  <h2 class="vdk-rv-up">Результат, который <em>можно открыть и проверить.</em></h2>
-  <ul class="vdk-proof">{pr}</ul>
-  <div class="vdk-rv">{rv}</div>
-  <p class="vdk-more vdk-rv-up"><a href="/cases/">Все кейсы {ARR}</a></p>
-</div></section>
-
 <section class="vdk-sec vdk-fmt-s"><div class="vdk-w vdk-fmt">
   <div class="vdk-rv-up"><p class="vdk-k">Формат</p><h2>Помесячно. <em>Только то, за что готов отвечать.</em></h2></div>
   <div class="vdk-txt vdk-rv-up">
@@ -179,6 +170,11 @@ def page(about_html):
     <p>Да, это стоит денег. Стоимость называю после того, как посмотрю проект: она зависит от масштаба и от того, сколько там работы. Обещать рост «в три раза за месяц» не буду. Буду говорить, что вижу, что делаем и что изменилось.</p>
     <p>Если проект не мой, скажу сразу и без обид. Лучше прямое «нет» на старте, чем полгода вместе впустую.</p>
   </div>
+</div></section>
+
+<section class="vdk-sec vdk-faq"><div class="vdk-w vdk-fmt">
+  <div class="vdk-rv-up"><p class="vdk-k">Вопросы</p><h2>Что обычно <em>спрашивают.</em></h2></div>
+  <div class="vdk-faq-l">{faq}</div>
 </div></section>
 
 <section class="vdk-end" id="vdk-end"><div class="vdk-w vdk-end-in">
@@ -198,12 +194,17 @@ def page(about_html):
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*', lambda m: m.group(1) + DESC, s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title|og:image:alt)" content=")[^"]*', lambda m: m.group(1) + TITLE, s)
     s = s.replace('https://rebornlab.ru/about/"', URL + '"')
+    s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + OG, s)
+    s = s.replace('<meta property="og:image"', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta property="og:image"', 1)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://rebornlab.ru/"},
         {"@type": "ListItem", "position": 2, "name": "Веб-доктор", "item": URL}]},
         {"@context": "https://schema.org", "@type": "Service", "name": "Веб-доктор: кризис-менеджмент, рост продаж и развитие компании",
-         "provider": {"@type": "Organization", "name": "REBORN LAB", "url": "https://rebornlab.ru/"}, "areaServed": "RU", "url": URL}]
+         "serviceType": "Кризис-менеджмент, увеличение продаж, развитие компании", "image": OG,
+         "provider": {"@type": "Organization", "name": "REBORN LAB", "url": "https://rebornlab.ru/"}, "areaServed": "RU", "url": URL},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
     s = s.replace('</head>', '<meta name="theme-color" content="#07080b">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
     return s
 
@@ -229,7 +230,11 @@ function shock(withSound){
   if(!alive){alive=true;aliveT=performance.now();R.classList.add('vdk-alive');const st=R.querySelector('.vdk-st');st.textContent=st.dataset.live;R.querySelector('.vdk-hud-s').textContent='синусовый ритм'}
 }
 document.getElementById('vdk-shock').addEventListener('click',()=>shock(true));
-const auto=setTimeout(()=>{if(!alive)shock(false)},RM?0:6000);
+const cdEl=document.getElementById('vdk-cd'),cdAr=document.getElementById('vdk-cd-ar'),CD=5,t0=performance.now()+900;let cdLast=-1;
+(function cd(now){if(alive)return;const left=CD-(now-t0)/1000;if(left<=0){cdEl.textContent='⚡';shock(false);return}
+ const n=Math.min(CD,Math.ceil(left));if(n!==cdLast){cdLast=n;cdEl.textContent=n;cdEl.classList.remove('tick');void cdEl.offsetWidth;cdEl.classList.add('tick')}
+ cdAr.style.strokeDashoffset=276.5*(1-Math.min(1,Math.max(0,left/CD)));requestAnimationFrame(cd)})(performance.now());
+if(RM)shock(false);
 // фонарик
 let mx=-999,my=-999,tx=.5,ty=.5;
 hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;hero.style.setProperty('--mx',mx+'px');hero.style.setProperty('--my',my+'px')});
@@ -268,20 +273,15 @@ R.querySelectorAll('.vdk-card').forEach(c=>c.addEventListener('click',()=>c.clas
 R.querySelectorAll('.vdk-glow,.vdk-card-in').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-b.left)+'px');c.style.setProperty('--gy',(e.clientY-b.top)+'px');
   if(c.classList.contains('vdk-glow')&&!TOUCH){c.style.transform=`perspective(900px) rotateX(${((e.clientY-b.top)/b.height-.5)*-6}deg) rotateY(${((e.clientX-b.left)/b.width-.5)*8}deg)`}}));
 R.querySelectorAll('.vdk-glow').forEach(c=>c.addEventListener('pointerleave',()=>c.style.transform=''));
-// магнитные кнопки
-if(!TOUCH)R.querySelectorAll('.vdk-mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 // прокрутка: манифест по словам, ЭКГ шагов, 3D-снимки
 const man=document.getElementById('vdk-man'),words=[...man.querySelectorAll('.vdk-man-q span')];
 const proc=document.getElementById('vdk-proc'),pl=document.getElementById('vdk-pl'),steps=[...proc.querySelectorAll('.vdk-step')];
 const PL=pl.getTotalLength();pl.style.strokeDasharray=PL;
-const shots=[...R.querySelectorAll('.vdk-shot')],proofS=R.querySelector('.vdk-proof-s');
-const prog=el=>{const b=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight-b.top)/(b.height)))};
 function onScroll(){
   const pm=Math.min(1,Math.max(0,(innerHeight*.75-man.getBoundingClientRect().top)/(man.offsetHeight*.75)));
   const lit=Math.round(pm*words.length*1.15);words.forEach((w,i)=>w.classList.toggle('on',i<lit));
   const b=proc.getBoundingClientRect(),pp=Math.min(1,Math.max(0,(-b.top+innerHeight*.35)/(proc.offsetHeight-innerHeight*.4)));
   pl.style.strokeDashoffset=PL*(1-pp);steps.forEach((s,i)=>s.classList.toggle('on',pp>=i/4+.02));
-  const ps=prog(proofS);shots.forEach((s,i)=>s.style.transform=`translate3d(0,${(ps-.5)*(i%2?-160:120)}px,0) rotateY(${(i%2?14:-14)}deg) rotateZ(${(i%2?-3:3)}deg)`);
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // счётчики
@@ -306,7 +306,7 @@ body[data-vdk] .nx-hdr small{color:rgba(243,239,230,.6)!important}
 .vdk-k{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--vgold)}
 .vdk-k:not(:has(.vdk-led))::before{content:"";width:34px;height:1.5px;background:var(--vgold)}
 .vdk h2{margin:0 0 44px;font-size:clamp(34px,4.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:20ch}
-.vdk h2 em,.vdk h1 em{font-family:var(--vserif);font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--vgold)}
+.vdk h2 em,.vdk h1 em{font-family:var(--vserif)!important;font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--vgold)!important;-webkit-text-fill-color:currentColor}
 .vdk h3{margin:0}
 /* появление */
 .vdk-rv-up{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
@@ -331,9 +331,9 @@ body[data-vdk] .nx-hdr small{color:rgba(243,239,230,.6)!important}
 .vdk-alive .vdk-led{background:var(--vred);animation:vdkPing 1s infinite}
 @keyframes vdkPing{0%{box-shadow:0 0 0 0 rgba(255,61,87,.65)}80%,100%{box-shadow:0 0 0 12px rgba(255,61,87,0)}}
 .vdk-h1{margin:0;font-size:clamp(54px,8.6vw,148px);line-height:.9;letter-spacing:-.05em;font-weight:600;color:#59606a;transition:color 1.4s .2s,text-shadow 1.4s .2s}
-.vdk-h1 em{display:block;font-size:1.04em;color:#6c6250;transition:color 1.4s .35s,text-shadow 1.4s .35s}
+.vdk .vdk-h1 em{display:block;font-size:1.04em;color:#6c6250!important;transition:color 1.4s .35s,text-shadow 1.4s .35s}
 .vdk-alive .vdk-h1{color:var(--vi);text-shadow:0 0 60px rgba(255,255,255,.12)}
-.vdk-alive .vdk-h1 em{color:var(--vgold);text-shadow:0 0 50px rgba(226,182,94,.35)}
+.vdk.vdk-alive .vdk-h1 em{color:var(--vgold)!important;text-shadow:0 0 50px rgba(226,182,94,.35)}
 .vdk-gl{position:relative;display:inline-block}
 .vdk-gl::before,.vdk-gl::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
 .vdk-gl::before{color:#ff3d57;animation:vdkG1 3.2s steps(1) infinite}.vdk-gl::after{color:#4fd1ff;animation:vdkG2 3.2s steps(1) infinite}
@@ -342,7 +342,8 @@ body[data-vdk] .nx-hdr small{color:rgba(243,239,230,.6)!important}
 .vdk-alive .vdk-gl::before,.vdk-alive .vdk-gl::after{animation-duration:9s}
 .vdk-sub{margin:30px 0 0;max-width:33em;font-size:clamp(17px,1.45vw,21px);line-height:1.6;color:#c9ccd0}
 .vdk-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
-.vdk-b{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 28px;border-radius:16px;font:600 17px "Onest",sans-serif;text-decoration:none!important;cursor:pointer;border:0;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}
+.vdk-b{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 28px;border-radius:16px;font:600 17px "Onest",sans-serif;text-decoration:none!important;cursor:pointer;border:0;transform:none!important;transition:box-shadow .3s,background .3s,filter .3s}
+.vdk-b1:hover{filter:brightness(1.06)}
 .vdk-b svg{width:21px;height:21px;flex:none}
 .vdk-b1{background:linear-gradient(135deg,#f1cf86,#d9a443);color:#14110a!important;box-shadow:0 20px 50px -18px rgba(226,182,94,.7),inset 0 1px 0 rgba(255,255,255,.5)}
 .vdk-b1:hover{box-shadow:0 26px 60px -16px rgba(226,182,94,.9),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -361,22 +362,31 @@ body[data-vdk] .nx-hdr small{color:rgba(243,239,230,.6)!important}
 .vdk-down{position:absolute;left:50%;bottom:22px;z-index:4;width:28px;height:44px;margin-left:-14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 .vdk-down i{position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--vgold);animation:vdkDn 1.8s infinite}
 @keyframes vdkDn{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+/* отсчёт до разряда */
+.vdk-cd{position:relative;width:132px;height:132px;display:grid;place-items:center;align-content:center;transition:opacity .6s,transform .6s}
+.vdk-cd svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.vdk-cd-bg{fill:rgba(255,61,87,.05);stroke:rgba(255,255,255,.1);stroke-width:4}
+.vdk-cd-ar{fill:none;stroke:var(--vred);stroke-width:4;stroke-linecap:round;stroke-dasharray:276.5;filter:drop-shadow(0 0 6px rgba(255,61,87,.9))}
+.vdk-cd b{position:relative;font-size:58px!important;line-height:1;color:#fff!important;text-shadow:0 0 30px rgba(255,61,87,.8)}
+.vdk-cd b.tick{animation:vdkTick .9s cubic-bezier(.2,.7,.2,1)}
+.vdk-cd small{position:relative;margin-top:4px;font-size:11.5px!important;letter-spacing:.12em}
+@keyframes vdkTick{0%{transform:scale(1.6);opacity:0}25%{opacity:1}100%{transform:scale(1)}}
+.vdk-alive .vdk-cd{opacity:0;transform:scale(.6);pointer-events:none;position:absolute}
 /* ── секции ── */
 .vdk-sec{position:relative;padding:140px 0}
 .vdk-sec::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent)}
 /* карточки-симптомы с переворотом */
 .vdk-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px}
-.vdk-card{height:300px;opacity:0;transform:translateY(40px) rotateX(10deg);transition:opacity .9s var(--d),transform .9s cubic-bezier(.2,.7,.2,1) var(--d);outline:none}
-.vdk-card.in{opacity:1;transform:none}
-.vdk-card-in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.2,1)}
+.vdk-card{height:300px;opacity:0;translate:0 40px;transition:opacity .9s var(--d),translate .9s cubic-bezier(.2,.7,.2,1) var(--d);outline:none;cursor:pointer}
+.vdk-card.in{opacity:1;translate:none}
+.vdk-card-in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
 .vdk-card:hover .vdk-card-in,.vdk-card:focus-visible .vdk-card-in,.vdk-card.flip .vdk-card-in{transform:rotateY(180deg)}
-.vdk-card-f,.vdk-card-b{position:absolute;inset:0;display:flex;flex-direction:column;padding:30px;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.vdk-card-f,.vdk-card-b{position:absolute;inset:0;display:flex;flex-direction:column;padding:30px;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:opacity 0s linear .22s}
+.vdk-card-b{opacity:0}.vdk-card:hover .vdk-card-f,.vdk-card:focus-visible .vdk-card-f,.vdk-card.flip .vdk-card-f{opacity:0}.vdk-card:hover .vdk-card-b,.vdk-card:focus-visible .vdk-card-b,.vdk-card.flip .vdk-card-b{opacity:1}
 .vdk-card-f{background:linear-gradient(160deg,#12151b,#0b0d11);box-shadow:inset 0 0 0 1px var(--vl)}
 .vdk-card-f::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--gx,-200px) var(--gy,-200px),rgba(255,61,87,.14),transparent 70%)}
 .vdk-card-f i,.vdk-card-b i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ff7486}
-.vdk-card-f b{margin-top:auto;font-size:28px;line-height:1.1;letter-spacing:-.02em;animation:vdkJit 6s infinite}
-.vdk-card:nth-child(2n) .vdk-card-f b{animation-delay:-2s}.vdk-card:nth-child(3n) .vdk-card-f b{animation-delay:-4s}
-@keyframes vdkJit{0%,92%,100%{transform:none;opacity:1}93%{transform:translateX(3px);opacity:.5}95%{transform:translateX(-2px);opacity:1}}
+.vdk-card-f b{margin-top:auto;font-size:28px;line-height:1.1;letter-spacing:-.02em}
 .vdk-card-f span{margin-top:10px;font-size:16.5px;line-height:1.5;color:var(--vm)}
 .vdk-card-f em{margin-top:18px;font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,230,.45)}
 .vdk-card-b{transform:rotateY(180deg);background:linear-gradient(150deg,#f1cf86,#d39b3a 60%,#b77d22);color:#16110a}
@@ -413,26 +423,23 @@ body[data-vdk] .nx-hdr small{color:rgba(243,239,230,.6)!important}
 .vdk-glow p{margin:12px 0 0;font-size:16px;line-height:1.6;color:#c2c6cb}
 .vdk-txt{max-width:840px}
 .vdk-txt p{margin:0 0 18px;font-size:19px;line-height:1.7;color:#c9ccd0}
-/* анамнез */
-.vdk-proof-s{overflow:hidden}
-.vdk-shots{position:absolute;inset:0;pointer-events:none;perspective:1200px;opacity:.5}
-.vdk-shot{position:absolute;width:min(420px,34vw);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -30px rgba(0,0,0,.9);transition:transform .2s linear;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}
-.vdk-shot span{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:#eceeed;font-size:11px;color:#555}.vdk-shot span i{width:7px;height:7px;border-radius:50%;background:#cfd3d1}
-.vdk-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.vdk-shot-1{right:-60px;top:4%}.vdk-shot-2{left:-80px;top:22%}.vdk-shot-3{right:6%;top:52%;width:min(340px,28vw)}.vdk-shot-4{left:4%;top:70%;width:min(300px,26vw)}.vdk-shot-5{right:-40px;bottom:-4%;width:min(300px,26vw)}
-.vdk-proof-s .vdk-w{z-index:2}
-.vdk-proof{list-style:none;margin:0 0 50px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.vdk-proof li{padding:30px 26px;border-radius:24px;background:rgba(10,12,16,.82);box-shadow:inset 0 0 0 1px var(--vl);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.vdk-proof b{display:block;font-size:clamp(36px,3.8vw,58px);line-height:1;letter-spacing:-.04em;font-weight:600;background:linear-gradient(120deg,#fff,#f1cf86 60%,#d9a443);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.vdk-proof span{display:block;margin-top:14px;font-size:15.5px;line-height:1.5;color:#b9bdc2}
-.vdk-rv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.vdk-rv figure{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:30px;border-radius:24px;background:rgba(10,12,16,.82);box-shadow:inset 0 0 0 1px var(--vl);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.vdk-rv blockquote{margin:0;font-size:17px;line-height:1.6;color:var(--vi)}
-.vdk-rv blockquote::before{content:"“";display:block;font-family:var(--vserif);font-size:60px;line-height:.6;color:var(--vgold)}
-.vdk-rv figcaption{font-size:14.5px;color:var(--vm)}.vdk-rv figcaption b{color:var(--vi)}.vdk-rv small{display:block;margin-top:4px;font-size:13px}
 .vdk-more{margin:36px 0 0}.vdk-more a{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:var(--vgold)!important;text-decoration:none}.vdk-more svg{width:20px;height:20px;transition:transform .25s}.vdk-more a:hover svg{transform:translateX(5px)}
 .vdk-fmt{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
 .vdk-fmt h2{margin-bottom:0}
+.vdk-faq-l details{border-bottom:1px solid var(--vl)}
+.vdk-faq-l summary{position:relative;list-style:none;padding:24px 48px 24px 0;font-size:20px;font-weight:600;letter-spacing:-.01em;cursor:pointer}
+.vdk-faq-l summary::-webkit-details-marker{display:none}
+.vdk-faq-l summary::after{content:"+";position:absolute;right:6px;top:50%;translate:0 -50%;font-size:30px;font-weight:300;color:var(--vgold);transition:rotate .3s}
+.vdk-faq-l details[open] summary::after{rotate:45deg}
+.vdk-faq-l p{margin:0 0 24px;font-size:17px;line-height:1.7;color:#c2c6cb;max-width:44em}
+/* подвал и меню в стиле лендинга */
+body[data-vdk] .nx-ftr{--nx-bg:#07080b;--nx-ink:#f3efe6;--nx-ink-2:#b4b9bf;--nx-mute:#8f959c;--nx-line:rgba(255,255,255,.08);--nx-g:#e2b65e;--nx-g-2:#e2b65e;background:radial-gradient(60% 120% at 50% 0,rgba(255,61,87,.08),transparent 60%),#07080b;color:#f3efe6;border-top-color:rgba(255,61,87,.25)}
+body[data-vdk] .nx-ftr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#ff3d57,transparent);box-shadow:0 0 18px 1px rgba(255,61,87,.6)}
+body[data-vdk] .nx-ftr-mnt{display:none}
+body[data-vdk] .nx-ftr .nx-fcol a,body[data-vdk] .nx-ftr-low,body[data-vdk] .nx-ftr-low a{color:#b4b9bf}
+body[data-vdk] .nx-ftr .nx-fcol a:hover,body[data-vdk] .nx-ftr-ic a:hover{color:#e2b65e}
+body[data-vdk] .nx-ftr summary::after{border-color:#f3efe6}
+body[data-vdk] .nx-hdr a.vdnav{color:#fff;background:rgba(255,61,87,.22);box-shadow:inset 0 0 0 1px rgba(255,61,87,.6)}
 /* финал */
 .vdk-end{position:relative;padding:150px 0 160px;text-align:center;overflow:hidden;background:radial-gradient(50% 60% at 50% 30%,rgba(255,61,87,.16),transparent 70%)}
 .vdk-heart{position:relative;width:120px;height:110px;margin:0 auto 40px}
@@ -446,14 +453,13 @@ body[data-vdk] .nx-hdr small{color:rgba(243,239,230,.6)!important}
 .vdk-note{margin:22px 0 0!important;font-size:15px!important;color:var(--vm)!important}
 @media (prefers-reduced-motion:reduce){.vdk-rv-up,.vdk-card{opacity:1;transform:none;transition:none}.vdk-ghost span,.vdk-gl::before,.vdk-gl::after,.vdk-heart svg,.vdk-heart i,.vdk-shock,.vdk-card-f b{animation:none}
  .vdk-man{height:auto}.vdk-man-st{position:static;height:auto;padding:120px 0}.vdk-man-q span{color:var(--vi)}.vdk-proc{height:auto}.vdk-proc-st{position:static}.vdk-step{opacity:1;transform:none}}
-@media (max-width:1100px){.vdk-hero-in{padding-bottom:200px}.vdk-hud{position:static;flex-direction:row;align-items:flex-end;text-align:left;margin-top:30px}.vdk-hud-hint{text-align:left}.vdk-cards,.vdk-rv{grid-template-columns:1fr 1fr}.vdk-areas,.vdk-proof,.vdk-steps{grid-template-columns:1fr 1fr}.vdk-fmt{grid-template-columns:1fr;gap:30px}
+@media (max-width:1100px){.vdk-hero-in{padding-bottom:200px}.vdk-hud{position:static;flex-direction:row;align-items:flex-end;text-align:left;margin-top:30px}.vdk-hud-hint{text-align:left}.vdk-cards{grid-template-columns:1fr 1fr}.vdk-areas,.vdk-steps{grid-template-columns:1fr 1fr}.vdk-fmt{grid-template-columns:1fr;gap:30px}
  .vdk-proc{height:auto}.vdk-proc-st{position:static;min-height:0;padding:120px 0}.vdk-step{opacity:0;transform:translateY(30px)}.vdk-step.in{opacity:1;transform:none}.vdk-step.in.on{background:linear-gradient(160deg,rgba(255,61,87,.1),rgba(255,255,255,.03))}}
 @media (max-width:700px){.vdk-w{width:calc(100% - 36px)}.vdk-sec{padding:90px 0}
  .vdk-hero{min-height:calc(100svh - 66px)}.vdk-hero-in{padding:24px 0 110px}.vdk-hero .vdk-k{margin-top:26px;font-size:11.5px;letter-spacing:.1em}
  .vdk-h1{font-size:min(calc((100vw - 36px) * .155),74px)}
  .vdk-btns{gap:10px}.vdk-b{min-height:54px;padding:0 20px;font-size:16px}.vdk-b1,.vdk-b2{flex:1;justify-content:center}.vdk-shock{width:100%;justify-content:center}
- .vdk-hud{position:static;flex-direction:row;align-items:flex-end;text-align:left;margin-top:28px;gap:26px}.vdk-hud b{font-size:32px}.vdk-hud-s{font-size:15px!important}.vdk-hud-hint{display:none}.vdk-down{display:none}
- .vdk-cards,.vdk-rv,.vdk-areas,.vdk-steps{grid-template-columns:1fr}.vdk-card{height:250px}.vdk-card-f,.vdk-card-b{padding:24px}.vdk-card-f b{font-size:24px}.vdk-card-b p{font-size:19px}
- .vdk-proof{grid-template-columns:1fr 1fr;gap:10px}.vdk-proof li{padding:20px 16px}.vdk-proof span{font-size:13.5px}
- .vdk-man{height:180vh}.vdk-man-q{font-size:min(11vw,50px)}.vdk-shots{opacity:.28}.vdk-shot{width:60vw}.vdk-txt p{font-size:17px}.vdk-end{padding:110px 0}}
+ .vdk-hud{position:static;flex-direction:row;align-items:flex-end;text-align:left;margin-top:28px;gap:26px}.vdk-hud b{font-size:32px}.vdk-cd{width:96px;height:96px}.vdk-cd b{font-size:40px!important}.vdk-cd small{font-size:9.5px!important;letter-spacing:.08em}.vdk-hud-s{font-size:15px!important}.vdk-hud-hint{display:none}.vdk-down{display:none}
+ .vdk-cards,.vdk-areas,.vdk-steps{grid-template-columns:1fr}.vdk-faq-l summary{font-size:17.5px;padding:20px 40px 20px 0}.vdk-faq-l p{font-size:16px}.vdk-card{height:250px}.vdk-card-f,.vdk-card-b{padding:24px}.vdk-card-f b{font-size:24px}.vdk-card-b p{font-size:19px}
+ .vdk-man{height:180vh}.vdk-man-q{font-size:min(11vw,50px)}.vdk-txt p{font-size:17px}.vdk-end{padding:110px 0}}
 """
