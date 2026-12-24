@@ -1,7 +1,7 @@
 // 28.11.2026: снимки сайтов для раздела /cases/: node drafts/cases/shots.mjs [slug…]
 import {spawn} from 'node:child_process'; import fs from 'node:fs';
 const ALL = {
-  libmonster: 'http://libmonster.beget.tech/', 'libmonster-art': 'http://libmonster.beget.tech/m/articles/view/%D0%9B%D1%83%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D1%80%D0%B0%D1%82%D0%B5%D1%80-%D0%A3%D0%BA%D0%B5%D1%80%D1%82-%D0%BB%D1%8E%D0%BA-%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B0/',   // 23.12: новый сайт на тех-домене до переключения libmonster.ru
+  'vellum-new': 'https://vellum.ru/', libmonster: 'http://libmonster.beget.tech/', 'libmonster-art': 'http://libmonster.beget.tech/m/articles/view/%D0%9B%D1%83%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BA%D1%80%D0%B0%D1%82%D0%B5%D1%80-%D0%A3%D0%BA%D0%B5%D1%80%D1%82-%D0%BB%D1%8E%D0%BA-%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B0/',   // 23.12: новый сайт на тех-домене до переключения libmonster.ru
   electricbrakes: 'https://electricbrakes.ru/', ommatech: 'https://ommatech.ru/', turkprivod: 'https://turkprivod.ru/',
   vakacademy: 'https://vak.academy/', journalvak: 'https://journal-vak.ru/', svoimirzvetov: 'https://svoimirzvetov.ru/',
   pitomnikzvezda: 'https://pitomnikzvezda.ru/', parvona: 'https://parvonamuradova.ru/', komnatyspb: 'https://komnatyspb.ru/',
