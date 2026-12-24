@@ -10,7 +10,6 @@
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="modulepreload" href="js/three.module.min.js">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,20 +66,16 @@
         <p><span class="fast-k">Первый результат</span><span class="fast-v">через <em>2–3 часа,</em> а&nbsp;не&nbsp;через месяц</span><span class="fast-s">Первый экран на ваших текстах и фото</span></p>
       </div>
     </div>
-    <div class="hero-scene" id="scene">
-      <svg class="scene-fallback" aria-hidden="true"><use href="#logo-r"/></svg>
-      <nav class="stack" aria-label="С чем работаем">
-        <a class="tg t1" href="https://rebornlab.ru/services/bitrix/"><i style="--c:#d5232b">Б</i>1С-Битрикс</a>
-        <a class="tg t2" href="https://rebornlab.ru/services/wordpress/"><i style="--c:#21759b">W</i>WordPress</a>
-        <a class="tg t3" href="https://rebornlab.ru/services/cms/"><i style="--c:#102c53">M</i>MODX</a>
-        <a class="tg t4" href="https://rebornlab.ru/services/php-update/"><i style="--c:#777bb3">php</i>PHP 8.4</a>
-        <a class="tg t5" href="https://rebornlab.ru/services/cms/"><i style="--c:#ef8a1d">W</i>Webasyst</a>
-        <a class="tg t6" href="https://rebornlab.ru/services/site-migration/"><i style="--c:#16191b">&gt;_</i>Linux · nginx</a>
-        <a class="tg t7" href="https://rebornlab.ru/services/seo-audit/"><i style="--c:#2f8f3a">SEO</i>SEO-аудит</a>
-        <a class="tg t8" href="https://rebornlab.ru/services/ai/"><i style="--c:linear-gradient(135deg,#6a4cf5,#c04cf5)">AI</i>Внедрение ИИ</a>
-        <a class="tg t9" href="https://rebornlab.ru/services/site-optimization/"><i style="--c:#e09b16">⚡</i>Оптимизация</a>
-        <div class="more-wrap t10">
-          <button class="tg more" id="moreBtn" aria-expanded="false" aria-controls="morePop"><i style="--c:var(--g)">+6</i>Ещё услуги<svg class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <!-- 24.12 Ник: «вернуть сверху баннер с плавающими сайтами» (как на главной 28.11–12.12) вместо 3D-сцены; снимки и цифры — из src/cases.mjs -->
+    <div class="hero-fly" aria-hidden="true"><a class="fl-f fl-1" href="https://rebornlab.ru/cases/libmonster/" tabindex="-1"><span class="fl-bar"><i></i><i></i><i></i><span>libmonster.ru</span></span><img src="/assets/cases/libmonster.jpg" alt="" width="1440" height="900" fetchpriority="high" decoding="async"><span class="fl-tag"><b>70 862</b>материала перенесено</span></a><a class="fl-f fl-2" href="https://rebornlab.ru/cases/funlight/" tabindex="-1"><span class="fl-bar"><i></i><i></i><i></i><span>funlight.ru</span></span><img src="/assets/cases/funlight.jpg" alt="" width="1440" height="900" decoding="async"><span class="fl-tag"><b>86 → 18 ГБ</b>объём на хостинге</span></a><a class="fl-f fl-3" href="https://rebornlab.ru/cases/ommatech/" tabindex="-1"><span class="fl-bar"><i></i><i></i><i></i><span>ommatech.ru</span></span><img src="/assets/cases/ommatech.jpg" alt="" width="1440" height="900" decoding="async"><span class="fl-tag"><b>33 325</b>товаров в каталоге</span></a><a class="fl-ph" href="https://rebornlab.ru/cases/teadaze/" tabindex="-1"><img src="/assets/cases/teadaze-m.jpg" alt="" width="390" height="844" decoding="async"></a></div>
+  </div>
+  <!-- 24.12 Ник: кнопки движков и услуг — компактно, в одном месте (раньше были рассыпаны вокруг 3D) -->
+  <div class="wrap dock-w">
+    <nav class="dock" aria-label="С чем работаем">
+      <span class="dk-k">С чем работаем</span>
+      <div class="dk-s"><a class="dk-c" href="https://rebornlab.ru/services/bitrix/"><i style="--c:#d5232b">Б</i>1С-Битрикс</a><a class="dk-c" href="https://rebornlab.ru/services/wordpress/"><i style="--c:#21759b">W</i>WordPress</a><a class="dk-c" href="https://rebornlab.ru/services/cms/"><i style="--c:#102c53">M</i>MODX</a><a class="dk-c" href="https://rebornlab.ru/services/cms/"><i style="--c:#ef8a1d">W</i>Webasyst</a><a class="dk-c" href="https://rebornlab.ru/services/php-update/"><i style="--c:#777bb3">php</i>PHP 8.4</a><a class="dk-c" href="https://rebornlab.ru/services/site-migration/"><i style="--c:#16191b">&gt;_</i>Linux, nginx</a><a class="dk-c" href="https://rebornlab.ru/services/seo-audit/"><i style="--c:#2f8f3a">SEO</i>SEO-аудит</a><a class="dk-c" href="https://rebornlab.ru/services/ai/"><i style="--c:linear-gradient(135deg,#6a4cf5,#c04cf5)">AI</i>Внедрение ИИ</a><a class="dk-c" href="https://rebornlab.ru/services/site-optimization/"><i style="--c:#e09b16">⚡</i>Оптимизация</a></div>
+      <div class="more-wrap">
+        <button class="dk-more" id="moreBtn" aria-expanded="false" aria-controls="morePop"><i>+6</i>Ещё услуги<svg class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="pop" id="morePop" role="menu" hidden>
             <div class="pop-h"><b>Ещё умеем</b><a href="https://rebornlab.ru/services/">Все услуги →</a></div>
             <div class="pop-g">
@@ -93,8 +88,7 @@
             </div>
           </div>
         </div>
-      </nav>
-    </div>
+    </nav>
   </div>
   <div class="wrap">
     <ul class="svc">
@@ -333,6 +327,5 @@ v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.width=(v.currentTim
 </footer>
 
 <script src="app.js?v=3" defer></script>
-<script type="module" src="js/scene.js?v=3"></script>
 </body>
 </html>
