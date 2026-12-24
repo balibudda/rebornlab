@@ -54,6 +54,10 @@ for d in ('img', 'js', 'fonts'):
 for f in ('style.css', 'app.js'):
     shutil.copy(os.path.join(SITE, f), os.path.join(NX, f))
 home = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
+# 24.12 Ник: «пишется 30, на самом деле 31» — число кейсов считаем из src/cases.mjs
+_ncs = len(re.findall(r"\bslug: '", open(os.path.join(ROOT if 'ROOT' in globals() else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'), 'src', 'cases.mjs'), encoding='utf-8').read()))
+_w = 'кейс' if _ncs % 10 == 1 and _ncs % 100 != 11 else 'кейса' if 2 <= _ncs % 10 <= 4 and not 12 <= _ncs % 100 <= 14 else 'кейсов'
+home = home.replace('Все КЕЙСОВ_N', f'Все {_ncs} {_w}')
 home = re.sub(r'(href|src)="(style\.css|app\.js|js/|img/|fonts/)', lambda m: f'{m.group(1)}="/nx/{m.group(2)}', home)
 home = home.replace('https://rebornlab.ru/', '/')
 home = home.replace('href="#top" class="on">Главная', 'href="/" class="on">Главная')
