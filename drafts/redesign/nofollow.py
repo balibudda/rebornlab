@@ -42,7 +42,7 @@ def apply(s):
 
 # 12.12 Ник: «внешние передают сайту вес, сайт выглядит как спам… оставь текстовую передачу без ссылки».
 # Ссылки на чужие сайты → просто текст (источник называется словами). Остаются: наши контакты, /go/, свои адреса.
-_OURS = re.compile(r'(?:https?:)?//(?:t\.me/(?:Reborn_Lab|rebornlab_bot|reborncontrol_bot)\b|wa\.me/79680306779\b|(?:[a-z0-9-]+\.)?rebornlab\.ru\b)', re.I)
+_OURS = re.compile(r'(?:https?:)?//(?:t\.me/(?:Reborn_Lab|rebornlab_bot|reborncontrol_bot)\b|wa\.me/79680306779\b|(?:[a-z0-9-]+\.)?(?:rebornlab|blajen)\.ru\b)', re.I)
 _AFULL = re.compile(r'<a\b([^>]*)>(.*?)</a>', re.I | re.S)
 log = []
 
