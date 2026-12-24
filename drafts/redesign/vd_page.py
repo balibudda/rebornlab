@@ -225,8 +225,9 @@ for(let i=0;i<NP;i++)P.push({x:Math.random(),y:Math.random(),vx:0,vy:-(.0002+Mat
 // форма удара сердца (P-QRS-T) по фазе 0..1
 function beat(p){if(p<.08)return Math.sin(p/.08*Math.PI)*.08;if(p<.14)return 0;if(p<.16)return -.12;if(p<.19)return 1;if(p<.22)return -.35;if(p<.26)return 0;if(p<.4)return Math.sin((p-.26)/.14*Math.PI)*.18;return 0}
 let audio=null;function beep(f,d){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
-let sound=0;
+let sound=0,zap=0,zapT=-1e9;
 function shock(withSound){
+  zap=90;zapT=performance.now();
   if(withSound){sound=7;beep(180,.35)}
   R.classList.remove('vdk-zap');void R.offsetWidth;R.classList.add('vdk-zap');shake=1;
   for(const p of P){const dx=p.x-.5,dy=p.y-.55,d=Math.hypot(dx,dy)+.02;p.vx+=dx/d*.012*(.5+Math.random());p.vy+=dy/d*.012*(.5+Math.random())}
@@ -257,10 +258,11 @@ function frame(now){
   const target=alive?Math.min(72,Math.round((now-aliveT)/25)):0;if(bpm!==target){bpm=target;document.getElementById('vdk-bpm').textContent=bpm}
   const per=alive?Math.max(60,6000/Math.max(bpm,40)*0.9):1e9;
   const adv=Math.max(1,Math.round(dt*.18));
-  for(let k=0;k<adv;k++){ph+=1;head=(head+1)%n;let v=(Math.random()-.5)*.02;if(alive){const p=(ph%per)/per;v+=beat(p);if(p<1/per&&sound>0){sound--;beep(880,.09)}}buf[head]=v}
+  const boost=1+1.4*Math.exp(-(now-zapT)/2600);
+  for(let k=0;k<adv;k++){ph+=1;head=(head+1)%n;let v=(Math.random()-.5)*.02;if(zap>0){const z=90-zap;zap--;let d=z<3?z*1.3:3.4*Math.exp(-(z-3)/11)*Math.cos((z-3)*.55);if(d<0)d*=.4;v+=d}else if(alive){const p=(ph%per)/per;v+=beat(p)*boost;if(p<1/per&&sound>0){sound--;beep(880,.09)}}buf[head]=v}
   cx.lineJoin='round';cx.lineCap='round';
-  const col=alive?'255,61,87':'150,160,170';
-  for(const pass of [[10,.10],[4,.25],[2,1]]){cx.strokeStyle=`rgba(${col},${pass[1]})`;cx.lineWidth=pass[0];cx.beginPath();
+  const hot=now-zapT<700,col=hot?'255,235,240':alive?'255,61,87':'150,160,170';
+  for(const pass of hot?[[22,.12],[9,.3],[3,1]]:[[10,.10],[4,.25],[2,1]]){cx.strokeStyle=`rgba(${col},${pass[1]})`;cx.lineWidth=pass[0];cx.beginPath();
     for(let i=0;i<n;i++){const j=(head+1+i)%n;const x=i*step;const y=base-buf[j]*amp;const gap=i>n-14;if(gap)break;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}
   const hx=(n-14)*step,hy=base-buf[(head+n-13)%n]*amp;const g=cx.createRadialGradient(hx,hy,0,hx,hy,26);g.addColorStop(0,`rgba(${col},.9)`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(hx,hy,26,0,6.283);cx.fill();
   if(shake>0){shake=Math.max(0,shake-dt/500);hero.style.transform=`translate(${(Math.random()-.5)*14*shake}px,${(Math.random()-.5)*10*shake}px)`;if(!shake)hero.style.transform=''}
