@@ -31,6 +31,8 @@ I = {
     'search': ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
     'box': ic('<path d="M3 7 12 3l9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>'),
     'link': ic('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),
+    'shield': ic('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/>'),
+    'wrench': ic('<path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.5-1.5a4 4 0 0 0-5-5z"/><path d="M3 21l6-6"/>'),
     'broom': ic('<path d="M14 3 9 12M5 13h9l2 8H3z"/><path d="M8 17v4M11 17v4"/>'),
 }
 
@@ -196,6 +198,58 @@ PAGES['services/bitrix'] = {
 }
 
 
+PAGES['services/wordpress'] = {
+    'accent': '#b49cff', 'rgb': '180,156,255',
+    'crumb': 'WordPress',
+    'status': ('Своя тема, ничего лишнего', 'Убираем лишнее…'),
+    'h1': 'WordPress, <em>который не тормозит и не падает.</em>',
+    'sub': 'Делаем сайты на WordPress со своей темой, чиним упавшие и приводим в порядок те, что достались по наследству. Плагинов ставим ровно столько, сколько нужно. <b>Починка от 3 000 ₽.</b>',
+    'cta': 'Обсудить WordPress',
+    'hero': 'plugins',
+    'plugins': {'label': 'Что обычно убираем со старого WordPress', 'removed': 12, 'from_mb': 3.7, 'to_mb': 1.4, 'from_s': '0,5–4 с', 'to_s': '0,06 с', 'who': 'главная Dissersovet',
+                'items': ['Конструктор страниц', 'Второй слайдер', 'AMP', 'Плагин кэша №2', 'Галерея', 'Соцкнопки', 'Анимации', 'Счётчик просмотров', 'Иконки', 'Ещё одна форма', 'Шрифты извне', 'Импорт, который не нужен']},
+    'nums': [('0,06 с', 'страница из кэша вместо 0,5–4 с', 'Dissersovet'), ('3,7 → 1,4 МБ', 'вес главной страницы', 'Dissersovet'),
+             ('12', 'плагинов убрали, функции в одном своём', 'Dissersovet'), ('1,6 ГБ → 424 МБ', 'фото без лишних нарезок', 'Питомник Звезда'),
+             ('0,6 с', 'страница отеля из кэша вместо 1,3 с', 'Комнаты')],
+    'pains_h': 'С WordPress обычно <em>случается одно из трёх.</em>',
+    'pains': [('«На сайте возникла критическая ошибка»', 'Белый экран, ошибка 500 или нет соединения с базой. Чаще всего после обновления плагина, темы или PHP.'),
+              ('Сайт тормозит', 'Страницы по несколько секунд, админка подвисает, хостинг пишет о нагрузке.'),
+              ('Полсотни плагинов', 'Каждый грузит свои скрипты на каждую страницу, а половина давно не нужна.'),
+              ('Старый WordPress на новом PHP', 'Хостинг отключает старую версию PHP, а тема и плагины на новой падают.'),
+              ('Папка загрузок раздулась', 'Каждое фото в десяти размерах, дубли, картинки, которые тема давно не использует.'),
+              ('Нужен новый сайт', 'Сайт компании, каталог, магазин или курс с оплатой, чтобы владелец сам менял тексты и цены.')],
+    'do_h': 'Что делаем на WordPress. <em>Своя тема вместо комбайна.</em>',
+    'do': [('code', 'Своя тема', 'Только нужные стили и скрипты. Вместо сотни настроек понятные поля: цена, площадь, фото. У «Комнат» номера редактируются как карточки.'),
+           ('wrench', 'Починка ошибок', 'Критическая ошибка, 500, белый экран, база, вход в админку. Находим причину по журналу, а не наугад.'),
+           ('server', 'Старый сайт на новом PHP', 'Правим тему и модули под PHP 8. Свои исправления выносим в MU-плагин, чтобы обновления их не стёрли.'),
+           ('clock', 'Скорость и кэш', 'Свой кэш страниц, лёгкая главная, WebP и отложенная загрузка картинок. У Dissersovet 0,06 с из кэша.'),
+           ('img', 'Фото и файлы', 'Оставляем только размеры, которые использует тема. У питомника было 1,6 ГБ, стало 424 МБ, битых картинок 0.'),
+           ('shield', 'Безопасность', 'Файловые менеджеры и плагины «выполнить PHP» запрещены, редактор файлов выключен, письма с подписью домена.')],
+    'cases_h': 'Три сайта на WordPress. <em>Три разные задачи.</em>',
+    'cases': [('dissersovet', 'dissersovet', 'Dissersovet', 'Новый дизайн и SEO без переписывания текстов', [('0,06 с', 'из кэша'), ('3,7 → 1,4 МБ', 'главная')]),
+              ('komnatyspb', 'komnatyspb', 'Комнаты', 'Мини-отель с бронированием TravelLine', [('0,6 с', 'из кэша'), ('20', 'ответов в FAQ')]),
+              ('pitomnikzvezda', 'pitomnikzvezda', 'Питомник Звезда', 'Каталог, который владелица ведёт сама', [('1,6 ГБ → 424 МБ', 'фото'), ('0', 'битых картинок')])],
+    'steps_h': 'Всё важное делаем на копии. <em>Рабочий сайт не трогаем до проверки.</em>',
+    'steps': [('Изучаем сайт', 'Версии, тема, плагины, сервер, журнал ошибок.'), ('Составляем план', 'Изменения, сроки и стоимость.'),
+              ('Работаем на копии', 'Страницы, формы, админка, интеграции.'), ('Переносим на рабочий', 'И проверяем на основном домене.'),
+              ('Поддерживаем', 'Обновления, защита, копии, новые функции.')],
+    'plans_h': 'WordPress от 3 000 ₽. <em>Без лишних плагинов в счёте.</em>',
+    'plans': [('Починка', 'от 3 000 ₽', 'разово', 'Критическая ошибка, 500, белый экран', False,
+               ['Причина по журналу ошибок', 'Сайт снова работает', 'Проверка темы и плагинов', 'Совет, как не повторилось']),
+              ('Порядок и скорость', 'от 10 000 ₽', 'разово', 'Сайт работает, но тяжёлый', True,
+               ['Лишние плагины и файлы', 'Кэш, WebP, лёгкая главная', 'Переход на PHP 8', 'Защита и письма с домена']),
+              ('Сайт со своей темой', 'от 30 000 ₽', 'разово', 'Компания, каталог, курс с оплатой', False,
+               ['Своя тема без конструкторов', 'Понятная админка под ваши данные', 'Перенос старых адресов', 'Оплата, бронирование, формы']),
+              ('Обслуживание', 'от 3 000 ₽', 'в месяц', 'Обновления без сюрпризов', False,
+               ['Обновления на копии, потом на сайте', 'Резервные копии', 'Проверка на вредоносный код', 'Мелкие правки'])],
+    'plans_note': 'Точную сумму называем после того, как посмотрим сайт. Если хватит пары исправлений, не будем продавать переделку.',
+    'about': 'WordPress',
+    'end_h': 'Расскажите, что с вашим WordPress. <em>Посмотрим и предложим план.</em>',
+    'end_p': 'Если сайт уже не открывается, начнём с восстановления. Если дело в версии PHP, с обновления.',
+    'also': [('/services/php-update/', 'обновление PHP'), ('/services/site-security/', 'лечение и защита'), ('/services/support/', 'поддержка'), ('/zashchita-ot-ddos/', 'защита от DDoS')],
+}
+
+
 def _hero_race(P):
     r = P['race']
     win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
@@ -233,6 +287,18 @@ def _hero_audit(P):
             f'<div class="dl-race-x" id="dl-x">✓ Проверка пройдена</div></div>')
 
 
+def _hero_plugins(P):
+    r = P['plugins']
+    li = ''.join(f'<li style="--i:{i}"><i></i>{t}<b>Удалить</b></li>' for i, t in enumerate(r['items']))
+    return (f'<div class="dl-race dl-pg2" id="dl-pg2" data-n="{r["removed"]}" data-a="{r["from_mb"]}" data-b="{r["to_mb"]}" aria-hidden="true">'
+            f'<div class="dl-race-top"><span><i></i>{r["label"]}</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-pg2-g"><ul class="dl-pg2-l">{li}</ul><div class="dl-pg2-m">'
+            f'<div><small>убрано плагинов</small><b id="dl-pg2-n">0</b></div>'
+            f'<div><small>{r["who"]}</small><b id="dl-pg2-mb">{str(r["from_mb"]).replace(".", ",")} МБ</b><span class="dl-pg2-bar"><i id="dl-pg2-bar"></i></span></div>'
+            f'<div><small>ответ из кэша</small><b id="dl-pg2-s" data-a="{r["from_s"]}" data-b="{r["to_s"]}">{r["from_s"]}</b></div></div></div>'
+            f'<div class="dl-race-x" id="dl-x">✓ {P["status"][0]}</div></div>')
+
+
 def build(html, key):
     P = PAGES[key]
     a, b = html.find('<main>'), html.find('</main>')
@@ -265,7 +331,7 @@ def build(html, key):
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -345,6 +411,15 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const pg=document.getElementById('dl-pg2');if(pg){
+ const li=[...pg.querySelectorAll('.dl-pg2-l li')],N=+pg.dataset.n,A=+pg.dataset.a,Bv=+pg.dataset.b,n=document.getElementById('dl-pg2-n'),mb=document.getElementById('dl-pg2-mb'),bar=document.getElementById('dl-pg2-bar'),sp=document.getElementById('dl-pg2-s'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;
+ let tm=[],shown=false;const show=k=>{const v=A-(A-Bv)*k;mb.textContent=v.toFixed(1).replace('.',',')+' МБ';bar.style.width=(v/A*100)+'%'};
+ function go(){tm.forEach(clearTimeout);tm=[];li.forEach(e=>e.classList.remove('del','gone'));x.classList.remove('on');pg.classList.remove('ok');n.textContent='0';show(0);sp.textContent=sp.dataset.a;st.textContent='Убираем лишнее…';
+  li.forEach((e,i)=>{tm.push(setTimeout(()=>{e.classList.add('del');n.textContent=i+1;show((i+1)/li.length)},700+i*330));tm.push(setTimeout(()=>e.classList.add('gone'),700+i*330+320))});
+  tm.push(setTimeout(()=>{pg.classList.add('ok');sp.textContent=sp.dataset.b;x.classList.add('on');st.textContent=st0},700+li.length*330+500))}
+ document.getElementById('dl-again').addEventListener('click',go);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;go()}}).observe(pg);
+}
 const au=document.getElementById('dl-au');if(au){
  const F=+au.dataset.from,li=[...au.querySelectorAll('.dl-au-l li')],n=document.getElementById('dl-au-n'),arc=document.getElementById('dl-au-arc'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;
  const L=2*Math.PI*52;arc.style.strokeDasharray=L;let tm=[],shown=false;
@@ -549,6 +624,25 @@ CSS = r"""
 .dl-au-l li.fix i{background:var(--a);box-shadow:0 0 10px rgba(var(--ar),.8)}.dl-au-l li.fix i::after{content:"✓";color:#04131a}
 .dl-au-l li.fix .dl-au-bad{opacity:0}.dl-au-l li.fix .dl-au-ok{opacity:1}
 @media (max-width:700px){.dl-au-g{grid-template-columns:1fr;gap:14px}.dl-au-ring{width:120px;height:120px;margin:0 auto}.dl-au-ring b{font-size:34px}.dl-au-l span{font-size:14px}}
+/* сцена «лишние плагины» */
+.dl-pg2-g{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+.dl-pg2-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;height:300px;overflow:hidden;align-content:flex-start}
+.dl-pg2-l li{display:flex;align-items:center;gap:10px;flex:none;height:30px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font-size:14px;color:#d4d7da;overflow:hidden;transition:opacity .3s,transform .3s,height .3s,margin .3s,padding .3s,background .2s}
+.dl-pg2-l li i{width:8px;height:8px;border-radius:50%;background:#ff7a8c;flex:none}
+.dl-pg2-l li b{margin-left:auto;font-size:13px;font-weight:600;color:#ff7a8c;opacity:.75}
+.dl-pg2-l li.del{background:rgba(255,72,96,.14);transform:translateX(30px);opacity:0}
+.dl-pg2-l li.gone{height:0;margin-top:-5px}
+.dl-pg2-l::after{content:"Своя тема: только нужное";display:none}
+.dl-pg2.ok .dl-pg2-l{background:radial-gradient(70% 60% at 50% 40%,rgba(var(--ar),.12),transparent 70%);border-radius:14px}
+.dl-pg2.ok .dl-pg2-l::after{display:grid;place-items:center;height:100%;font-family:var(--vserif);font-style:italic;font-size:26px;color:var(--a);text-align:center}
+.dl-pg2-m{display:flex;flex-direction:column;gap:10px}
+.dl-pg2-m>div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04)}
+.dl-pg2-m small{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8a939b;text-transform:uppercase;letter-spacing:.05em}
+.dl-pg2-m b{display:block;margin-top:4px;font-size:28px;font-weight:700;color:#f3efe6;font-variant-numeric:tabular-nums}
+.dl-pg2.ok .dl-pg2-m b{color:var(--a)}
+.dl-pg2-bar{display:block;height:6px;margin-top:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.dl-pg2-bar i{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,var(--a),#ff7a8c);transition:width .3s}
+@media (max-width:700px){.dl-pg2-g{grid-template-columns:1fr}.dl-pg2-l{height:200px}.dl-pg2-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dl-pg2-m>div{padding:10px}.dl-pg2-m b{font-size:17px}.dl-pg2-m small{font-size:13px;letter-spacing:0;text-transform:none}.dl-pg2-bar{display:none}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
