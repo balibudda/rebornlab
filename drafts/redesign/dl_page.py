@@ -115,7 +115,7 @@ PAGES['services/site-restore'] = {
            ('link', 'Прежние адреса', 'Сверяем старый список адресов. Где адрес не сохранить, ставим переадресацию 301, чтобы не терять поиск.')],
     'cases': [('ommatech', 'ommatech', 'ОММАТЕХ', 'Каталог на 33 325 товаров', [('33 325', 'товаров'), ('98 %', 'адресов как раньше')]),
               ('svoimirzvetov', 'svoimirzvetov', 'Свой мир цветов', 'Магазин комнатных растений', [('638', 'товаров из архива'), ('43', 'раздела')]),
-              ('vellum', 'vellum-new', 'Vellum', 'Галерея, не открывалась месяц', [('23 → 5,3 ГБ', 'объём'), ('990', 'адресов с 301')])],
+              ('kriston', 'kriston', 'Кристон', 'Консалтинг на MODX, базы не было', [('2 часа', 'до рабочего сайта'), ('MODX 3', 'без старой базы')])],
     'engines': [('#21759b', 'W', 'WordPress'), ('#d5232b', 'Б', '1С-Битрикс'), ('#102c53', 'M', 'MODX'), ('#2a9d47', 'OC', 'OpenCart'),
                 ('#ef8a1d', 'S', 'Shop-Script'), ('#6b7280', '&lt;/&gt;', 'Самописные'), ('#e2233a', 'T', 'Tilda')],
     'steps_h': 'Сначала смотрим, что уцелело. <em>Потом обещаем.</em>',
@@ -136,6 +136,63 @@ PAGES['services/site-restore'] = {
     'end_h': 'Пришлите адрес пропавшего сайта. <em>Посмотрим, что уцелело.</em>',
     'end_p': 'Проверим веб-архив и другие источники и честно скажем, что можно вернуть. Чем раньше начнём, тем меньше страниц потеряет поиск.',
     'also': [('/vosstanovlenie-sajta/', 'сроки восстановления'), ('/beget/vosstanovit/', 'проверить архив самому'), ('/services/backup/', 'резервные копии'), ('/zashchita-ot-ddos/', 'защита от DDoS')],
+}
+
+
+PAGES['services/bitrix'] = {
+    'accent': '#4cc9ff', 'rgb': '76,201,255',
+    'crumb': '1С-Битрикс',
+    'status': ('Проверка пройдена', 'Проверяем сайт…'),
+    'h1': '1С-Битрикс, <em>который не страшно открыть в админке.</em>',
+    'sub': 'Делаем сайты и каталоги на Битриксе со своим шаблоном, переносим без потери адресов, чиним почту, агенты, кэш и заявки. Если Битрикс достался от прошлого подрядчика и в нём боязно что-то трогать, начнём с разбора. <b>Сайт от 50 000 ₽.</b>',
+    'cta': 'Обсудить Битрикс',
+    'hero': 'audit',
+    'audit': {'label': 'Проверка сайта на 1С-Битрикс', 'from': 38, 'items': [
+        ('Агенты запускаются на хитах посетителей', 'Агенты переведены на cron'),
+        ('Письма с форм не доходят', 'Письма с домена, SPF и DKIM'),
+        ('Заявка «отправлена», а в базе пусто', 'Ошибки ловим, заявка в журнале'),
+        ('Кэш компонентов выключен', 'Кэш включён, каталог быстрее'),
+        ('Правило nginx закрыло .default', 'Админка снова выглядит как надо'),
+        ('Старый PHP и обновления не ставились', 'PHP 8 и свежее ядро')]},
+    'nums': [('33 325', 'товаров на чистом Битриксе', 'ОММАТЕХ'), ('36 579', 'адресов в карте сайта', 'ОММАТЕХ'),
+             ('311 из 315', 'старых адресов работают без изменений', 'Electricbrakes'), ('0', 'дублей title и description на 269 страницах', 'Electricbrakes'),
+             ('250', 'товаров с подбором по моменту', 'Electricbrakes')],
+    'pains_h': 'С этим приходят <em>чаще всего.</em>',
+    'pains': [('Сайт тормозит', 'Каталог открывается медленно, фильтры думают, админка отвечает с задержкой.'),
+              ('Заявки и письма через раз', 'Форма пишет «отправлено», а письмо теряется или заявки нет в базе.'),
+              ('Нужно переехать', 'Старый хостинг не устраивает, а адреса и поисковый трафик терять нельзя.'),
+              ('Наследство прошлого подрядчика', 'Доступы есть, сайт работает, но доработки разбросаны по файлам купленного шаблона.'),
+              ('Страшно обновлять', 'Обновления не ставились годами: вдруг после них всё сломается.'),
+              ('Нужны новые возможности', 'Фильтры, подбор оборудования, корзина-заявка, обмен с 1С.')],
+    'do_h': 'Что делаем на Битриксе. <em>Без купленных шаблонов-монстров.</em>',
+    'do': [('code', 'Свой шаблон', 'Шаблон в /local/ на стандартных компонентах. Обновления ядра его не ломают.'),
+           ('box', 'Каталоги и подбор', 'Характеристики, фильтры, поиск, подбор продукции, корзина-заявка. У Electricbrakes подбор тормоза по моменту.'),
+           ('link', 'Перенос без потери адресов', 'Карта старых адресов, 301 через штатные механизмы, проверка конечных ответов без цепочек.'),
+           ('server', 'Сервер, кэш, агенты', 'PHP, MySQL, nginx, кэш компонентов, агенты на cron. Правила безопасности под структуру проекта.'),
+           ('admin', 'Понятная админка', 'Разделы для сотрудников: каталог, новости, бренды. Опасные разделы закрыты, журнал действий.'),
+           ('chart', 'Почта, формы, 1С', 'Письма от домена с SPF и DKIM, заявки не теряются. Обмен с 1С после проверки конфигурации.')],
+    'cases_h': 'Два проекта, <em>которые показывают работу лучше слов.</em>',
+    'cases': [('electricbrakes', 'electricbrakes', 'Electricbrakes', 'B2B-поставщик электромагнитных тормозов', [('311 из 315', 'адресов на месте'), ('250', 'товаров с подбором')]),
+              ('ommatech', 'ommatech', 'ОММАТЕХ', 'Промышленный каталог, перенос на чистый Битрикс', [('228', 'разделов'), ('2 876', 'страниц брендов')])],
+    'steps_h': 'Сначала разбор. <em>Потом правки на копии.</em>',
+    'steps': [('Знакомимся', 'Ядро, PHP, модули, база, шаблоны, доработки.'), ('Составляем план', 'Работы, сроки и стоимость, письменно.'),
+              ('Делаем на копии', 'Проверяем и только потом переносим на рабочий сайт.'), ('Проверяем', 'Формы, каталог, поиск, админку, почту.'),
+              ('Остаёмся на связи', 'Обновления, копии, мониторинг.')],
+    'plans_h': 'Битрикс без страха. <em>Цены «от», точная после разбора.</em>',
+    'plans': [('Технический разбор', 'от 5 000 ₽', 'разово', 'Что с сайтом на самом деле', False,
+               ['Ядро, модули, PHP и сервер', 'База, кэш, агенты, почта', 'Что работает, что сломано', 'План работ с оценкой']),
+              ('Починка и перенос', 'от 15 000 ₽', 'разово', 'Почта, агенты, кэш, переезд', False,
+               ['Письма и заявки без потерь', 'Агенты на cron, кэш компонентов', 'Перенос с картой адресов и 301', 'Проверка на копии до запуска']),
+              ('Сайт на Битриксе', 'от 50 000 ₽', 'разово', 'Свой шаблон, каталог, админка', True,
+               ['Свой шаблон в /local/', 'Каталог, фильтры, поиск, заявка', 'Перенос старых адресов', 'Каждая следующая 1 000 страниц +15 000 ₽']),
+              ('Поддержка Битрикса', 'от 5 000 ₽', 'в месяц', 'Чтобы обновления не пугали', False,
+               ['Обновления ядра и модулей на копии', 'Резервные копии и мониторинг', 'Мелкие доработки', 'Отчёт раз в месяц'])],
+    'hot': 'Под ключ',
+    'plans_note': 'Лицензия 1С-Битрикс оплачивается отдельно, её продаёт вендор и его партнёры. Поможем выбрать редакцию и перенести ключ на новую установку. Обмен с 1С оцениваем после проверки конфигурации.',
+    'about': '1С-Битрикс',
+    'end_h': 'Расскажите, что с вашим Битриксом. <em>Посмотрим и скажем честно.</em>',
+    'end_p': 'Разберёмся, как устроен сайт, и предложим конкретный план: что исправить сейчас, а что можно спокойно оставить на потом.',
+    'also': [('/services/site-migration/', 'перенос сайта'), ('/services/site-optimization/', 'оптимизация сайта'), ('/services/support/', 'поддержка'), ('/zashchita-ot-ddos/', 'защита от DDoS')],
 }
 
 
@@ -166,6 +223,16 @@ def _hero_rebuild(P):
             f'<div class="dl-race-x" id="dl-x">✓ Сайт снова работает</div></div>')
 
 
+def _hero_audit(P):
+    r = P['audit']
+    rows = ''.join(f'<li style="--i:{i}"><i></i><span class="dl-au-bad">{b}</span><span class="dl-au-ok">{o}</span></li>' for i, (b, o) in enumerate(r['items']))
+    return (f'<div class="dl-race dl-au" id="dl-au" data-from="{r["from"]}" aria-hidden="true">'
+            f'<div class="dl-race-top"><span><i></i>{r["label"]}</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-au-g"><div class="dl-au-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="dl-au-arc"/></svg>'
+            f'<p><b id="dl-au-n">{r["from"]}</b><small>из 100</small></p></div><ul class="dl-au-l">{rows}</ul></div>'
+            f'<div class="dl-race-x" id="dl-x">✓ Проверка пройдена</div></div>')
+
+
 def build(html, key):
     P = PAGES[key]
     a, b = html.find('<main>'), html.find('</main>')
@@ -192,13 +259,13 @@ def build(html, key):
                     f'<div class="dl-case-t"><small>{sub}</small><h3>{n}</h3><div class="dl-case-m">'
                     + ''.join(f'<p><b>{v}</b><span>{l}</span></p>' for v, l in m) + '</div><span class="dl-case-go">Смотреть кейс →</span></div></a>'
                     for s, im, n, sub, m in P['cases'])
-    eng = ''.join(f'<li style="--c:{c}"><i>{l}</i>{n}</li>' for c, l, n in P['engines'])
+    eng = ''.join(f'<li style="--c:{c}"><i>{l}</i>{n}</li>' for c, l, n in P.get('engines', []))
     steps = ''.join(f'<li class="vdk-rv-up"><i>{i + 1}</i><b>{t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(P['steps']))
-    plans = ''.join(f'<li class="dl-pl{" dl-pl-hot" if hot else ""} vdk-rv-up">{"<em>Чаще всего берут</em>" if hot else ""}<h3>{n}</h3><p class="dl-pl-s">{sub}</p>'
+    plans = ''.join(f'<li class="dl-pl{" dl-pl-hot" if hot else ""} vdk-rv-up">{("<em>" + P.get("hot", "Чаще всего берут") + "</em>") if hot else ""}<h3>{n}</h3><p class="dl-pl-s">{sub}</p>'
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -231,9 +298,9 @@ def build(html, key):
 
 <section class="vdk-sec" id="cases"><div class="vdk-w">
   <p class="vdk-k vdk-rv-up">Реальные проекты</p>
-  <h2 class="vdk-rv-up">Цифры из наших кейсов. <em>Не обещания.</em></h2>
-  <div class="dl-cases">{cases}</div>
-  <ul class="dl-eng vdk-rv-up">{eng}</ul>
+  <h2 class="vdk-rv-up">{P.get("cases_h", "Цифры из наших кейсов. <em>Не обещания.</em>")}</h2>
+  <div class="dl-cases" style="--n:{len(P["cases"])}">{cases}</div>
+  {f'<ul class="dl-eng vdk-rv-up">{eng}</ul>' if eng else ''}
 </div></section>
 
 <section class="vdk-sec"><div class="vdk-w">
@@ -278,6 +345,16 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const au=document.getElementById('dl-au');if(au){
+ const F=+au.dataset.from,li=[...au.querySelectorAll('.dl-au-l li')],n=document.getElementById('dl-au-n'),arc=document.getElementById('dl-au-arc'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;
+ const L=2*Math.PI*52;arc.style.strokeDasharray=L;let tm=[],shown=false;
+ const set=v=>{n.textContent=Math.round(v);arc.style.strokeDashoffset=L*(1-v/100);au.style.setProperty('--h',v>=100?1:0)};
+ function go(){tm.forEach(clearTimeout);tm=[];li.forEach(e=>e.classList.remove('fix'));x.classList.remove('on');au.classList.remove('ok');set(F);st.textContent='Проверяем сайт…';
+  li.forEach((e,i)=>tm.push(setTimeout(()=>{e.classList.add('fix');const v=F+(100-F)*(i+1)/li.length;const a=+n.textContent,t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/500);set(a+(v-a)*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},900+i*650)));
+  tm.push(setTimeout(()=>{au.classList.add('ok');x.classList.add('on');st.textContent=st0},900+li.length*650+400))}
+ document.getElementById('dl-again').addEventListener('click',go);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;go()}}).observe(au);
+}
 const rb=document.getElementById('dl-rb');if(rb){
  const N=+rb.dataset.n,OK=+rb.dataset.ok,elN=document.getElementById('dl-rb-n'),elO=document.getElementById('dl-rb-ok'),elS=document.getElementById('dl-rb-s'),code=document.getElementById('dl-rb-code'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;
  const ps=[...rb.querySelectorAll('.dl-rb-p')];let tm=[],shown=false;const fm=n=>Math.round(n).toLocaleString('ru-RU');
@@ -368,7 +445,7 @@ CSS = r"""
 .dl-do svg{width:34px;height:34px;color:var(--a);margin-bottom:14px}
 .dl-do h3{margin:0 0 8px;font-size:21px;color:#f3efe6}.dl-do p{margin:0}
 /* кейсы */
-.dl-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dl-cases{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:18px}.dl-cases[style*="--n:2"] .dl-case-i{height:300px}
 .dl-case{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#f3efe6!important;text-decoration:none!important;transition:transform .3s,box-shadow .3s}
 .dl-case:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(var(--ar),.5),0 24px 60px -20px rgba(var(--ar),.3)}
 .dl-case-i{height:210px;overflow:hidden;position:relative}.dl-case-i img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
@@ -452,6 +529,26 @@ CSS = r"""
 .dl-rb.ok .dl-rb-st div:last-child b{color:var(--a)}
 @media (max-width:700px){.dl-rb-pg{height:210px;grid-template-rows:12px 8px 52px 36px 36px 8px 8px 12px;gap:6px}.dl-rb-st b{font-size:17px}.dl-rb-st div{padding:10px}.dl-rb-err b{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.dl-rb-p{transition:none}}
+/* сцена «проверка сайта» */
+.dl-au-g{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center}
+.dl-au-ring{position:relative;width:170px;height:170px}
+.dl-au-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dl-au-ring circle{fill:none;stroke-width:10}.dl-au-ring .bg{stroke:rgba(255,255,255,.08)}
+.dl-au-ring .fg{stroke:#ff7a8c;stroke-linecap:round;transition:stroke .4s;filter:drop-shadow(0 0 8px rgba(255,122,140,.5))}
+.dl-au.ok .dl-au-ring .fg{stroke:var(--a);filter:drop-shadow(0 0 10px rgba(var(--ar),.7))}
+.dl-au-ring p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dl-au-ring b{font-size:46px;font-weight:800;color:#f3efe6;line-height:1;font-variant-numeric:tabular-nums}.dl-au.ok .dl-au-ring b{color:var(--a)}
+.dl-au-ring small{font-size:14px;color:#8a939b;margin-top:4px}
+.dl-au-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl-au-l li{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border-radius:12px;background:rgba(255,72,96,.07);box-shadow:inset 0 0 0 1px rgba(255,72,96,.25);transition:background .4s,box-shadow .4s}
+.dl-au-l li i{flex:none;width:18px;height:18px;border-radius:50%;background:#ff4860;box-shadow:0 0 10px rgba(255,72,96,.7);position:relative;transition:background .3s}
+.dl-au-l li i::after{content:"!";position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff}
+.dl-au-l span{font-size:15px;line-height:1.3;transition:opacity .3s}
+.dl-au-bad{color:#f1c3ca}.dl-au-ok{position:absolute;left:44px;right:14px;opacity:0;color:#e8f6ff}
+.dl-au-l li.fix{background:rgba(var(--ar),.08);box-shadow:inset 0 0 0 1px rgba(var(--ar),.35)}
+.dl-au-l li.fix i{background:var(--a);box-shadow:0 0 10px rgba(var(--ar),.8)}.dl-au-l li.fix i::after{content:"✓";color:#04131a}
+.dl-au-l li.fix .dl-au-bad{opacity:0}.dl-au-l li.fix .dl-au-ok{opacity:1}
+@media (max-width:700px){.dl-au-g{grid-template-columns:1fr;gap:14px}.dl-au-ring{width:120px;height:120px;margin:0 auto}.dl-au-ring b{font-size:34px}.dl-au-l span{font-size:14px}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
