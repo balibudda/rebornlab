@@ -1,0 +1,360 @@
+# -*- coding: utf-8 -*-
+"""Тёмные лендинги услуг (25.12.2026, Ник: «каждой услуге крутой лендинг в стиле Веб-доктора и защиты от DDoS, с тарифами „от“;
+тёмный фон нравится больше белого; начать с одной и присылать»). Префикс dl-.
+Страница услуги собирается build.mjs из content/services/<slug>.md как обычно; здесь её <main> заменяется лендингом,
+а основной текст md (SEO) и «Частые вопросы» берутся со старой страницы и идут ниже в тёмном оформлении.
+title/description/schema остаются из md. Новая услуга: запись в PAGES (accent, hero, nums, pains, do, cases, engines, steps, plans).
+Цены «от» на этих страницах — по слову Ника 25.12."""
+import re
+
+import vd_page
+
+TG = 'https://t.me/Reborn_Lab'
+WA = 'https://wa.me/79680306779'
+ic = vd_page.ic
+TGI, WAI = vd_page.TGI, vd_page.WAI
+
+I = {
+    'clock': ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    'cpu': ic('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
+    'disk': ic('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),
+    'admin': ic('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>'),
+    'chart': ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    'plug': ic('<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>'),
+    'bolt': ic('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
+    'query': ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/>'),
+    'img': ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+    'code': ic('<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'),
+    'server': ic('<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>'),
+    'broom': ic('<path d="M14 3 9 12M5 13h9l2 8H3z"/><path d="M8 17v4M11 17v4"/>'),
+}
+
+PAGES = {}
+
+PAGES['services/site-optimization'] = {
+    'accent': '#ffc24a', 'rgb': '255,194,74',
+    'crumb': 'Оптимизация сайта',
+    'status': ('Сайт открывается за 0,09 с', 'Замеряем…'),
+    'h1': 'Оптимизация сайта: <em>быстрее, легче, без переезда.</em>',
+    'sub': 'Находим, что тормозит сайт и забивает хостинг, и чиним на том движке, где он уже работает. Дизайн и адреса страниц не трогаем. <b>От 3 000 ₽</b> за разбор, результат показываем в цифрах «до» и «после».',
+    'cta': 'Ускорить сайт',
+    'hero': 'race',
+    'race': {'label': 'Раздел каталога магазина Funlight, без кэша', 'before': 12.0, 'after': 2.7, 'x': 'в 4,4 раза быстрее'},
+    'nums': [('12 → 2,7 с', 'раздел магазина без кэша', 'Funlight'), ('86 → 18 ГБ', 'объём сайта на хостинге', 'Funlight'),
+             ('1,2 → 0,09 с', 'ответ сервера', 'Vellum'), ('8–55 → 0,05 с', 'страницы выставок', 'Influence Gallery'),
+             ('до 14 раз', 'меньше нагрузка на хостинг', 'Funlight')],
+    'pains_h': 'Сайт тормозит <em>и вот почему это видно.</em>',
+    'pains': [('Страницы грузятся по 5–10 секунд', 'Посетитель смотрит на белый экран и уходит к конкуренту, так и не увидев товар.'),
+              ('Хостинг пишет о нагрузке', 'Письма о превышении лимита процессора, угрозы ограничить сайт, предложение тарифа дороже.'),
+              ('Место на хостинге кончается', 'Десятки гигабайт: копии, дубли картинок, старые бэкапы в открытых папках.'),
+              ('Админка еле шевелится', 'Товар сохраняется минуту, список заказов открывается с третьей попытки.'),
+              ('Плагинов полсотни', 'Половина не нужна, никто не помнит, зачем их ставили, а каждый добавляет запросы.'),
+              ('Старый PHP', 'Версия 7.4 или ниже: медленнее и без исправлений безопасности. Новые плагины не ставятся.')],
+    'do_h': 'Что ускоряем. <em>По-настоящему, а не галочкой в PageSpeed.</em>',
+    'do': [('clock', 'Кэш страниц и базы', 'Посетитель получает готовую страницу за доли секунды, а сервер не собирает её заново на каждый заход.'),
+           ('query', 'Тяжёлые запросы', 'Ищем запрос, который роняет раздел. У Funlight сортировка перебирала 17 тыс. товаров: было 9,9 с, стало 0,08 с.'),
+           ('img', 'Фото и видео', 'Пережимаем тяжёлые оригиналы и убираем лишние нарезки. У Funlight минус 4,9 ГБ без видимой разницы.'),
+           ('plug', 'Плагины и код', 'Убираем лишнее и дубли, правим тему. Было 54 плагина, осталось 23, и ничего не сломалось.'),
+           ('server', 'PHP и сервер', 'Переводим на PHP 8.x, настраиваем кэш объектов и расписание задач, проверяем каждую страницу.'),
+           ('broom', 'Место и мусор', 'Старые копии, бэкапы в открытых папках, логи и кэш, который никто не чистил. С копией и карантином.')],
+    'cases': [('funlight', 'funlight', 'Funlight', 'Магазин на 16 000 товаров', [('86 → 18 ГБ', 'объём'), ('12 → 2,7 с', 'раздел без кэша')]),
+              ('vellum', 'vellum-new', 'Vellum', 'Галерея, 1 215 работ', [('23 → 5,3 ГБ', 'объём'), ('1,2 → 0,09 с', 'ответ сервера')]),
+              ('helvetart-influencegallery', 'influencegallery', 'Influence Gallery', 'Онлайн-выставки художников', [('8–55 с', 'было'), ('0,05 с', 'стало')])],
+    'engines': [('#21759b', 'W', 'WordPress и WooCommerce'), ('#d5232b', 'Б', '1С-Битрикс'), ('#102c53', 'M', 'MODX и OpenCart'),
+                ('#ef8a1d', 'S', 'Shop-Script и PHP'), ('#e2233a', 'iS', 'Tilda и InSales')],
+    'steps': [('Делаем копию', 'Резервная копия сайта и базы до любых правок.'), ('Замеряем и ищем причины', 'Скорость, файлы, плагины, база, нагрузка.'),
+              ('Согласуем список', 'Что делаем и сколько стоит, письменно.'), ('Ускоряем и проверяем', 'Каждую страницу, корзину, формы, админку.'),
+              ('Отчёт в цифрах', 'Было, стало и что поменяли.')],
+    'plans_h': 'Ускорение от 3 000 ₽. <em>Цена после замера, без сюрпризов.</em>',
+    'plans': [('Разбор скорости', 'от 3 000 ₽', 'разово', 'Поймём, что тормозит', False,
+               ['Замер ключевых страниц и админки', 'Что занимает место на хостинге', 'Причины: запросы, плагины, фото, PHP', 'План работ с оценкой']),
+              ('Ускорение', 'от 10 000 ₽', 'разово', 'Сайт компании или небольшой магазин', True,
+               ['Кэш страниц и базы', 'Сжатие фото, лишние плагины', 'Переход на свежий PHP', 'Чистка места на хостинге', 'Отчёт «до» и «после»']),
+              ('Глубокая оптимизация', 'от 25 000 ₽', 'разово', 'Большие магазины, каталоги, Битрикс', False,
+               ['Всё из «Ускорения»', 'Тяжёлые запросы к базе', 'Нагрузка на хостинг и лимиты тарифа', 'Проверка всех разделов и выгрузок', 'Защита от ботов, которые грузят сайт']),
+              ('Скорость под присмотром', 'от 3 000 ₽', 'в месяц', 'Чтобы сайт не обрастал снова', False,
+               ['Замеры скорости и доступности', 'Обновления плагинов и PHP по графику', 'Чистка кэша и мусора', 'Отчёт раз в месяц'])],
+    'plans_note': 'Точную сумму называем после разбора: она зависит от движка, размера каталога и того, что найдём. Если сайту хватит пары правок, так и скажем.',
+    'about': 'оптимизации сайта',
+    'end_h': 'Пришлите адрес сайта. <em>Замерим и скажем, что тормозит.</em>',
+    'end_p': 'Покажем, где теряются секунды и гигабайты, и что из этого исправить в первую очередь.',
+    'also': [('/zashchita-ot-ddos/', 'защита от DDoS и ботов'), ('/services/php-update/', 'обновление PHP'), ('/services/support/', 'поддержка сайта')],
+}
+
+
+def _hero_race(P):
+    r = P['race']
+    win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
+                        '<div class="dl-win-p"><span></span></div><div class="dl-pg">'
+                        '<div class="dl-sk dl-sk-h" data-at="8"></div><div class="dl-sk dl-sk-hero" data-at="25"></div>'
+                        '<div class="dl-sk-row"><div class="dl-sk" data-at="45"></div><div class="dl-sk" data-at="60"></div><div class="dl-sk" data-at="75"></div></div>'
+                        '<div class="dl-sk dl-sk-l" data-at="90"></div><div class="dl-sk dl-sk-l s" data-at="97"></div>'
+                        '<div class="dl-spin"></div></div></div>')
+    return (f'<div class="dl-race" id="dl-race" data-b="{r["before"]}" data-a="{r["after"]}" aria-hidden="true">'
+            f'<div class="dl-race-top"><span><i></i>{r["label"]}</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-race-g"><div><p class="dl-race-l">До</p>{win("b", "funlight.ru/rexant")}</div>'
+            f'<div><p class="dl-race-l dl-race-l-a">После</p>{win("a", "funlight.ru/rexant")}</div></div>'
+            f'<div class="dl-race-x" id="dl-x">⚡ {r["x"]}</div></div>')
+
+
+def build(html, key):
+    P = PAGES[key]
+    a, b = html.find('<main>'), html.find('</main>')
+    main = html[a + 6:b]
+    pa, pv = main.find('<div class="wrap"><div class="prose">'), main.find('<h2 id="voprosy">')
+    prose = main[pa:pv] if pa >= 0 and pv > pa else ''
+    prose = re.sub(r'<figure class="svc-fig">.*?</figure>', '', prose, flags=re.S)
+    prose = re.sub(r'<section class="px-sec".*?</section>', '', prose, flags=re.S)
+    prose = re.sub(r'<div class="wrap"><div class="prose">\s*$', '', prose)
+    if prose and not prose.rstrip().endswith('</div></div>'):
+        prose += '</div></div>'
+    import prose_fx
+    prose = prose_fx.fx(prose)
+    fq = re.search(r'<div class="svc-faq">(.*?)</div></div></div></article>', main, re.S)
+    faq = (fq.group(1) if fq else '').replace('<details open>', '<details>', 1)
+    faq = faq.replace('<details>', '<details class="vdk-rv-up">')
+
+    btns = (f'<a class="vdk-b dl-b1" href="{TG}" data-goal="svc_telegram">{TGI}<span>{P["cta"]}</span></a>'
+            f'<a class="vdk-b vdk-b2" href="{WA}" data-goal="whatsapp">{WAI}<span>WhatsApp</span></a>')
+    nums = ''.join(f'<li class="vdk-rv-up"><b>{n}</b><span>{l}</span><small>{w}</small></li>' for n, l, w in P['nums'])
+    pains = ''.join(f'<li class="dl-pain vdk-rv-up"><i>{i + 1:02d}</i><b>{t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(P['pains']))
+    do = ''.join(f'<li class="dl-do vdk-rv-up">{I[k]}<h3>{t}</h3><p>{d}</p></li>' for k, t, d in P['do'])
+    cases = ''.join(f'<a class="dl-case vdk-rv-up" href="/cases/{s}/"><div class="dl-case-i"><img src="/assets/cases/{im}.jpg" alt="{n}" loading="lazy"></div>'
+                    f'<div class="dl-case-t"><small>{sub}</small><h3>{n}</h3><div class="dl-case-m">'
+                    + ''.join(f'<p><b>{v}</b><span>{l}</span></p>' for v, l in m) + '</div><span class="dl-case-go">Смотреть кейс →</span></div></a>'
+                    for s, im, n, sub, m in P['cases'])
+    eng = ''.join(f'<li style="--c:{c}"><i>{l}</i>{n}</li>' for c, l, n in P['engines'])
+    steps = ''.join(f'<li class="vdk-rv-up"><i>{i + 1}</i><b>{t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(P['steps']))
+    plans = ''.join(f'<li class="dl-pl{" dl-pl-hot" if hot else ""} vdk-rv-up">{"<em>Чаще всего берут</em>" if hot else ""}<h3>{n}</h3><p class="dl-pl-s">{sub}</p>'
+                    f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
+                    f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
+    also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
+    hero_art = _hero_race(P) if P['hero'] == 'race' else ''
+
+    body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
+<section class="dl-hero">
+  <div class="dl-hero-bg" aria-hidden="true"></div>
+  <div class="vdk-w dl-hero-in">
+    <div>
+      <nav class="vdk-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/services/">Услуги</a><span>/</span><span>{P["crumb"]}</span></nav>
+      <p class="vdk-k"><i class="dl-led"></i><span id="dl-st">{P["status"][0]}</span></p>
+      <h1 class="vdk-h1 dl-h1">{P["h1"]}</h1>
+      <p class="vdk-sub">{P["sub"]}</p>
+      <div class="vdk-btns">{btns}</div>
+    </div>
+    {hero_art}
+  </div>
+</section>
+
+<section class="dl-nums"><div class="vdk-w"><ul>{nums}</ul></div></section>
+
+<section class="vdk-sec"><div class="vdk-w">
+  <p class="vdk-k vdk-rv-up">Узнаёте?</p>
+  <h2 class="vdk-rv-up">{P["pains_h"]}</h2>
+  <ul class="dl-pains">{pains}</ul>
+</div></section>
+
+<section class="vdk-sec"><div class="vdk-w">
+  <p class="vdk-k vdk-rv-up">Что делаем</p>
+  <h2 class="vdk-rv-up">{P["do_h"]}</h2>
+  <ul class="dl-dos">{do}</ul>
+</div></section>
+
+<section class="vdk-sec" id="cases"><div class="vdk-w">
+  <p class="vdk-k vdk-rv-up">Реальные проекты</p>
+  <h2 class="vdk-rv-up">Цифры из наших кейсов. <em>Не обещания.</em></h2>
+  <div class="dl-cases">{cases}</div>
+  <ul class="dl-eng vdk-rv-up">{eng}</ul>
+</div></section>
+
+<section class="vdk-sec"><div class="vdk-w">
+  <p class="vdk-k vdk-rv-up">Как работаем</p>
+  <h2 class="vdk-rv-up">Сначала копия. <em>Потом всё остальное.</em></h2>
+  <ol class="dl-steps">{steps}</ol>
+</div></section>
+
+<section class="vdk-sec" id="tarify"><div class="vdk-w">
+  <p class="vdk-k vdk-rv-up">Тарифы</p>
+  <h2 class="vdk-rv-up">{P["plans_h"]}</h2>
+  <ul class="dl-pls">{plans}</ul>
+  <p class="dl-pls-n vdk-rv-up">{P["plans_note"]}</p>
+</div></section>
+
+<section class="vdk-sec dl-txt"><div class="vdk-w">
+  <p class="vdk-k vdk-rv-up">Подробно</p>
+  {prose}
+</div></section>
+
+<section class="vdk-sec vdk-faq"><div class="vdk-w vdk-fmt">
+  <div class="vdk-rv-up"><p class="vdk-k">Вопросы</p><h2 id="voprosy">Что спрашивают <em>про {P["about"]}.</em></h2></div>
+  <div class="vdk-faq-l">{faq}</div>
+</div></section>
+
+<section class="vdk-end dl-end"><div class="vdk-w vdk-end-in">
+  <h2>{P["end_h"]}</h2>
+  <p>{P["end_p"]}</p>
+  <div class="vdk-btns">{btns}</div>
+  <p class="vdk-note">Также: {also}</p>
+</div></section>
+</div>
+<script>{JS}</script>'''
+    s = html[:a + 6] + '\n' + body + '\n' + html[b:]
+    s = s.replace('<body', f'<body data-dl="1" style="--a:{P["accent"]};--ar:{P["rgb"]}"', 1)
+    s = s.replace('</head>', '<meta name="theme-color" content="#07080b">\n</head>', 1)
+    return s
+
+
+JS = r"""
+(()=>{
+const R=document.getElementById('dl');if(!R)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const race=document.getElementById('dl-race');if(!race)return;
+const B=+race.dataset.b,A=+race.dataset.a,again=document.getElementById('dl-again'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st');
+const W={b:race.querySelector('.dl-win-b'),a:race.querySelector('.dl-win-a')};const T={b:W.b.querySelector('.dl-t'),a:W.a.querySelector('.dl-t')};
+const st0=st.textContent;let t0=0,run=false,shown=false;
+const f=v=>v.toFixed(1).replace('.',',')+' с';
+function reset(){for(const k of['b','a']){W[k].classList.remove('done');W[k].style.setProperty('--p','0%');W[k].querySelectorAll('[data-at]').forEach(e=>e.classList.remove('on'));T[k].textContent='0,0 с'}x.classList.remove('on')}
+function go(){reset();t0=performance.now();run=true;st.textContent='Замеряем…';requestAnimationFrame(fr)}
+function step(k,dur,t){const p=Math.min(1,t/dur);const e=k==='b'?p*(.6+.4*p):1-Math.pow(1-p,1.6);W[k].style.setProperty('--p',(e*100).toFixed(1)+'%');
+ W[k].querySelectorAll('[data-at]').forEach(el=>{if(e*100>=+el.dataset.at)el.classList.add('on')});T[k].textContent=f(Math.min(t,dur));if(p>=1&&!W[k].classList.contains('done')){W[k].classList.add('done');T[k].textContent=f(dur)}return p>=1}
+function fr(now){if(!run)return;const t=(now-t0)/1000;const da=step('a',A,t),db=step('b',B,t);if(da&&!x.classList.contains('on')){x.classList.add('on');st.textContent=st0}
+ if(db){run=false;return}requestAnimationFrame(fr)}
+again.addEventListener('click',go);
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;setTimeout(go,600)}}).observe(race);
+})();
+"""
+
+CSS = r"""
+/* ── тёмные лендинги услуг (dl-) ── */
+.dl{--vgold:var(--a);--vbg:#07080b}
+.dl h1 em,.dl h2 em{color:var(--a)!important}
+.dl .vdk-sub b{color:#fff;font-weight:600;background:linear-gradient(transparent 60%,rgba(var(--ar),.35) 60%)}
+.dl .dl-b1{background:linear-gradient(135deg,#fff3,transparent),var(--a)!important;color:#140f02!important;box-shadow:0 10px 36px rgba(var(--ar),.35)!important}
+.dl-hero{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:center;overflow:hidden;background:#07080b}
+.dl-hero-bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 75% 45%,rgba(var(--ar),.13),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(var(--ar),.06),transparent 70%)}
+.dl-hero-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask:radial-gradient(70% 70% at 65% 45%,#000,transparent);mask:radial-gradient(70% 70% at 65% 45%,#000,transparent)}
+.dl-hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:40px 0 70px}
+.dl-h1{color:#f3efe6!important;font-size:clamp(44px,5.6vw,92px)!important}
+.dl-h1 em{display:block;font-size:.74em}
+.dl-led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);margin-right:10px;animation:dlLed 1.6s ease-in-out infinite}
+@keyframes dlLed{50%{opacity:.35}}
+/* гонка «до/после» */
+.dl-race{position:relative;padding:16px 18px 20px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 80px rgba(0,0,0,.5)}
+.dl-race-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#9aa3ab}
+.dl-race-top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin-right:8px;animation:dlLed 1s infinite}
+.dl-race-top button{border:0;border-radius:999px;padding:8px 14px;font:600 13px/1 "Onest",sans-serif;color:#fff;background:rgba(var(--ar),.16);box-shadow:inset 0 0 0 1px rgba(var(--ar),.5);cursor:pointer;white-space:nowrap}
+.dl-race-top button:hover{background:rgba(var(--ar),.3)}
+.dl-race-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dl-race-l{margin:0 0 8px;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ff7a8c}
+.dl-race-l-a{color:var(--a)}
+.dl-win{--p:0%;border-radius:12px;overflow:hidden;background:#0d1014;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dl-win-b{display:flex;align-items:center;gap:5px;padding:8px 10px;background:rgba(255,255,255,.04);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#7d868e}
+.dl-win-b i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15)}
+.dl-win-b span{flex:1;min-width:0;margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-t{font-size:15px;color:#f3efe6;font-variant-numeric:tabular-nums}
+.dl-win-a .dl-t{color:var(--a)}.dl-win-b.done .dl-t{color:#ff7a8c}
+.dl-win-p{height:3px;background:rgba(255,255,255,.05)}.dl-win-p span{display:block;height:100%;width:var(--p);background:#ff4860;box-shadow:0 0 10px #ff4860}
+.dl-win-a .dl-win-p span{background:var(--a);box-shadow:0 0 10px var(--a)}
+.dl-pg{position:relative;padding:12px;height:230px;display:flex;flex-direction:column;gap:9px}
+.dl-sk{border-radius:7px;background:rgba(255,255,255,.08);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.dl-sk.on{opacity:1;transform:none}
+.dl-sk-h{height:14px;width:60%}.dl-sk-hero{height:70px;background:linear-gradient(120deg,rgba(var(--ar),.25),rgba(255,255,255,.06))}
+.dl-win-b~* .dl-sk-hero{background:linear-gradient(120deg,rgba(255,72,96,.18),rgba(255,255,255,.06))}
+.dl-sk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dl-sk-row .dl-sk{height:56px}
+.dl-sk-l{height:9px}.dl-sk-l.s{width:55%}
+.dl-spin{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:#ff7a8c;animation:dlSpin .8s linear infinite}
+.dl-win-a .dl-spin{border-top-color:var(--a)}
+.dl-win.done .dl-spin{opacity:0;animation:none}
+@keyframes dlSpin{to{transform:rotate(360deg)}}
+.dl-race-x{position:absolute;right:22px;bottom:-18px;padding:10px 18px;border-radius:999px;background:var(--a);color:#140f02;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(var(--ar),.5);opacity:0;transform:scale(.7) translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1)}
+.dl-race-x.on{opacity:1;transform:none}
+/* цифры */
+.dl-nums{padding:40px 0 20px;background:#07080b}
+.dl-nums ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.07)}
+.dl-nums li{padding:26px 22px;background:#0b0d11}
+.dl-nums b{display:block;font-size:clamp(24px,2.3vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--a);white-space:nowrap}
+.dl-nums span{display:block;margin-top:6px;font-size:15.5px;line-height:1.4;color:#d4d7da}
+.dl-nums small{display:block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#7d868e}
+/* боли, что делаем */
+.dl-pains,.dl-dos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dl-pain{padding:26px 24px;border-radius:20px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background .3s,box-shadow .3s}
+.dl-pain:hover{background:rgba(255,72,96,.06);box-shadow:inset 0 0 0 1px rgba(255,72,96,.4)}
+.dl-pain i{display:block;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.12em;color:#ff7a8c;margin-bottom:12px}
+.dl-pain b{display:block;font-size:21px;line-height:1.25;margin-bottom:8px;color:#f3efe6}
+.dl-pain span,.dl-do p{font-size:16.5px;line-height:1.55;color:#aeb4ba}
+.dl-do{padding:28px 24px;border-radius:20px;background:radial-gradient(120% 120% at 0 0,rgba(var(--ar),.09),transparent 60%),rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dl-do svg{width:34px;height:34px;color:var(--a);margin-bottom:14px}
+.dl-do h3{margin:0 0 8px;font-size:21px;color:#f3efe6}.dl-do p{margin:0}
+/* кейсы */
+.dl-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dl-case{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#f3efe6!important;text-decoration:none!important;transition:transform .3s,box-shadow .3s}
+.dl-case:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(var(--ar),.5),0 24px 60px -20px rgba(var(--ar),.3)}
+.dl-case-i{height:210px;overflow:hidden;position:relative}.dl-case-i img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.dl-case-i::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(0deg,#0d0f13,transparent)}
+.dl-case:hover .dl-case-i img{transform:scale(1.04)}
+.dl-case-t{padding:6px 22px 22px;display:flex;flex-direction:column;flex:1}
+.dl-case-t small{font-size:14px;color:#9aa3ab}.dl-case-t h3{margin:4px 0 14px;font-size:24px}
+.dl-case-m{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.dl-case-m p{margin:0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04)}
+.dl-case-m b{display:block;font-size:20px;color:var(--a);white-space:nowrap}.dl-case-m span{font-size:13.5px;color:#9aa3ab}
+.dl-case-go{margin-top:auto;font-weight:600;color:var(--a)}
+.dl-eng{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.dl-eng li{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:15.5px;color:#d4d7da}
+.dl-eng i{display:grid;place-items:center;min-width:28px;height:28px;padding:0 5px;border-radius:8px;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:13px}
+/* шаги */
+.dl-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.dl-steps li{position:relative;padding:24px 20px;border-radius:20px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.dl-steps i{display:block;font-family:var(--vserif);font-style:italic;font-size:48px;line-height:1;color:var(--a);margin-bottom:10px}
+.dl-steps b{display:block;font-size:19px;color:#f3efe6;margin-bottom:6px}.dl-steps span{font-size:15.5px;line-height:1.5;color:#aeb4ba}
+/* тарифы */
+.dl-pls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.dl-pl{position:relative;display:flex;flex-direction:column;padding:28px 22px 24px;border-radius:22px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.dl-pl-hot{background:linear-gradient(180deg,rgba(var(--ar),.13),rgba(var(--ar),.03));box-shadow:inset 0 0 0 1.5px rgba(var(--ar),.7),0 20px 60px rgba(var(--ar),.15)}
+.dl-pl>em{position:absolute;top:-12px;left:22px;padding:5px 12px;border-radius:999px;font-style:normal;font-size:13px;font-weight:600;color:#140f02;background:var(--a)}
+.dl-pl h3{margin:0;font-size:24px;color:#f3efe6}.dl-pl-s{margin:6px 0 16px;font-size:15px;color:#9aa3ab}
+.dl-pl-p{margin:0 0 18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dl-pl-p b{font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em}.dl-pl-p small{font-size:15px;color:#9aa3ab}
+.dl-pl ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.dl-pl ul li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.45;color:#c6cbd0}
+.dl-pl ul li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2px solid var(--a);border-bottom:2px solid var(--a);transform:rotate(-45deg)}
+.dl-pl-b{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:600;text-decoration:none!important;color:#f3efe6!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:background .2s}
+.dl-pl-b:hover{background:rgba(255,255,255,.08)}
+.dl-pl-hot .dl-pl-b{background:var(--a);color:#140f02!important;box-shadow:none}
+.dl-pls-n{margin:26px 0 0;max-width:820px;font-size:16.5px;line-height:1.6;color:#aeb4ba}
+/* текст услуги из md — тёмное оформление */
+.dl-txt .wrap{width:auto;max-width:none;padding:0;margin:0}
+.dl-txt .prose{max-width:900px;color:#c9ccd0;font-size:18px;line-height:1.7}
+.dl-txt .prose h2{margin:56px 0 20px;font-size:clamp(28px,3vw,42px);line-height:1.15;color:#f3efe6}.dl-txt .prose h2:first-child{margin-top:0}
+.dl-txt .prose h3{color:#f3efe6}.dl-txt .prose p,.dl-txt .prose li{color:#c9ccd0}
+.dl-txt .prose strong{color:#fff;background:linear-gradient(transparent 60%,rgba(var(--ar),.28) 60%)}
+.dl-txt .prose a{color:var(--a)}
+.dl-txt .prose table{width:100%;border-collapse:collapse;font-size:16px}.dl-txt .prose th,.dl-txt .prose td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;color:#c9ccd0}.dl-txt .prose th{color:#f3efe6}
+.dl-txt .prose pre,.dl-txt .prose code{background:rgba(255,255,255,.06);color:#e8e8e8}
+.dl-txt .pr-cards li,.dl-txt .pr-steps li,.dl-txt .pr-q,.dl-txt .pr-h3{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.08);box-shadow:none;color:#aeb4ba}
+.dl-txt .pr-cards li strong,.dl-txt .pr-steps li strong,.dl-txt .pr-q strong,.dl-txt .pr-h3 h3{color:#f3efe6;background:none}
+.dl-txt .pr-h3 h3{border-left-color:var(--a)}.dl-txt .pr-steps li::before{background:var(--a);color:#140f02}
+.dl-txt .pr-note{background:rgba(var(--ar),.07);border-left-color:var(--a);color:#d4d7da}
+.dl-txt .pr-sub{color:var(--a)}.dl-txt .pr-more a{border-color:var(--a);color:var(--a)!important}.dl-txt .pr-more a:hover{background:var(--a);color:#140f02!important}
+.dl .vdk-note a{color:var(--a)}
+.dl-txt .prose{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.dl-txt .svc-toc{display:block;margin:0 0 40px;padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.035)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dl-txt .svc-toc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--a);margin-bottom:12px}
+.dl-txt .svc-toc ol{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.dl-txt .svc-toc li{margin:0;padding:0}.dl-txt .svc-toc li::before{display:none}
+.dl-txt .svc-toc a{display:inline-flex;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#d4d7da!important;font-size:15px;text-decoration:none}
+.dl-txt .svc-toc a:hover{box-shadow:inset 0 0 0 1px var(--a);color:var(--a)!important}
+.dl-txt .tbl{background:none!important;border:0!important;box-shadow:none!important;overflow-x:auto;max-width:100%;border-radius:16px}
+.dl-txt .tbl table,.dl-txt .prose table{background:rgba(255,255,255,.03)!important}
+.dl-txt .prose tr,.dl-txt .prose thead,.dl-txt .prose tbody{background:none!important}
+.dl-txt .prose th{background:rgba(255,255,255,.05)!important}
+@media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
+ .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.dl-led,.dl-race-top i,.dl-spin{animation:none}}
+"""
+# тёмные шапка и подвал — как у «Веб-доктора», акцент страницы через --a/--ar на body
+_dark = re.findall(r'body\[data-vdk\][^{]*\{[^}]*\}', vd_page.CSS)
+CSS += '\n'.join(r.replace('body[data-vdk]', 'body[data-dl]').replace('#e2b65e', 'var(--a)').replace('#ff3d57', 'var(--a)').replace('255,61,87', 'var(--ar)')
+                 for r in _dark if 'vdnav' not in r) + '\n'
+CSS += 'body[data-dl] .nx-hdr a.ddnav{color:#fff;background:rgba(53,224,194,.2);box-shadow:inset 0 0 0 1px rgba(53,224,194,.6)}\nbody[data-dl] .nx-hdr a.vdnav{color:#fff;background:rgba(255,61,87,.22);box-shadow:inset 0 0 0 1px rgba(255,61,87,.6)}\n'
