@@ -316,6 +316,58 @@ PAGES['services/site-security'] = {
 }
 
 
+PAGES['services/site-migration'] = {
+    'accent': '#7c9cff', 'rgb': '124,156,255',
+    'crumb': 'Перенос сайта',
+    'status': ('Переезд прошёл незаметно', 'Переносим…'),
+    'h1': 'Перенос сайта на другой хостинг: <em>переезд, который никто не заметит.</em>',
+    'sub': 'Переносим сайты на WordPress, Битриксе, MODX и других движках на новый хостинг или VPS. Копия, проверка до переключения, DNS, почта, SSL. Адреса не меняются, старый хостинг не отключаем, пока не убедимся. <b>Перенос от 3 000 ₽.</b>',
+    'cta': 'Перенести сайт',
+    'hero': 'move',
+    'move': {'from': 'старый хостинг', 'to': 'новый сервер', 'steps': ['Копия файлов', 'Копия базы', 'Проверка до переключения', 'DNS на новый IP', 'SSL с автопродлением', 'Почта с SPF и DKIM'],
+             'countries': ['RU', 'KZ', 'BY', 'UZ', 'AM', 'GE', 'DE', 'NL', 'FI', 'SE', 'TR', 'AE']},
+    'nums': [('120 из 1 190', 'сайтов на Бегете переехали за ноябрь 2026', 'наш бот мониторинга'), ('12 из 12', 'стран открывают сайт после переезда, проверяем', 'история с IPv6'),
+             ('2 ГБ и 503 таблицы', 'копия Битрикса без SSH, через панель', 'перенос Битрикса'), ('несколько минут', 'пауза на запись при финальной копии', 'если база большая'),
+             ('неделя', 'смотрим журналы, 404 и 500 после переезда', 'всегда')],
+    'pains_h': 'Переезд срочный? <em>Так бывает чаще, чем кажется.</em>',
+    'pains': [('Хостинг стал ненадёжным', 'Сбои, падения, долгие ответы поддержки. Плановый переезд вдруг стал срочным.'),
+              ('Тариф упёрся в лимиты', 'Хостинг пишет о нагрузке и месте, а следующий тариф стоит как VPS.'),
+              ('Страшно потерять позиции', 'Сайт годами собирал трафик, и терять его из-за переезда нельзя.'),
+              ('Почта на домене', 'Переедет сайт, а письма перестанут доходить. Или наоборот.'),
+              ('После переезда открывается не у всех', 'У кого-то сайт работает, у кого-то нет. Чаще всего виновата старая запись DNS.'),
+              ('Нет SSH и доступов', 'Только панель хостинга или админка, а сайт большой.')],
+    'do_h': 'Как переносим. <em>Сначала проверка, потом переключение.</em>',
+    'do': [('copy', 'Копия без простоя', 'Снимаем файлы и базу, пока сайт работает. Если база большая, ненадолго закрываем запись и снимаем финальную копию.'),
+           ('server', 'Новое место готово заранее', 'Версия PHP, отдельный пользователь для сайта, закрытые служебные папки, журналы.'),
+           ('search', 'Проверка до переключения', 'Открываем сайт на новом сервере, не трогая DNS: страницы, формы, админку, корзину.'),
+           ('link', 'DNS и адреса', 'Меняем записи, убираем старые AAAA, переводим http и www на основной адрес. Адреса страниц не меняются.'),
+           ('mail', 'Почта и SSL', 'Сертификат с автопродлением. Почта домена работает как раньше, письма с сайта с SPF и DKIM.'),
+           ('chart', 'Неделя наблюдения', 'Журналы, 404 и 500, визиты робота Яндекса. Старый хостинг отключаем последним.')],
+    'cases_h': 'Переезды без потерь. <em>Адреса на месте.</em>',
+    'cases': [('journal-vak', 'journalvak', 'Журнал в ВАК: курс', 'С конструктора на хостинг владелицы', [('WordPress', 'вместо конструктора'), ('https', 'единый адрес без www')]),
+              ('turkprivod', 'turkprivod', 'TurkPrivod', 'Каталог промышленных приводов', [('0', 'битых ссылок при запуске'), ('SPF, DKIM', 'почта домена')]),
+              ('teadaze', 'teadaze', 'Tea Daze', 'Чайный клуб на InSales, новая тема', [('442', 'товара'), ('1 в 1', 'старые адреса')])],
+    'steps_h': 'Старый хостинг отключаем <em>последним.</em>',
+    'steps': [('Смотрим сайт', 'Движок, размер, почта, DNS, доступы.'), ('Готовим новое место', 'PHP, пользователь, SSL, журналы.'),
+              ('Копируем и проверяем', 'На новом сервере, до переключения.'), ('Переключаем DNS', 'И проверяем из разных стран.'),
+              ('Наблюдаем неделю', 'Потом можно отключать старый хостинг.')],
+    'plans_h': 'Переезд от 3 000 ₽. <em>С инструкцией, что где лежит.</em>',
+    'plans': [('Перенос сайта', 'от 3 000 ₽', 'разово', 'WordPress, визитка, блог', True,
+               ['Копия файлов и базы', 'Проверка до переключения', 'DNS, SSL, единый адрес', 'Неделя наблюдения']),
+              ('Переезд на свой сервер', 'от 10 000 ₽', 'разово', 'VPS с настройкой с нуля', False,
+               ['nginx, PHP, база, SSL', 'Отдельный пользователь для сайта', 'Журналы и фильтр ботов', 'Ночные копии вне сервера']),
+              ('Битрикс и магазины', 'от 15 000 ₽', 'разово', 'Большая база, обмены, почта', False,
+               ['Финальная копия с паузой в минуты', 'Агенты, cron, обмены', 'Почта домена без потерь', 'Проверка корзины и оплаты']),
+              ('Присмотр после переезда', 'от 3 000 ₽', 'в месяц', 'Чтобы на новом месте было спокойно', False,
+               ['Обновления и копии', 'Проверка, что сайт открывается', 'Продление SSL', 'Сообщим, если что-то случится'])],
+    'plans_note': 'Если на сайте вирус, сначала лечим: иначе заражённые файлы переедут вместе с сайтом. Если нет доступа ни к хостингу, ни к копии, это уже восстановление, а не перенос.',
+    'about': 'перенос сайта',
+    'end_h': 'Куда переезжаем? <em>Пришлите адрес сайта.</em>',
+    'end_p': 'Посмотрим, на чём он работает и сколько весит, и скажем, как перенести без простоя и куда лучше.',
+    'also': [('/services/site-restore/', 'восстановление сайта'), ('/services/backup/', 'резервные копии'), ('/services/php-update/', 'обновление PHP'), ('/zashchita-ot-ddos/', 'защита от DDoS')],
+}
+
+
 def _hero_race(P):
     r = P['race']
     win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
@@ -374,6 +426,19 @@ def _hero_term(P):
             f'<div class="dl-race-x" id="dl-x">✓ {P["status"][0]}</div></div>')
 
 
+def _hero_move(P):
+    r = P['move']
+    st = ''.join(f'<li><i></i>{t}</li>' for t in r['steps'])
+    cc = ''.join(f'<span>{c}</span>' for c in r['countries'])
+    pk = ''.join(f'<i style="--i:{i}"></i>' for i in range(7))
+    return (f'<div class="dl-race dl-mv" id="dl-mv" aria-hidden="true">'
+            f'<div class="dl-race-top"><span><i></i>Переезд сайта: что происходит</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-mv-g"><div class="dl-mv-s dl-mv-a">{I["server"]}<b>{r["from"]}</b></div><div class="dl-mv-path">{pk}</div><div class="dl-mv-s dl-mv-b">{I["server"]}<b>{r["to"]}</b></div></div>'
+            f'<ol class="dl-mv-st">{st}</ol>'
+            f'<div class="dl-mv-cc"><small>открывается из <b id="dl-mv-n">0</b> стран из {len(r["countries"])}</small><div>{cc}</div></div>'
+            f'<div class="dl-race-x" id="dl-x">✓ {P["status"][0]}</div></div>')
+
+
 def build(html, key):
     P = PAGES[key]
     a, b = html.find('<main>'), html.find('</main>')
@@ -406,7 +471,7 @@ def build(html, key):
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else _hero_move(P) if P['hero'] == 'move' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -486,6 +551,16 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const mv=document.getElementById('dl-mv');if(mv){
+ const st=[...mv.querySelectorAll('.dl-mv-st li')],cc=[...mv.querySelectorAll('.dl-mv-cc span')],n=document.getElementById('dl-mv-n'),x=document.getElementById('dl-x'),s0=document.getElementById('dl-st'),t0=s0.textContent;let tm=[],shown=false;
+ function go(){tm.forEach(clearTimeout);tm=[];mv.classList.remove('run','ok');st.forEach(e=>e.classList.remove('on'));cc.forEach(e=>e.classList.remove('on'));n.textContent='0';x.classList.remove('on');s0.textContent=s0.dataset.run||t0;
+  tm.push(setTimeout(()=>mv.classList.add('run'),300));let t=500;
+  st.forEach(e=>{t+=520;tm.push(setTimeout(()=>e.classList.add('on'),t))});
+  cc.forEach((e,i)=>{t+=140;tm.push(setTimeout(()=>{e.classList.add('on');n.textContent=i+1},t))});
+  tm.push(setTimeout(()=>{mv.classList.add('ok');x.classList.add('on');s0.textContent=t0},t+400))}
+ document.getElementById('dl-again').addEventListener('click',go);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;go()}}).observe(mv);
+}
 const tmw=document.getElementById('dl-tm');if(tmw){
  const li=[...tmw.querySelectorAll('.dl-tm-l li:not(.dl-tm-cur)')],cur=tmw.querySelector('.dl-tm-cur'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;let tm=[],shown=false;
  function go(){tm.forEach(clearTimeout);tm=[];li.forEach(e=>e.classList.remove('on'));x.classList.remove('on');tmw.classList.remove('ok');st.textContent=st.dataset.run||st0;let t=500;
@@ -735,6 +810,27 @@ CSS = r"""
 .dl-tm-cur{display:inline-block!important;width:9px;height:17px;background:var(--a);vertical-align:-3px;animation:dlLed 1s steps(1) infinite}
 .dl-tm.ok .dl-tm-w{box-shadow:inset 0 0 0 1px rgba(var(--ar),.45),0 0 50px rgba(var(--ar),.12)}
 @media (max-width:700px){.dl-tm-l{font-size:13px;min-height:430px;padding:12px}}
+/* сцена «переезд» */
+.dl-mv-g{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:6px 0 18px}
+.dl-mv-s{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s,opacity .4s}
+.dl-mv-s svg{width:38px;height:38px;color:#9aa3ab}.dl-mv-s b{font-size:14px;font-weight:600;color:#c6cbd0;white-space:nowrap}
+.dl-mv-b svg{color:var(--a)}.dl-mv.ok .dl-mv-a{opacity:.45}.dl-mv.ok .dl-mv-b{box-shadow:inset 0 0 0 1px rgba(var(--ar),.6),0 0 40px rgba(var(--ar),.2)}
+.dl-mv-path{position:relative;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 6px,transparent 6px 12px)}
+.dl-mv-path i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:3px;background:var(--a);box-shadow:0 0 12px var(--a);opacity:0}
+.dl-mv.run .dl-mv-path i{animation:dlPk 1.4s ease-in-out calc(var(--i)*.35s) 3}
+.dl-mv.ok .dl-mv-path i{animation:none;opacity:0}
+@keyframes dlPk{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.dl-mv-st{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dl-mv-st li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.035);font-size:15px;color:#7d868e;transition:color .3s,background .3s}
+.dl-mv-st li i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);position:relative}
+.dl-mv-st li.on{color:#e8ecff;background:rgba(var(--ar),.08)}.dl-mv-st li.on i{background:var(--a);box-shadow:0 0 10px rgba(var(--ar),.7)}
+.dl-mv-st li.on i::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#0a0f24}
+.dl-mv-cc small{display:block;margin-bottom:10px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8a939b;text-transform:uppercase;letter-spacing:.06em}
+.dl-mv-cc small b{color:var(--a);font-size:15px}
+.dl-mv-cc div{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.dl-mv-cc span{display:grid;place-items:center;height:30px;border-radius:8px;background:rgba(255,255,255,.04);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#5d656c;transition:all .3s}
+.dl-mv-cc span.on{background:rgba(var(--ar),.16);color:#e8ecff;box-shadow:inset 0 0 0 1px rgba(var(--ar),.5)}
+@media (max-width:700px){.dl-mv-st{grid-template-columns:1fr}.dl-mv-st li{font-size:14px;padding:8px 10px}.dl-mv-cc div{grid-template-columns:repeat(6,1fr)}.dl-mv-s{padding:12px 10px}.dl-mv-s b{font-size:13px}.dl-mv-s svg{width:30px;height:30px}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
