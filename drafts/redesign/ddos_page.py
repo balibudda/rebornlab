@@ -153,7 +153,14 @@ def page(about_html):
   <p class="ddg-pls-n vdk-rv-up">Сервер-щит вы оплачиваете хостингу сами, около 200–300 ₽ в месяц, и он остаётся вашим. Точную сумму работы называем после того, как посмотрим сайт и журнал. Атака идёт прямо сейчас? Пишите в Telegram, начинаем в день обращения.</p>
 </div></section>
 
-<section class="vdk-sec ddg-art"><div class="vdk-w vdk-fmt"><div class="vdk-txt">{art}</div></div></section>
+<section class="vdk-sec ddg-art"><div class="vdk-w ddg-art-g"><div class="vdk-txt">{art}</div>
+  <aside class="ddg-aside vdk-rv-up"><p class="vdk-k">В цифрах</p>
+    <div class="ddg-n"><b>от 8 000 ₽</b><span>в месяц у крупных сервисов защиты, до 200 000 ₽ на старших тарифах</span></div>
+    <div class="ddg-n ddg-n-us"><b>от 3 000 ₽</b><span>у нас, разово. Плюс сервер-щит 200–300 ₽ в месяц, и он ваш</span></div>
+    <div class="ddg-n"><b>39</b><span>заходов ботов за сутки поймала наша ловушка на одном хостинге. Ни одна команда не выполнилась</span></div>
+    <div class="ddg-n"><b>1 день</b><span>от обращения до работающего щита</span></div>
+    <a class="ddg-pl-b" href="{TG}" data-goal="ddos_aside">Защитить сайт</a></aside>
+</div></section>
 
 <section class="vdk-sec vdk-faq"><div class="vdk-w vdk-fmt">
   <div class="vdk-rv-up"><p class="vdk-k">Вопросы</p><h2>Что спрашивают <em>про защиту.</em></h2></div>
@@ -294,12 +301,17 @@ CSS = r"""
 .ddg-pl-b:hover{background:rgba(255,255,255,.08)}
 .ddg-pl-hot .ddg-pl-b{background:var(--ddg);color:#04130f;box-shadow:none}
 .ddg-pls-n{margin:26px 0 0;max-width:820px;font-size:16.5px;line-height:1.6;color:#aeb4ba}
+.ddg-art-g{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:70px;align-items:start}
+.ddg-aside{position:sticky;top:100px;padding:26px 24px;border-radius:22px;background:radial-gradient(120% 100% at 100% 0,rgba(53,224,194,.1),transparent 60%),rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.ddg-n{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}.ddg-n:last-of-type{border:0;margin-bottom:8px}
+.ddg-n b{display:block;font-size:30px;font-weight:700;color:#f3efe6;letter-spacing:-.02em}.ddg-n-us b{color:var(--ddg)}
+.ddg-n span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:#9aa3ab}
 .ddg-art h2{margin:56px 0 22px!important;font-size:clamp(28px,3vw,42px)!important}.ddg-art h2:first-child{margin-top:0!important}
 .ddg-art p b{color:#fff;font-weight:600;background:linear-gradient(transparent 60%,rgba(53,224,194,.3) 60%)}
 .ddg-end-sh{font-size:76px;line-height:1;margin-bottom:18px;filter:drop-shadow(0 0 30px rgba(53,224,194,.6));animation:ddgSh 3s ease-in-out infinite}
 @keyframes ddgSh{50%{transform:scale(1.08);filter:drop-shadow(0 0 50px rgba(53,224,194,.9))}}
 .ddg .vdk-note a{color:var(--ddg)}
-@media (max-width:1100px){.ddg-hero-in{grid-template-columns:1fr;gap:34px}.ddg-sys,.ddg-lys{grid-template-columns:1fr 1fr}.ddg-steps,.ddg-pls{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.ddg-art-g{grid-template-columns:1fr;gap:40px}.ddg-aside{position:static}.ddg-hero-in{grid-template-columns:1fr;gap:34px}.ddg-sys,.ddg-lys{grid-template-columns:1fr 1fr}.ddg-steps,.ddg-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.ddg-hero{min-height:0}.ddg-hero-in{padding:20px 0 50px}.ddg-cv{height:220px}.ddg-sys,.ddg-lys,.ddg-steps,.ddg-pls{grid-template-columns:1fr}
  .ddg-flow{flex-direction:column}.ddg-flow>i{width:2px;height:34px;max-width:none;flex:none;margin:6px 0;background:repeating-linear-gradient(180deg,#ff4860 0 8px,transparent 8px 14px)}.ddg-flow>i.ddg-ok{background:repeating-linear-gradient(180deg,#35e0c2 0 8px,transparent 8px 14px)}
  .ddg-stats b{font-size:21px}.ddg-mon{padding:12px}.ddg-pls{gap:26px}}
