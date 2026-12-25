@@ -26,6 +26,11 @@ I = {
     'img': ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
     'code': ic('<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'),
     'server': ic('<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>'),
+    'archive': ic('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>'),
+    'copy': ic('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'),
+    'search': ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
+    'box': ic('<path d="M3 7 12 3l9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>'),
+    'link': ic('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),
     'broom': ic('<path d="M14 3 9 12M5 13h9l2 8H3z"/><path d="M8 17v4M11 17v4"/>'),
 }
 
@@ -82,6 +87,58 @@ PAGES['services/site-optimization'] = {
 }
 
 
+PAGES['services/site-restore'] = {
+    'accent': '#9be15d', 'rgb': '155,225,93',
+    'crumb': 'Восстановление сайта',
+    'status': ('Сайт снова работает', 'Ищем в веб-архиве…'),
+    'h1': 'Восстановление сайта: <em>возвращаем по кусочкам, но целиком.</em>',
+    'sub': 'Хостинг закрылся, база пропала, копии нет. Собираем сайт из того, что уцелело: веб-архива, старых копий, кэша и выгрузок. Прежние адреса и тексты остаются, поисковик узнаёт тот же сайт. <b>Демо за 2–3 часа, 2 000 ₽.</b>',
+    'cta': 'Вернуть сайт',
+    'hero': 'rebuild',
+    'rebuild': {'url': 'ommatech.ru', 'snaps': 10116, 'ok': 9883, 'label': 'Каталог ОММАТЕХ: 33 325 товаров, полной копии не было'},
+    'nums': [('33 325', 'товаров вернули без полной копии', 'ОММАТЕХ'), ('9 883 из 10 116', 'старых адресов открывают родную страницу', 'ОММАТЕХ'),
+             ('98 %', 'адресов из Яндекса открываются как раньше', 'ОММАТЕХ'), ('638 из 703', 'товаров собрали из снимков архива', 'Свой мир цветов'),
+             ('в тот же день', 'MODX без базы данных снова работает', 'Кристон')],
+    'pains_h': 'Сайт пропал. <em>Знакомо?</em>',
+    'pains': [('Хостинг закрылся или удалил аккаунт', 'Сбой, неоплата, блокировка. Сайт исчез вместе с файлами и базой.'),
+              ('Копии нет или она пустая', 'Резервные копии не делали, или оказалось, что они не сохранялись.'),
+              ('Подрядчик пропал', 'Доступы были у одного человека, а он не выходит на связь.'),
+              ('Сайт взломали и снесли', 'Вместо страниц пустота, ошибка или чужая реклама.'),
+              ('Поиск теряет страницы', 'Каждый день без сайта Яндекс и Google выкидывают из выдачи новые адреса.'),
+              ('Никто не берётся', 'Старый Битрикс, MODX без базы, самописный код. Везде отвечают «только с нуля».')],
+    'do_h': 'Из чего собираем. <em>Каждый источник даёт свою часть.</em>',
+    'do': [('copy', 'Резервная копия', 'Даже частичная или битая: достаём файлы, базу и настройки.'),
+           ('archive', 'Веб-архив', 'Страницы, тексты, картинки и структура. В ноябре 2026 года проверили 454 пропавших сайта: копия нашлась у 332.'),
+           ('search', 'Кэш поисковиков', 'Фото товаров и картинки, которых нет в архиве. Так добрали фото «Своему миру цветов».'),
+           ('box', 'Клон и выгрузки', 'Старая копия у подрядчика, выгрузка 1С или YML: товары, артикулы, цены. У ОММАТЕХ 26 445 товаров вернулись с клона.'),
+           ('code', 'Кэш движка', 'У Кристона база пропала, а страницы нашлись в кэше MODX. Сайт заработал в тот же день.'),
+           ('link', 'Прежние адреса', 'Сверяем старый список адресов. Где адрес не сохранить, ставим переадресацию 301, чтобы не терять поиск.')],
+    'cases': [('ommatech', 'ommatech', 'ОММАТЕХ', 'Каталог на 33 325 товаров', [('33 325', 'товаров'), ('98 %', 'адресов как раньше')]),
+              ('svoimirzvetov', 'svoimirzvetov', 'Свой мир цветов', 'Магазин комнатных растений', [('638', 'товаров из архива'), ('43', 'раздела')]),
+              ('vellum', 'vellum-new', 'Vellum', 'Галерея, не открывалась месяц', [('23 → 5,3 ГБ', 'объём'), ('990', 'адресов с 301')])],
+    'engines': [('#21759b', 'W', 'WordPress'), ('#d5232b', 'Б', '1С-Битрикс'), ('#102c53', 'M', 'MODX'), ('#2a9d47', 'OC', 'OpenCart'),
+                ('#ef8a1d', 'S', 'Shop-Script'), ('#6b7280', '&lt;/&gt;', 'Самописные'), ('#e2233a', 'T', 'Tilda')],
+    'steps_h': 'Сначала смотрим, что уцелело. <em>Потом обещаем.</em>',
+    'steps': [('Проверяем источники', 'Архив, копии, кэш, выгрузки. Сразу говорим, что вернётся.'), ('Демо за 2–3 часа', 'Главная и первые страницы на вашем домене.'),
+              ('Собираем сайт', 'Каталог, тексты, картинки, прежние адреса.'), ('Проверяем всё', 'Адреса, формы, почта, мобильная версия.'),
+              ('Ставим защиту и копии', 'Чтобы больше не собирать по кусочкам.')],
+    'plans_h': 'Демо за 2 000 ₽. <em>Видите сайт до основной оплаты.</em>',
+    'plans': [('Демо', '2 000 ₽', 'разово', 'С этого начинают', True,
+               ['Проверка, что сохранилось', 'Главная и до 12 страниц за 2–3 часа', 'Честный ответ: что вернётся, а что нет', 'Видите результат до основной оплаты']),
+              ('Сайт компании', 'от 10 000 ₽', 'разово', 'WordPress, визитка, блог, лендинг', False,
+               ['Страницы, тексты и картинки', 'Прежние адреса и заголовки', 'Формы и почта с вашего домена', 'Карта сайта в Вебмастер']),
+              ('Магазин и Битрикс', 'от 50 000 ₽', 'разово', 'Каталоги, тысячи товаров', False,
+               ['Каталог из архива, клона и выгрузок', 'Фото товаров из всех источников', '301 для каждого старого адреса', 'Каждая следующая 1 000 страниц +15 000 ₽']),
+              ('Чтобы не пропал снова', 'от 3 000 ₽', 'в месяц', 'Копии и присмотр', False,
+               ['Ночные копии вне вашего хостинга', 'Проверка, что сайт открывается', 'Обновления и защита', 'Сообщим сразу, если что-то случится'])],
+    'plans_note': 'Большие каталоги оцениваем после проверки архива, и работа по ним идёт с авансом: сборка может занять несколько дней. Если восстанавливать нет смысла, так и скажем и предложим собрать новый сайт из того, что сохранилось.',
+    'about': 'восстановление сайта',
+    'end_h': 'Пришлите адрес пропавшего сайта. <em>Посмотрим, что уцелело.</em>',
+    'end_p': 'Проверим веб-архив и другие источники и честно скажем, что можно вернуть. Чем раньше начнём, тем меньше страниц потеряет поиск.',
+    'also': [('/vosstanovlenie-sajta/', 'сроки восстановления'), ('/beget/vosstanovit/', 'проверить архив самому'), ('/services/backup/', 'резервные копии'), ('/zashchita-ot-ddos/', 'защита от DDoS')],
+}
+
+
 def _hero_race(P):
     r = P['race']
     win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
@@ -95,6 +152,18 @@ def _hero_race(P):
             f'<div class="dl-race-g"><div><p class="dl-race-l">До</p>{win("b", "funlight.ru/rexant")}</div>'
             f'<div><p class="dl-race-l dl-race-l-a">После</p>{win("a", "funlight.ru/rexant")}</div></div>'
             f'<div class="dl-race-x" id="dl-x">⚡ {r["x"]}</div></div>')
+
+
+def _hero_rebuild(P):
+    r = P['rebuild']
+    pcs = ['h', 'n', 'hero', 'c', 'c', 'c', 'c', 'c', 'c', 'l', 'l s', 'f']
+    pieces = ''.join(f'<div class="dl-rb-p dl-rb-{c.split()[0]}{" s" if " s" in c else ""}" style="--i:{i}"></div>' for i, c in enumerate(pcs))
+    return (f'<div class="dl-race dl-rb" id="dl-rb" data-n="{r["snaps"]}" data-ok="{r["ok"]}" aria-hidden="true">'
+            f'<div class="dl-race-top"><span><i></i>{r["label"]}</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-win dl-rb-w"><div class="dl-win-b"><i></i><i></i><i></i><span>{r["url"]}</span><b class="dl-rb-code" id="dl-rb-code">502</b></div>'
+            f'<div class="dl-rb-pg"><div class="dl-rb-err"><b>502</b><span>Сайт не открывается</span></div>{pieces}<div class="dl-rb-scan"></div></div></div>'
+            f'<div class="dl-rb-st"><div><small>снимков в архиве</small><b id="dl-rb-n">0</b></div><div><small>родных страниц</small><b id="dl-rb-ok">0</b></div><div><small>статус</small><b id="dl-rb-s">не работает</b></div></div>'
+            f'<div class="dl-race-x" id="dl-x">✓ Сайт снова работает</div></div>')
 
 
 def build(html, key):
@@ -129,7 +198,7 @@ def build(html, key):
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -169,7 +238,7 @@ def build(html, key):
 
 <section class="vdk-sec"><div class="vdk-w">
   <p class="vdk-k vdk-rv-up">Как работаем</p>
-  <h2 class="vdk-rv-up">Сначала копия. <em>Потом всё остальное.</em></h2>
+  <h2 class="vdk-rv-up">{P.get("steps_h", "Сначала копия. <em>Потом всё остальное.</em>")}</h2>
   <ol class="dl-steps">{steps}</ol>
 </div></section>
 
@@ -209,6 +278,18 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const rb=document.getElementById('dl-rb');if(rb){
+ const N=+rb.dataset.n,OK=+rb.dataset.ok,elN=document.getElementById('dl-rb-n'),elO=document.getElementById('dl-rb-ok'),elS=document.getElementById('dl-rb-s'),code=document.getElementById('dl-rb-code'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;
+ const ps=[...rb.querySelectorAll('.dl-rb-p')];let tm=[],shown=false;const fm=n=>Math.round(n).toLocaleString('ru-RU');
+ ps.forEach(p=>{p.style.setProperty('--x',(Math.random()*260-130)+'px');p.style.setProperty('--y',(Math.random()*200-100)+'px');p.style.setProperty('--r',(Math.random()*70-35)+'deg')});
+ function cnt(el,to,ms){const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/ms);el.textContent=fm(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ function go(){tm.forEach(clearTimeout);tm=[];rb.classList.remove('scan','build','ok');x.classList.remove('on');elN.textContent='0';elO.textContent='0';elS.textContent='не работает';code.textContent='502';st.textContent=st0==='Сайт снова работает'?'Ищем в веб-архиве…':st0;
+  tm.push(setTimeout(()=>{rb.classList.add('scan');elS.textContent='ищем';cnt(elN,N,1800)},700));
+  tm.push(setTimeout(()=>{rb.classList.add('build');elS.textContent='собираем';cnt(elO,OK,2200)},2600));
+  tm.push(setTimeout(()=>{rb.classList.add('ok');code.textContent='200';elS.textContent='работает';x.classList.add('on');st.textContent=st0},5000))}
+ document.getElementById('dl-again').addEventListener('click',go);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;go()}}).observe(rb);
+}
 const race=document.getElementById('dl-race');if(!race)return;
 const B=+race.dataset.b,A=+race.dataset.a,again=document.getElementById('dl-again'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st');
 const W={b:race.querySelector('.dl-win-b'),a:race.querySelector('.dl-win-a')};const T={b:W.b.querySelector('.dl-t'),a:W.a.querySelector('.dl-t')};
@@ -330,7 +411,8 @@ CSS = r"""
 .dl-txt .prose strong{color:#fff;background:linear-gradient(transparent 60%,rgba(var(--ar),.28) 60%)}
 .dl-txt .prose a{color:var(--a)}
 .dl-txt .prose table{width:100%;border-collapse:collapse;font-size:16px}.dl-txt .prose th,.dl-txt .prose td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;color:#c9ccd0}.dl-txt .prose th{color:#f3efe6}
-.dl-txt .prose pre,.dl-txt .prose code{background:rgba(255,255,255,.06);color:#e8e8e8}
+.dl-txt .prose pre{background:#0d1014!important;color:#e8e8e8!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important;border-radius:14px;padding:16px 18px;overflow-x:auto;max-width:100%;white-space:pre}
+.dl-txt .prose code{background:rgba(255,255,255,.06)!important;color:#e8e8e8!important}.dl-txt .prose pre code{background:none!important;white-space:pre}
 .dl-txt .pr-cards li,.dl-txt .pr-steps li,.dl-txt .pr-q,.dl-txt .pr-h3{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.08);box-shadow:none;color:#aeb4ba}
 .dl-txt .pr-cards li strong,.dl-txt .pr-steps li strong,.dl-txt .pr-q strong,.dl-txt .pr-h3 h3{color:#f3efe6;background:none}
 .dl-txt .pr-h3 h3{border-left-color:var(--a)}.dl-txt .pr-steps li::before{background:var(--a);color:#140f02}
@@ -348,6 +430,28 @@ CSS = r"""
 .dl-txt .tbl table,.dl-txt .prose table{background:rgba(255,255,255,.03)!important}
 .dl-txt .prose tr,.dl-txt .prose thead,.dl-txt .prose tbody{background:none!important}
 .dl-txt .prose th{background:rgba(255,255,255,.05)!important}
+/* сцена «сборка из кусочков» */
+.dl-rb-pg{position:relative;height:270px;padding:12px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:14px 10px 74px 50px 50px 9px 9px 18px;gap:8px;overflow:hidden}
+.dl-rb-p{border-radius:7px;background:rgba(255,255,255,.09);opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6);transition:transform .9s cubic-bezier(.2,.9,.3,1.15),opacity .5s;transition-delay:calc(var(--i)*120ms)}
+.dl-rb-h{grid-column:1/4}.dl-rb-n{grid-column:1/7;height:6px;align-self:center}.dl-rb-hero{grid-column:1/7;background:linear-gradient(120deg,rgba(var(--ar),.35),rgba(255,255,255,.06))}
+.dl-rb-c{grid-column:span 2}.dl-rb-l{grid-column:1/7}.dl-rb-l.s{grid-column:1/5}.dl-rb-f{grid-column:1/7;background:rgba(255,255,255,.05)}
+.dl-rb.build .dl-rb-p{opacity:1;transform:none}
+.dl-rb-err{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#0d1014;transition:opacity .5s}
+.dl-rb-err b{font-size:56px;font-weight:800;color:#ff4860;text-shadow:0 0 30px rgba(255,72,96,.6);letter-spacing:-.02em}
+.dl-rb-err span{font-size:15px;color:#9aa3ab}
+.dl-rb.build .dl-rb-err{opacity:0}
+.dl-rb-scan{position:absolute;left:0;right:0;top:-40%;height:40%;z-index:3;background:linear-gradient(180deg,transparent,rgba(var(--ar),.18),rgba(var(--ar),.5) 98%,transparent);opacity:0;pointer-events:none}
+.dl-rb.scan .dl-rb-scan{animation:dlScan 1.1s linear 2}
+@keyframes dlScan{0%{top:-40%;opacity:1}100%{top:100%;opacity:1}}
+.dl-rb-code{color:#ff7a8c}.dl-rb.ok .dl-rb-code{color:var(--a)}
+.dl-rb.ok .dl-rb-w{box-shadow:inset 0 0 0 1px rgba(var(--ar),.5),0 0 50px rgba(var(--ar),.15)}
+.dl-rb-st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.dl-rb-st div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04)}
+.dl-rb-st small{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8a939b;text-transform:uppercase;letter-spacing:.06em}
+.dl-rb-st b{display:block;margin-top:4px;font-size:22px;font-weight:700;color:#f3efe6;font-variant-numeric:tabular-nums}
+.dl-rb.ok .dl-rb-st div:last-child b{color:var(--a)}
+@media (max-width:700px){.dl-rb-pg{height:210px;grid-template-rows:12px 8px 52px 36px 36px 8px 8px 12px;gap:6px}.dl-rb-st b{font-size:17px}.dl-rb-st div{padding:10px}.dl-rb-err b{font-size:44px}}
+@media (prefers-reduced-motion:reduce){.dl-rb-p{transition:none}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
