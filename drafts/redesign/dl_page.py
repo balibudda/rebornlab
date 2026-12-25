@@ -33,6 +33,9 @@ I = {
     'link': ic('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),
     'shield': ic('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/>'),
     'wrench': ic('<path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.5-1.5a4 4 0 0 0-5-5z"/><path d="M3 21l6-6"/>'),
+    'trap': ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
+    'lock': ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+    'mail': ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
     'broom': ic('<path d="M14 3 9 12M5 13h9l2 8H3z"/><path d="M8 17v4M11 17v4"/>'),
 }
 
@@ -250,6 +253,69 @@ PAGES['services/wordpress'] = {
 }
 
 
+PAGES['services/site-security'] = {
+    'accent': '#ff9f43', 'rgb': '255,159,67',
+    'crumb': 'Лечение и защита',
+    'status': ('Дверь закрыта, сторож стоит', 'Ищем, откуда зашли…'),
+    'h1': 'Лечение сайта от вирусов: <em>закрываем дверь, через которую зашли.</em>',
+    'sub': 'Удалить вирус мало: если не найти дыру, он вернётся. Ищем подброшенные файлы и чёрный ход, закрываем источник и ставим сторожа, который сообщит, если появится новое. <b>Разбор от 5 000 ₽.</b>',
+    'cta': 'Проверить сайт',
+    'hero': 'term',
+    'term': {'label': 'Разбор заражённого сайта: как это выглядит', 'lines': [
+        ('cmd', '$ find ~/www -name "*.php" -mtime -14'),
+        ('bad', '! ajax/932152f1caff.php   имя из случайных символов'),
+        ('dim', '  антивирус хостинга удалял его 4 раза, он возвращался'),
+        ('cmd', '$ ловушка вместо трояна: записываем команды бота'),
+        ('bad', '! 332 обращения за 10 дней с 38 IP'),
+        ('cmd', '$ ищем дверь'),
+        ('bad', '! 10 файлов шаблона с unserialize(), шаблон 2023 года'),
+        ('bad', '! 1 файл пускал в админку без пароля'),
+        ('bad', '! 973 фальшивые подписки для рассылки спама'),
+        ('ok', '✓ шаблон исправлен, чёрный ход удалён'),
+        ('ok', '✓ PHP в /ajax/ и /upload/ только по списку'),
+        ('ok', '✓ ночная проверка новых файлов, журнал включён')]},
+    'nums': [('1 год 9 мес.', 'возвращался троян, пока не нашли дыру', 'разбор трояна'), ('332 с 38 IP', 'обращения бота к трояну за 10 дней', 'разбор трояна'),
+             ('973', 'фальшивые подписки для спама', 'разбор трояна'), ('≈80×', 'меньше времени PHP на ботов', 'Либмонстр'),
+             ('650 → 53', 'нагрузка за сутки при лимите 150', 'Либмонстр')],
+    'pains_h': 'Сайт заражён, <em>даже если открывается нормально.</em>',
+    'pains': [('Хостинг пишет о вредоносных файлах', 'Письма «найден вирус», блокировка аккаунта, а через неделю файл появляется снова.'),
+              ('Странный .php в журнале', 'Сотни запросов к одному файлу с разных адресов. Его никто не создавал.'),
+              ('Сайт рассылает спам', 'Письма уходят на чужие адреса, домен попадает в спам-списки, ваши письма не доходят.'),
+              ('Чужие страницы в поиске', 'Под вашим доменом заголовки про казино и аптеки, которых вы не делали.'),
+              ('Незнакомые администраторы', 'В админке пользователи, которых никто не заводил.'),
+              ('Антивирус чистит, а толку нет', 'Файлы удаляются, но дыра остаётся, и всё начинается заново.')],
+    'do_h': 'Что делаем. <em>Не только чистим, но и закрываем.</em>',
+    'do': [('search', 'Ищем источник', 'Журнал посещений, недавно изменённые файлы, права, пользователи. Каждую находку смотрим отдельно, а не удаляем всё подряд.'),
+           ('trap', 'Ловушка вместо трояна', 'Она отвечает боту как троян, но ничего не выполняет и записывает его команды. Так видно, что ему нужно.'),
+           ('lock', 'Закрываем дверь', 'Правим уязвимый шаблон и плагины, удаляем выключенные плагины, служебные скрипты и тестовые копии.'),
+           ('code', 'PHP только по списку', 'В папках вроде /ajax/ и /upload/ запускаются только рабочие файлы. Подброшенный не сработает.'),
+           ('shield', 'Фильтр ботов', 'Сканеры и копировщики получают отказ, Яндекс и Google проходят. У Либмонстра время PHP на ботов упало примерно в 80 раз.'),
+           ('mail', 'Письма и копии', 'Отправка от домена с SPF и DKIM, формы без капчи, но с защитой. Копии вне хостинга, чтобы было куда откатиться.')],
+    'cases_h': 'Атаки бывают разные. <em>Защита тоже.</em>',
+    'cases': [('libmonster', 'libmonster', 'Либмонстр', 'Ботнет: 88 % запросов были петлёй смены языка', [('≈80×', 'меньше PHP на ботов'), ('650 → 53', 'нагрузка за сутки')]),
+              ('tkanimix', 'tkanimix-demo', 'ТканиМикс', 'Сайт пропал после атаки на хостинг', [('15 263', 'лишних файла убрано'), ('0,04 с', 'вместо 0,5–0,9 с')]),
+              ('vak-academy', 'vakacademy', 'VAK.academy', 'Платный сервис: защита с первого дня', [('5 за 15 мин', 'ошибок входа, потом бан'), ('120 в мин', 'страниц с адреса, потом 429')])],
+    'steps_h': 'Сначала находим дверь. <em>Потом чистим.</em>',
+    'steps': [('Копия как есть', 'Сохраняем сайт до любых правок, вместе с уликами.'), ('Ищем источник', 'Журналы, файлы, пользователи, права.'),
+              ('Чистим и закрываем', 'Удаляем найденное, правим уязвимое.'), ('Ставим защиту', 'PHP по списку, фильтр ботов, журнал, письма.'),
+              ('Сторожим', 'Ночная проверка новых файлов и сообщение, если что-то появится.')],
+    'plans_h': 'Лечение от 5 000 ₽. <em>Без обещания «больше никогда».</em>',
+    'plans': [('Разбор заражения', 'от 5 000 ₽', 'разово', 'Что случилось и откуда', False,
+               ['Журналы, файлы, пользователи', 'Список находок с пояснениями', 'Откуда зашли и что закрыть первым', 'План чистки с оценкой']),
+              ('Лечение и защита', 'от 15 000 ₽', 'разово', 'Чистим и закрываем дверь', True,
+               ['Удаляем вредоносное', 'Правим шаблон и плагины', 'PHP только по списку, фильтр ботов', 'Письма с SPF и DKIM, журнал']),
+              ('Чистая установка', 'от 30 000 ₽', 'разово', 'Когда заражены ядро и шаблон', False,
+               ['Движок с нуля', 'Переносим только данные', 'Ни одного PHP-файла со старого хостинга', 'Адреса страниц остаются']),
+              ('Сторож', 'от 3 000 ₽', 'в месяц', 'Чтобы узнать первыми', False,
+               ['Ночная проверка новых файлов', 'Ловушка для известных троянов', 'Сообщение в Telegram при опасности', 'Отчёт раз в месяц'])],
+    'plans_note': 'Полной гарантии, что сайт больше никогда не взломают, не даёт никто. Мы обещаем закрыть найденное и сообщить, если появится новое. Объём работ зависит от размера сайта и глубины заражения.',
+    'about': 'лечение и защиту',
+    'end_h': 'Сайт заражён или хостинг находит вирусы? <em>Пришлите адрес.</em>',
+    'end_p': 'Найдём источник и предложим план чистки и защиты. Пока не трогайте файлы сами: в них улики, по которым видно, откуда зашли.',
+    'also': [('/zashchita-ot-ddos/', 'защита от DDoS и ботов'), ('/services/backup/', 'резервные копии'), ('/services/spam-protection/', 'защита от спама'), ('/services/wordpress/', 'WordPress')],
+}
+
+
 def _hero_race(P):
     r = P['race']
     win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
@@ -299,6 +365,15 @@ def _hero_plugins(P):
             f'<div class="dl-race-x" id="dl-x">✓ {P["status"][0]}</div></div>')
 
 
+def _hero_term(P):
+    r = P['term']
+    li = ''.join(f'<li class="t-{c}" style="--i:{i}">{t.replace("<", "&lt;")}</li>' for i, (c, t) in enumerate(r['lines']))
+    return (f'<div class="dl-race dl-tm" id="dl-tm" aria-hidden="true">'
+            f'<div class="dl-race-top"><span><i></i>{r["label"]}</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-tm-w"><div class="dl-win-b"><i></i><i></i><i></i><span>ssh сайт</span></div><ol class="dl-tm-l">{li}<li class="dl-tm-cur"></li></ol></div>'
+            f'<div class="dl-race-x" id="dl-x">✓ {P["status"][0]}</div></div>')
+
+
 def build(html, key):
     P = PAGES[key]
     a, b = html.find('<main>'), html.find('</main>')
@@ -331,7 +406,7 @@ def build(html, key):
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -339,7 +414,7 @@ def build(html, key):
   <div class="vdk-w dl-hero-in">
     <div>
       <nav class="vdk-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/services/">Услуги</a><span>/</span><span>{P["crumb"]}</span></nav>
-      <p class="vdk-k"><i class="dl-led"></i><span id="dl-st">{P["status"][0]}</span></p>
+      <p class="vdk-k"><i class="dl-led"></i><span id="dl-st" data-run="{P["status"][1]}">{P["status"][0]}</span></p>
       <h1 class="vdk-h1 dl-h1">{P["h1"]}</h1>
       <p class="vdk-sub">{P["sub"]}</p>
       <div class="vdk-btns">{btns}</div>
@@ -411,6 +486,14 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const tmw=document.getElementById('dl-tm');if(tmw){
+ const li=[...tmw.querySelectorAll('.dl-tm-l li:not(.dl-tm-cur)')],cur=tmw.querySelector('.dl-tm-cur'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;let tm=[],shown=false;
+ function go(){tm.forEach(clearTimeout);tm=[];li.forEach(e=>e.classList.remove('on'));x.classList.remove('on');tmw.classList.remove('ok');st.textContent=st.dataset.run||st0;let t=500;
+  li.forEach(e=>{t+=e.classList.contains('t-cmd')?650:380;tm.push(setTimeout(()=>{e.classList.add('on');e.parentNode.insertBefore(cur,e.nextSibling)},t))});
+  tm.push(setTimeout(()=>{tmw.classList.add('ok');x.classList.add('on');st.textContent=st0},t+500))}
+ document.getElementById('dl-again').addEventListener('click',go);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;go()}}).observe(tmw);
+}
 const pg=document.getElementById('dl-pg2');if(pg){
  const li=[...pg.querySelectorAll('.dl-pg2-l li')],N=+pg.dataset.n,A=+pg.dataset.a,Bv=+pg.dataset.b,n=document.getElementById('dl-pg2-n'),mb=document.getElementById('dl-pg2-mb'),bar=document.getElementById('dl-pg2-bar'),sp=document.getElementById('dl-pg2-s'),x=document.getElementById('dl-x'),st=document.getElementById('dl-st'),st0=st.textContent;
  let tm=[],shown=false;const show=k=>{const v=A-(A-Bv)*k;mb.textContent=v.toFixed(1).replace('.',',')+' МБ';bar.style.width=(v/A*100)+'%'};
@@ -643,6 +726,15 @@ CSS = r"""
 .dl-pg2-bar{display:block;height:6px;margin-top:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
 .dl-pg2-bar i{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,var(--a),#ff7a8c);transition:width .3s}
 @media (max-width:700px){.dl-pg2-g{grid-template-columns:1fr}.dl-pg2-l{height:200px}.dl-pg2-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dl-pg2-m>div{padding:10px}.dl-pg2-m b{font-size:17px}.dl-pg2-m small{font-size:13px;letter-spacing:0;text-transform:none}.dl-pg2-bar{display:none}}
+/* сцена «терминал» */
+.dl-tm-w{border-radius:12px;overflow:hidden;background:#05070a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dl-tm-l{list-style:none;margin:0;padding:14px 16px 18px;min-height:340px;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55}
+.dl-tm-l li{display:none;white-space:pre-wrap;word-break:break-word}.dl-tm-l li.on{display:block;animation:dlTmIn .25s ease-out}
+@keyframes dlTmIn{from{opacity:0;transform:translateX(-6px)}}
+.t-cmd{color:#e8e8e8;margin-top:6px}.t-cmd:first-child{margin-top:0}.t-bad{color:#ff7a8c}.t-ok{color:var(--a)}.t-dim{color:#7d868e}
+.dl-tm-cur{display:inline-block!important;width:9px;height:17px;background:var(--a);vertical-align:-3px;animation:dlLed 1s steps(1) infinite}
+.dl-tm.ok .dl-tm-w{box-shadow:inset 0 0 0 1px rgba(var(--ar),.45),0 0 50px rgba(var(--ar),.12)}
+@media (max-width:700px){.dl-tm-l{font-size:13px;min-height:430px;padding:12px}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
