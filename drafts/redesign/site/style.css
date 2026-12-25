@@ -80,6 +80,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--g);let
 .brand-t b::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;color:transparent;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 48%,rgba(160,240,150,.9) 52%,transparent 62%) 160% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:brShine 5.5s ease-in-out 2.4s infinite;pointer-events:none}
 @keyframes brShine{0%{background-position:160% 0}30%,100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.brand-base{animation:none}.brand-spark{display:none}.brand-t b::after{display:none}}
+/* 25.12 пункт меню «Защита» */
+.nav a{white-space:nowrap}
+@media (max-width:1360px){.nav{gap:22px;padding-left:22px}}
+.nav a.ddnav,.mnav a.ddnav{display:inline-flex;align-items:center;gap:7px;color:#11806d;font-weight:600}
+.nav a.ddnav{padding:6px 12px;margin:0 -4px;border-radius:99px;background:rgba(53,224,194,.1);box-shadow:inset 0 0 0 1px rgba(17,128,109,.3)}
+.nav a.ddnav:hover{color:#04130f;background:#35e0c2}
+.ddnav svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 /* ── первый экран ── */
 .hero{position:relative;overflow:hidden;padding-bottom:10px}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:
@@ -518,3 +525,23 @@ section{scroll-margin-top:80px}
 @media (max-width:640px){.vdbadge{margin-bottom:16px;gap:10px}.vdbadge-ecg{width:48px}.vdbadge-t b{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.vdbadge-h svg,.vdbadge-ecg,.vdnav i{animation:none}.vdbadge-ecg{stroke-dashoffset:0}}
 @media (min-width:901px){.hero-in{position:relative}.vdbadge{position:absolute;z-index:6;left:calc(43% + 4px);top:40px;margin:0;animation:flUp 7s ease-in-out -1s infinite}.vdbadge:hover{animation-play-state:paused}}
+
+/* 25.12 Защита от DDoS: пункт меню и значок на главной */
+.ddbadge{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px 10px;padding:7px 16px 7px 7px;border-radius:99px;background:#06090c;color:#f3efe6;text-decoration:none;box-shadow:0 14px 34px -16px rgba(53,224,194,.7),inset 0 0 0 1px rgba(53,224,194,.3);transition:transform .25s,box-shadow .25s}
+.ddbadge:hover{transform:translateY(-2px);box-shadow:0 20px 44px -16px rgba(53,224,194,.9),inset 0 0 0 1px rgba(53,224,194,.6)}
+.ddbadge-h{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,rgba(53,224,194,.3),rgba(53,224,194,.06) 70%)}
+.ddbadge-h i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px rgba(53,224,194,.7);animation:ddbRing 2.4s ease-out infinite}
+.ddbadge-h i+i{animation-delay:1.2s}
+@keyframes ddbRing{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.ddbadge-h svg{position:relative;width:20px;height:20px;fill:rgba(53,224,194,.18);stroke:#35e0c2;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(53,224,194,.9))}
+.ddbadge-ck{fill:none!important;stroke:#fff!important;stroke-dasharray:14;stroke-dashoffset:14;animation:ddbCk 3s ease-in-out infinite}
+@keyframes ddbCk{0%,15%{stroke-dashoffset:14}45%,100%{stroke-dashoffset:0}}
+.ddbadge-t{display:flex;flex-direction:column;line-height:1.15}
+.ddbadge-t b{font-size:15px;font-weight:700;letter-spacing:.01em}
+.ddbadge-t small{color:#35e0c2;font-family:var(--serif);font-style:italic;font-size:16px}
+.ddbadge-a{font-size:18px;color:#35e0c2;transition:transform .25s}
+.ddbadge:hover .ddbadge-a{transform:translateX(4px)}
+@media (min-width:901px){.ddbadge{position:absolute;z-index:6;left:calc(43% + 30px);top:112px;margin:0;animation:flUp 7s ease-in-out -4.5s infinite}.ddbadge:hover{animation-play-state:paused}}
+@media (max-width:900px){.ddbadge{margin-left:0}}
+@media (max-width:640px){.ddbadge{margin-bottom:16px;gap:10px}.ddbadge-t b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.ddbadge-h i,.ddbadge-ck{animation:none}.ddbadge-ck{stroke-dashoffset:0}}

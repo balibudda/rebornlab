@@ -319,5 +319,6 @@ CSS = r"""
 """
 # тёмная шапка и подвал — как у «Веб-доктора», свой цвет
 _dark = re.findall(r'body\[data-vdk\][^{]*\{[^}]*\}', vd_page.CSS)
+CSS += 'body[data-ddg] .nx-hdr a.ddnav,body[data-vdk] .nx-hdr a.ddnav{color:#fff;background:rgba(53,224,194,.2);box-shadow:inset 0 0 0 1px rgba(53,224,194,.6)}\n'
 CSS += '\n'.join(r.replace('body[data-vdk]', 'body[data-ddg]').replace('#e2b65e', '#35e0c2').replace('#ff3d57', '#35e0c2').replace('255,61,87', '53,224,194')
                  for r in _dark if 'vdnav' not in r) + '\n'
