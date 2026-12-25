@@ -120,7 +120,10 @@ function BEGET_BAR(at = '') {
 // 28.11 (Ник: «светлей, современней»): светлая тема ПО УМОЛЧАНИЮ, тёмная — если человек сам выбрал ☾
 const THEME_TAG = `<script>try{if(localStorage.getItem('rl_theme')!=='dark')document.documentElement.setAttribute('data-theme','light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>`
 // 16.11 (Ник): Метрика грузится сразу на ВСЕХ страницах (и на статичных /hosting/, /monitoring-saitov/, /beget/* — вставляется ниже)
-const METRIKA_TAG = SITE.metrikaId ? `<script>window.RL_METRIKA=${SITE.metrikaId};window.RL_LOAD_METRIKA=function(){if(window.RL_YM_ON)return;try{if(localStorage.getItem('rl_cookie_ok')==='0')return}catch(e){}window.RL_YM_ON=1;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${SITE.metrikaId}','ym');ym(${SITE.metrikaId},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})};</script>` : ''
+const METRIKA_TAG0 = SITE.metrikaId ? `<script>window.RL_METRIKA=${SITE.metrikaId};window.RL_LOAD_METRIKA=function(){if(window.RL_YM_ON)return;try{if(localStorage.getItem('rl_cookie_ok')==='0')return}catch(e){}window.RL_YM_ON=1;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${SITE.metrikaId}','ym');ym(${SITE.metrikaId},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})};</script>` : ''
+// 25.12 (Ник): невидимый счётчик LiveInternet — на всех страницах вместе с Метрикой; «Отклонить» в плашке cookie выключает и его
+const LI_TAG = `<!--LiveInternet counter--><script>try{if(localStorage.getItem('rl_cookie_ok')!=='0')new Image().src="https://counter.yadro.ru/hit?r"+escape(document.referrer)+((typeof(screen)=="undefined")?"":";s"+screen.width+"*"+screen.height+"*"+(screen.colorDepth?screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+";h"+escape(document.title.substring(0,150))+";"+Math.random()}catch(e){}</script><!--/LiveInternet-->`
+const METRIKA_TAG = METRIKA_TAG0 ? METRIKA_TAG0 + LI_TAG : LI_TAG
 function shell({ title, description, canonical, body, jsonLd = [], ogType = 'website', image = '/assets/og.jpg', current = '', noindex = false }) {
   const url = SITE.url + canonical
   const metrika = METRIKA_TAG
@@ -172,7 +175,7 @@ ${body}
   </div>
   <div class="ftr2-b"><span>© ${new Date().getFullYear()} REBORN LAB</span><span class="ftr-legal"><a href="/privacy/">Политика конфиденциальности</a><a href="/consent/">Согласие на обработку данных</a>${HAS_SELLER ? '<a href="/oferta/">Оферта</a>' : ''}</span></div>
 </div></div></footer>
-<div class="cookie" id="cookie" hidden><p>Сайт использует cookie и Яндекс Метрику для статистики. <a href="/privacy/">Подробнее</a></p><div class="ck-btns"><button type="button" class="btn btn-acc" id="cookie-ok">Принять</button><button type="button" class="btn btn-ghost" id="cookie-no">Отказаться</button></div></div>
+<div class="cookie" id="cookie" hidden><p>Сайт использует cookie, Яндекс Метрику и LiveInternet для статистики. <a href="/privacy/">Подробнее</a></p><div class="ck-btns"><button type="button" class="btn btn-acc" id="cookie-ok">Принять</button><button type="button" class="btn btn-ghost" id="cookie-no">Отказаться</button></div></div>
 <script src="/assets/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`
@@ -709,7 +712,7 @@ write('contact/index.html', shell({
 
 
 // ---------- LEGAL (152-ФЗ) ----------
-const LEGAL_DATE = '10.12.2026'   // 09.12 (Ник): форм заявки нет, сервер не в РЕГ.РУ, без ЮKassa и Яндекс Почты
+const LEGAL_DATE = '25.12.2026'   // 09.12 (Ник): форм заявки нет, сервер не в РЕГ.РУ, без ЮKassa и Яндекс Почты
 const OPERATOR = SITE.operator
   ? `${SITE.operator}${SITE.operatorInn ? ', ИНН ' + SITE.operatorInn : ''}${SITE.operatorOgrn ? ', ОГРНИП ' + SITE.operatorOgrn : ''}${SITE.operatorAddress ? ', адрес: ' + SITE.operatorAddress : ''}`
   : 'Чечельницкий Н. Н. (владелец сайта rebornlab.ru)'   // 11.12.2026 Ник: «просто оператор — Чечельницкий Н.Н., без ОГРН и ИП»
@@ -735,6 +738,7 @@ write('privacy/index.html', shell({
   <p>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление доступа) лицам из раздела 4, блокирование, удаление и уничтожение: с использованием средств автоматизации. Данные не продаём, для рекламы третьим лицам не передаём, решений, порождающих юридические последствия, только на основе автоматической обработки не принимаем.</p>
   <h2>4. Кому передаются данные</h2>
   <ul><li>ООО «Яндекс» (Россия): Яндекс Метрика, подключается при входе на сайт, с уведомлением о cookie и возможностью отказаться («Отклонить»);</li>
+  <li>LiveInternet (liveinternet.ru): счётчик посещаемости, подключается при входе на сайт; получает адрес страницы, источник перехода и размер экрана; отключается кнопкой «Отклонить»;</li>
   <li>ООО «Яндекс» (Россия): Яндекс Почта: письма на ${SITE.pdEmail} хранятся в почтовом ящике оператора в Яндексе;</li>
   <li>хостинг-провайдер сервера сайта (Швеция): журнал веб-сервера из раздела 2;</li>
   <li>Telegram и WhatsApp: только переписка, если вы сами выбрали этот мессенджер для связи.</li></ul>
@@ -747,7 +751,7 @@ write('privacy/index.html', shell({
   <h2>7. Ваши права</h2>
   <p>Вы можете узнать, какие ваши данные у нас есть, потребовать уточнить, заблокировать или удалить их, отозвать согласие. Напишите: ${PD_CONTACT}. Ответим в течение 10 рабочих дней. Вы вправе обратиться в Роскомнадзор или в суд.</p>
   <h2>8. Cookie</h2>
-  <p>Cookie используются для статистики посещений (Яндекс Метрика, включая Вебвизор) и подключаются при входе на сайт; при первом посещении показывается уведомление с кнопками «Принять» и «Отклонить». Если нажать «Отклонить», Метрика отключается и больше не загружается в этом браузере, а её cookie удаляются. Если ничего не нажимать и продолжить пользоваться сайтом, это считается согласием. Передумать можно в любой момент: очистите данные сайта в браузере, и уведомление появится снова.</p>
+  <p>Cookie используются для статистики посещений (Яндекс Метрика, включая Вебвизор, и счётчик LiveInternet) и подключаются при входе на сайт; при первом посещении показывается уведомление с кнопками «Принять» и «Отклонить». Если нажать «Отклонить», Метрика и счётчик LiveInternet отключаются и больше не загружается в этом браузере, а её cookie удаляются. Если ничего не нажимать и продолжить пользоваться сайтом, это считается согласием. Передумать можно в любой момент: очистите данные сайта в браузере, и уведомление появится снова.</p>
   <h2>9. Изменения</h2>
   <p>Политика может обновляться; актуальная редакция всегда на этой странице. Согласие на обработку данных: <a href="/consent/">на отдельной странице</a>.</p></div>`,
 }))
@@ -894,6 +898,7 @@ write('llms.txt', `# REBORN LAB\n\n> ${SITE.tagline}. Принесите зад�
     const hdr = `<!--HDR:START-->${HEADER(at === '/beget/pravila/' ? '' : at.startsWith('/hosting/') ? '/monitoring-saitov/' : at)}${noBar ? '' : BEGET_BAR(at)}<!--HDR:END-->`
     let src = readFileSync(fp, 'utf8')
     if (METRIKA_TAG && !src.includes('RL_LOAD_METRIKA')) src = src.replace('</head>', () => METRIKA_TAG + '\n</head>')
+    else if (!src.includes('counter.yadro.ru')) src = src.replace('</head>', () => LI_TAG + '\n</head>')   // 25.12: LiveInternet и на ручных страницах
     src = src.replace(/\n*<script>try\{if\(localStorage\.getItem\('rl_theme'\)[^<]*<\/script>/, '')   // 05.12: вместе с переводами строки — иначе каждая сборка добавляла пустую строку   // 28.11: старый тег темы (тёмная по умолчанию) → новый
     src = src.replace(/<head>/, () => '<head>\n' + THEME_TAG)
     src = src.includes('<!--HDR:START-->') ? src.replace(/<!--HDR:START-->[\s\S]*?<!--HDR:END-->/, () => hdr) : src.replace(/<body>/, () => '<body>\n' + hdr)
