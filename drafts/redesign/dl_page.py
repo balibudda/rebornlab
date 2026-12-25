@@ -539,6 +539,60 @@ PAGES['services/redesign'] = {
 }
 
 
+PAGES['services/design'] = {
+    'accent': '#e5f76b', 'rgb': '229,247,107',
+    'crumb': 'Дизайн сайта',
+    'status': ('Дизайн, который работает в коде', 'Листаем…'),
+    'h1': 'Дизайн сайта, <em>который сразу работает в коде.</em>',
+    'sub': 'Рисуем макет и сами доводим его до работающего сайта: тесты, калькуляторы, анимации, тёмная и светлая тема. Ничего не теряется между дизайнером и программистом, потому что это одни и те же люди. <b>Первый экран за 2 000 ₽.</b>',
+    'cta': 'Обсудить дизайн',
+    'hero': 'stack',
+    'stack': [('parvona', 'Твоя Новая Норма', 'Лендинг-фильм с тестом «в каком ты режиме»'),
+              ('svobodna', 'Ипотека — не приговор', 'Граффити под курсором и калькулятор доли квартиры'),
+              ('kolody', 'Авторские колоды', 'Карту можно вытянуть до покупки: 3D, звон, толкование')],
+    'nums': [('203', 'карты можно вытянуть до покупки', 'Колоды'), ('CLS 0', 'меняющееся слово без скачков вёрстки', 'Твоя Новая Норма'),
+             ('17 × 5', 'страниц на пяти ширинах: вылезает за край 0', 'проверка вёрстки'), ('0', 'внешних запросов: шрифты и картинки свои', 'Ипотека — не приговор'),
+             ('2–3 часа', 'до первого экрана на ваших материалах', 'обычно')],
+    'pains_h': 'Красивый макет, <em>который не дожил до сайта?</em>',
+    'pains': [('Макет есть, сайта нет', 'Дизайнер нарисовал, а программист сказал, что так нельзя.'),
+              ('В коде всё не так, как на картинке', 'Отступы поехали, шрифты другие, анимации пропали.'),
+              ('На телефоне развалилось', 'Макет рисовали под монитор, а заходят с телефона.'),
+              ('Шаблон как у всех', 'Сайт не отличить от тысячи других на той же теме.'),
+              ('Красиво, но не продаёт', 'Человек не понимает, что делать дальше, и уходит.'),
+              ('Тормозит из-за красоты', 'Тяжёлые видео, чужие шрифты и десяток библиотек ради одного эффекта.')],
+    'do_h': 'Что делаем. <em>От задачи до живой страницы.</em>',
+    'do': [('palette', 'Дизайн под задачу', 'Инженеру нужен подбор детали, тому, кто выбирает психолога, узнать себя в первых строках. С этого начинаем.'),
+           ('code', 'Интерактив', 'Тесты, калькуляторы, вытянуть карту, распылить краску под курсором. Не украшение, а то, что ведёт к заявке.'),
+           ('phone', 'Все ширины', 'Проверяем на 320, 390, 768, 1024 и 1440: ничего не вылезает, битых картинок нет, один H1.'),
+           ('clock', 'Анимации без скачков', 'Место под меняющиеся элементы оставлено заранее. CLS 0, страница не прыгает.'),
+           ('img', 'Свои шрифты и WebP', 'Всё лежит на сервере сайта, страница не зависит от чужих сервисов. Картинки в нескольких размерах.'),
+           ('admin', 'Доступность', 'Подписи полей, заметная рамка при переходе клавишей Tab, удобные кнопки, читаемый контраст.')],
+    'cases_h': 'Три лендинга. <em>Три разных характера.</em>',
+    'cases': [('parvona', 'parvona', 'Твоя Новая Норма', 'Лендинг психолога: кино, титры, тест', [('тест', 'ведёт в мессенджер'), ('CLS 0', 'без скачков')]),
+              ('svobodna', 'svobodna', 'Ипотека — не приговор', 'Граффити на бетоне и калькулятор доли', [('canvas', 'краска под курсором'), ('0', 'внешних запросов')]),
+              ('kolody', 'kolody', 'Авторские колоды', 'Ритуал «вытяни карту» и бронь издания', [('203', 'карты'), ('3D', 'переворот со звоном')])],
+    'steps_h': 'Сначала задача. <em>Потом красота.</em>',
+    'steps': [('Разбираем задачу', 'Кто приходит и что ему нужно сделать.'), ('Первый экран', 'На ваших материалах за 2–3 часа.'),
+              ('Остальные страницы', 'В коде сразу, без макета в вакууме.'), ('Проверка', 'Пять ширин, скорость, доступность.'),
+              ('Запуск', 'И цели в Метрике, чтобы видеть заявки.')],
+    'plans_h': 'Первый экран за 2 000 ₽. <em>Дальше решаете вы.</em>',
+    'plans': [('Первый экран', '2 000 ₽', 'разово', 'С этого начинают', True,
+               ['Главный экран на ваших материалах', 'Через 2–3 часа', 'Правки по вашим словам', 'Решаете, идём ли дальше']),
+              ('Лендинг', 'от 15 000 ₽', 'разово', 'Одна страница с характером', False,
+               ['Дизайн и вёрстка в коде', 'Тест, калькулятор или анимация', 'Все ширины и скорость', 'Цели Метрики']),
+              ('Сайт целиком', 'от 30 000 ₽', 'разово', 'Главная и внутренние страницы', False,
+               ['Дизайн всех типов страниц', 'Тёмная и светлая тема по желанию', 'Админка под ваши данные', 'Проверка 5 ширин']),
+              ('Презентация-сайт', 'от 10 000 ₽', 'разово', 'Для переговоров и b2b', False,
+               ['Слайды 1920 × 1080', 'Листается стрелками и свайпом', 'На телефоне вертикальной лентой', 'Цифры из ваших данных'])],
+    'hot': 'С этого начинают',
+    'plans_note': 'Тексты и фото ваши, интерактив придумываем под задачу. Точную сумму называем после разговора о том, что должна делать страница.',
+    'about': 'дизайн',
+    'end_h': 'Расскажите, кто к вам приходит. <em>Нарисуем, что ему показать.</em>',
+    'end_p': 'Сделаем первый экран на ваших материалах, и вы увидите характер будущего сайта раньше, чем решите что-то заказывать.',
+    'also': [('/services/redesign/', 'редизайн'), ('/services/web-development/', 'разработка'), ('/veb-doktor/', 'Веб-доктор'), ('/cases/', 'все кейсы')],
+}
+
+
 def _hero_race(P):
     r = P['race']
     win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
@@ -621,6 +675,14 @@ def _hero_ba(P):
             f'<div class="dl-race-x" id="dl-x">⇆ Потяните шторку</div></div>')
 
 
+def _hero_stack(P):
+    cards = ''.join(f'<figure class="dl-sc" data-i="{i}" data-t="{t}" data-d="{d}"><img src="/assets/cases/{im}.jpg" alt="{t}"></figure>' for i, (im, t, d) in enumerate(P['stack']))
+    t0, d0 = P['stack'][0][1], P['stack'][0][2]
+    return (f'<div class="dl-race dl-sk2" id="dl-sk2">'
+            f'<div class="dl-race-top"><span><i></i>Наши лендинги</span><button type="button" id="dl-again" tabindex="-1">→ Дальше</button></div>'
+            f'<div class="dl-sk2-w">{cards}</div><p class="dl-sk2-c"><b id="dl-sk2-t">{t0}</b><span id="dl-sk2-d">{d0}</span></p></div>')
+
+
 def build(html, key):
     P = PAGES[key]
     a, b = html.find('<main>'), html.find('</main>')
@@ -653,7 +715,7 @@ def build(html, key):
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else _hero_move(P) if P['hero'] == 'move' else _hero_ba(P) if P['hero'] == 'ba' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else _hero_move(P) if P['hero'] == 'move' else _hero_ba(P) if P['hero'] == 'ba' else _hero_stack(P) if P['hero'] == 'stack' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -733,6 +795,15 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const sk=document.getElementById('dl-sk2');if(sk){
+ const cs=[...sk.querySelectorAll('.dl-sc')],T=document.getElementById('dl-sk2-t'),D=document.getElementById('dl-sk2-d');let top=0,iv=0;
+ const lay=()=>{cs.forEach((c,i)=>{const p=(i-top+cs.length)%cs.length;c.dataset.p=p});T.textContent=cs[top].dataset.t;D.textContent=cs[top].dataset.d};
+ const next=()=>{top=(top+1)%cs.length;lay()};lay();
+ const auto=()=>{clearInterval(iv);iv=setInterval(next,3200)};
+ document.getElementById('dl-again').addEventListener('click',()=>{next();auto()});
+ cs.forEach((c,i)=>c.addEventListener('click',()=>{top=i;lay();auto()}));
+ new IntersectionObserver(es=>{if(es[0].isIntersecting)auto();else clearInterval(iv)}).observe(sk);
+}
 const ba=document.getElementById('dl-ba');if(ba){
  const w=document.getElementById('dl-ba-w'),r=document.getElementById('dl-ba-r'),x=document.getElementById('dl-x');let raf=0,shown=false,user=false;
  const set=v=>{w.style.setProperty('--x',v+'%');r.value=v};
@@ -1033,6 +1104,17 @@ CSS = r"""
 .dl-ba-w input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none}
 .dl-ba-t{position:absolute;top:12px;z-index:2;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(7,8,11,.75);color:#f3efe6;pointer-events:none}
 .dl-ba-tb{left:12px}.dl-ba-ta{right:12px;color:var(--a)}
+/* сцена «веер лендингов» */
+.dl-sk2-w{position:relative;height:340px;perspective:1200px}
+.dl-sc{position:absolute;left:8%;right:8%;top:16px;margin:0;aspect-ratio:16/10;max-height:300px;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s}
+.dl-sc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dl-sc[data-p="0"]{z-index:3;transform:none}
+.dl-sc[data-p="1"]{z-index:2;transform:translateX(9%) translateY(-10px) rotate(4deg) scale(.92);filter:brightness(.55)}
+.dl-sc[data-p="2"]{z-index:1;transform:translateX(-9%) translateY(-10px) rotate(-4deg) scale(.88);filter:brightness(.4)}
+.dl-sc[data-p="0"]{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1.5px rgba(var(--ar),.6),0 0 60px rgba(var(--ar),.15)}
+.dl-sk2-c{margin:16px 4px 0;display:flex;flex-direction:column;gap:4px}
+.dl-sk2-c b{font-size:22px;color:var(--a)}.dl-sk2-c span{font-size:16px;color:#c6cbd0}
+@media (max-width:700px){.dl-sk2-w{height:230px}.dl-sc{left:6%;right:6%;max-height:200px}.dl-sk2-c b{font-size:19px}.dl-sk2-c span{font-size:15px}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
