@@ -593,6 +593,60 @@ PAGES['services/design'] = {
 }
 
 
+PAGES['services/tilda-migration'] = {
+    'accent': '#38e1d6', 'rgb': '56,225,214',
+    'crumb': 'Перенос с Тильды',
+    'status': ('Тот же дизайн, свой код', 'Пересобираем…'),
+    'h1': 'Перенос сайта с Тильды: <em>тот же дизайн, но ваш.</em>',
+    'sub': 'Пересобираем сайт с Тильды в том же виде на чистом коде или WordPress и ставим на ваш хостинг. Адреса, тексты и SEO сохраняем, формы шлют заявки на почту и в Telegram напрямую, код главной легчает в разы. <b>Демо главной 2 000 ₽.</b>',
+    'cta': 'Уйти с Тильды',
+    'hero': 'weight',
+    'weight': {'label': 'Главная Paradigma: вес кода', 'from': 470, 'to': 20, 'unit': 'КБ',
+               'parts': ['Библиотеки конструктора', 'Скрипты Zero-блоков', 'Картинки с CDN Тильды', 'Формы через сервисы Тильды', 'Лишние стили всех блоков'],
+               'x': 'Код главной легче в 23 раза'},
+    'nums': [('470 → 20 КБ', 'код главной после пересборки', 'Paradigma'), ('157', 'товаров в каталоге на нашем движке', 'Velan'),
+             ('1 в 1', 'главная точно по шаблону компании', 'Невская'), ('320 px', 'ширина, на которой проверяем, что ничего не вылезает', 'проверка'),
+             ('301', 'для каждого изменённого адреса', 'SEO')],
+    'pains_h': 'Тильда была удобна. <em>Пока сайт не вырос.</em>',
+    'pains': [('Сайт вырос из блоков', 'Большой каталог, кабинет, сложный заказ: стандартных блоков уже не хватает.'),
+              ('Медленно на телефоне', 'Zero-блоки тянут библиотеки конструктора, на мобильном интернете это заметно.'),
+              ('Платите за тариф каждый год', 'А файлы, копии и сервер всё равно не ваши.'),
+              ('Экспорт не спасает', 'В архиве остаются библиотеки и ссылки на файлы конструктора, формы зависят от платформы.'),
+              ('Нельзя поправить код', 'robots.txt, разметка, редиректы: только в пределах возможностей платформы.'),
+              ('Страшно потерять поиск', 'Адреса и позиции копились годами, терять их при переезде нельзя.')],
+    'do_h': 'Как пересобираем. <em>Снаружи то же, внутри чисто.</em>',
+    'do': [('palette', 'Тот же дизайн', 'Цвета, шрифты, блоки и анимации как на Тильде. Сложные эффекты Zero-блоков собираем вручную.'),
+           ('img', 'Свои картинки и шрифты', 'Всё на вашем хостинге в WebP. Страница не зависит от CDN конструктора.'),
+           ('mail', 'Формы напрямую', 'Заявки идут на почту с вашего домена и в Telegram, без сервисов платформы.'),
+           ('link', 'Адреса и SEO', 'Прежние адреса, title, description и H1. Изменённые адреса ведут на новые через 301.'),
+           ('admin', 'Платформа под задачу', 'Чистый код для лендинга, WordPress если хотите править сами, Битрикс для крупного каталога.'),
+           ('disk', 'Ночные копии', 'Вместо ручного экспорта копии сайта каждую ночь на хостинге.')],
+    'cases_h': 'Тот же вид. <em>Свой быстрый код.</em>',
+    'cases': [('paradigma', 'paradigma', 'Paradigma', 'Оборудование для автосервисов: пересобрано без кода Тильды', [('470 → 20 КБ', 'код главной'), ('WebP', 'свои картинки')]),
+              ('velan', 'velan', 'Велан', 'Завод: главная один в один и каталог', [('157', 'товаров'), ('1 в 1', 'по шаблону компании')]),
+              ('nevskaja', 'nevskaja', 'Невская', 'Магазин стройматериалов на быстром движке', [('1 в 1', 'главная'), ('каталог', 'на нашем движке')])],
+    'steps_h': 'Переезд без простоя. <em>Тильда работает до последнего дня.</em>',
+    'steps': [('Смотрим сайт', 'Страницы, блоки, формы, интеграции.'), ('Демо главной', 'В том же дизайне на чистом коде.'),
+              ('Пересобираем все страницы', 'Адреса, тексты, SEO на месте.'), ('Проверяем', 'Формы, Метрика, 301, ширина 320.'),
+              ('Переключаем домен', 'Тильду отключаете, когда всё работает.')],
+    'plans_h': 'Демо за 2 000 ₽. <em>Увидите свой сайт без Тильды.</em>',
+    'plans': [('Демо главной', '2 000 ₽', 'разово', 'С этого начинают', True,
+               ['Главная в том же дизайне', 'На чистом коде', 'Видно, насколько легче', 'Решаете, идём ли дальше']),
+              ('Лендинг или визитка', 'от 10 000 ₽', 'разово', 'До 10 страниц', False,
+               ['Все страницы один в один', 'Формы на почту и в Telegram', 'Адреса и SEO', 'Установка на ваш хостинг']),
+              ('Сайт на WordPress', 'от 20 000 ₽', 'разово', 'Чтобы править самому', False,
+               ['Своя тема без конструкторов', 'Понятная админка', 'Перенос всех материалов', 'Ночные копии']),
+              ('Каталог и магазин', 'от 30 000 ₽', 'разово', 'Сотни товаров, фильтры, оплата', False,
+               ['Каталог на WordPress или Битриксе', 'Оплата и CRM заново напрямую', 'Все адреса с 301', 'Проверка каждой ширины'])],
+    'hot': 'С этого начинают',
+    'plans_note': 'Стоимость зависит от числа страниц, сложности блоков, форм и интеграций. Для оплаты, CRM и рассылок понадобятся доступы к их кабинетам.',
+    'about': 'перенос с Тильды',
+    'end_h': 'Пришлите адрес сайта на Тильде. <em>Покажем его без конструктора.</em>',
+    'end_p': 'Изучим структуру и сделаем демо главной в том же дизайне, чтобы вы сравнили вес и скорость сами.',
+    'also': [('/services/site-migration/', 'перенос сайта'), ('/services/wordpress/', 'WordPress'), ('/services/redesign/', 'редизайн'), ('/services/cms/', 'выбор движка')],
+}
+
+
 def _hero_race(P):
     r = P['race']
     win = lambda k, t: (f'<div class="dl-win dl-win-{k}"><div class="dl-win-b"><i></i><i></i><i></i><span>{t}</span><b class="dl-t" data-k="{k}">0,0 с</b></div>'
@@ -683,6 +737,17 @@ def _hero_stack(P):
             f'<div class="dl-sk2-w">{cards}</div><p class="dl-sk2-c"><b id="dl-sk2-t">{t0}</b><span id="dl-sk2-d">{d0}</span></p></div>')
 
 
+def _hero_weight(P):
+    r = P['weight']
+    parts = ''.join(f'<li data-i="{i}">{t}</li>' for i, t in enumerate(r['parts']))
+    return (f'<div class="dl-race dl-wt" id="dl-wt" data-f="{r["from"]}" data-t="{r["to"]}">'
+            f'<div class="dl-race-top"><span><i></i>{r["label"]}</span><button type="button" id="dl-again" tabindex="-1">↻ Ещё раз</button></div>'
+            f'<div class="dl-wt-n"><b id="dl-wt-v">{r["from"]}</b> {r["unit"]}</div>'
+            f'<div class="dl-wt-bar"><i id="dl-wt-f"></i></div>'
+            f'<ul class="dl-wt-l">{parts}</ul>'
+            f'<div class="dl-race-x" id="dl-x">⚡ {r["x"]}</div></div>')
+
+
 def build(html, key):
     P = PAGES[key]
     a, b = html.find('<main>'), html.find('</main>')
@@ -715,7 +780,7 @@ def build(html, key):
                     f'<p class="dl-pl-p"><b>{p}</b><small>{per}</small></p><ul>' + ''.join(f'<li>{x}</li>' for x in feats) + '</ul>'
                     f'<a class="dl-pl-b" href="{TG}" data-goal="svc_plan">Обсудить</a></li>' for n, p, per, sub, hot, feats in P['plans'])
     also = ' · '.join(f'<a href="{u}">{t}</a>' for u, t in P['also'])
-    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else _hero_move(P) if P['hero'] == 'move' else _hero_ba(P) if P['hero'] == 'ba' else _hero_stack(P) if P['hero'] == 'stack' else ''
+    hero_art = _hero_race(P) if P['hero'] == 'race' else _hero_rebuild(P) if P['hero'] == 'rebuild' else _hero_audit(P) if P['hero'] == 'audit' else _hero_plugins(P) if P['hero'] == 'plugins' else _hero_term(P) if P['hero'] == 'term' else _hero_move(P) if P['hero'] == 'move' else _hero_ba(P) if P['hero'] == 'ba' else _hero_stack(P) if P['hero'] == 'stack' else _hero_weight(P) if P['hero'] == 'weight' else ''
 
     body = f'''<div class="vdk dl" id="dl" style="--a:{P["accent"]};--ar:{P["rgb"]}">
 <section class="dl-hero">
@@ -795,6 +860,16 @@ JS = r"""
 const R=document.getElementById('dl');if(!R)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('.vdk-rv-up').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*80+'ms');io.observe(el)});
+const wt=document.getElementById('dl-wt');if(wt){
+ const F=+wt.dataset.f,T=+wt.dataset.t,v=document.getElementById('dl-wt-v'),f=document.getElementById('dl-wt-f'),li=[...wt.querySelectorAll('li')],x=document.getElementById('dl-x');let tm=[],shown=false;
+ const show=n=>{v.textContent=Math.round(n);f.style.width=(n/F*100)+'%'};
+ function go(){tm.forEach(clearTimeout);tm=[];x.classList.remove('on');li.forEach(l=>l.classList.remove('off'));show(F);
+  const step=(F-T)/li.length;li.forEach((l,i)=>tm.push(setTimeout(()=>{l.classList.add('off');const a=F-step*i,b=F-step*(i+1),t0=performance.now();
+   const an=now=>{const p=Math.min(1,(now-t0)/600);show(a+(b-a)*p);if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)},700+i*800)));
+  tm.push(setTimeout(()=>{show(T);x.classList.add('on')},700+li.length*800+200))}
+ document.getElementById('dl-again').addEventListener('click',go);
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;go()}}).observe(wt);
+}
 const sk=document.getElementById('dl-sk2');if(sk){
  const cs=[...sk.querySelectorAll('.dl-sc')],T=document.getElementById('dl-sk2-t'),D=document.getElementById('dl-sk2-d');let top=0,iv=0;
  const lay=()=>{cs.forEach((c,i)=>{const p=(i-top+cs.length)%cs.length;c.dataset.p=p});T.textContent=cs[top].dataset.t;D.textContent=cs[top].dataset.d};
@@ -1115,6 +1190,13 @@ CSS = r"""
 .dl-sk2-c{margin:16px 4px 0;display:flex;flex-direction:column;gap:4px}
 .dl-sk2-c b{font-size:22px;color:var(--a)}.dl-sk2-c span{font-size:16px;color:#c6cbd0}
 @media (max-width:700px){.dl-sk2-w{height:230px}.dl-sc{left:6%;right:6%;max-height:200px}.dl-sk2-c b{font-size:19px}.dl-sk2-c span{font-size:15px}}
+/* сцена «вес кода» */
+.dl-wt-n{margin:18px 4px 10px;font-size:20px;color:#c6cbd0}.dl-wt-n b{font-size:64px;line-height:1;color:var(--a);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dl-wt-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.dl-wt-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--a),#ff6b6b);border-radius:inherit;transition:width .2s}
+.dl-wt-l{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.dl-wt-l li{padding:10px 14px;border-radius:10px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.28);color:#ffd0d0;font-size:15px;transition:opacity .5s,transform .5s,background .5s}
+.dl-wt-l li.off{opacity:.35;transform:translateX(18px);background:transparent;text-decoration:line-through;color:#9aa1a8;border-color:rgba(255,255,255,.08)}
+@media (max-width:700px){.dl-wt-n b{font-size:48px}.dl-wt-l li{font-size:14px;padding:8px 12px}}
 @media (max-width:1100px){.dl-hero-in{grid-template-columns:1fr;gap:34px}.dl-nums ul{grid-template-columns:repeat(3,1fr)}.dl-pains,.dl-dos,.dl-cases{grid-template-columns:1fr 1fr}.dl-steps{grid-template-columns:repeat(3,1fr)}.dl-pls{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.dl-hero{min-height:0}.dl-hero-in{padding:20px 0 50px}.dl-race{padding:12px 12px 26px}.dl-race-g{gap:8px}.dl-pg{height:170px;padding:8px;gap:6px}.dl-sk-hero{height:44px}.dl-sk-row .dl-sk{height:36px}.dl-win-b span{display:none}.dl-win-b i{display:none}
  .dl-nums ul{grid-template-columns:1fr 1fr}.dl-nums li{padding:18px 14px;min-width:0}.dl-nums b{font-size:20px;white-space:normal}.dl-nums span{font-size:14px}.dl-nums li:last-child{grid-column:1/-1}.dl-txt .prose{font-size:17px}.dl-pains,.dl-dos,.dl-cases,.dl-steps,.dl-pls{grid-template-columns:1fr}.dl-pls{gap:26px}.dl-race-top span{font-size:12px}.dl-race-x{right:12px;font-size:14px}}
