@@ -87,6 +87,24 @@ em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--g);let
 .nav a.ddnav{padding:6px 12px;margin:0 -4px;border-radius:99px;background:rgba(53,224,194,.1);box-shadow:inset 0 0 0 1px rgba(17,128,109,.3)}
 .nav a.ddnav:hover{color:#04130f;background:#35e0c2}
 .ddnav svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+/* 26.12 Ник: «Студия» и «Миссия» вместе + «Веб-студиям» — выпадающий список */
+.ndd{position:relative;display:flex;align-items:center;height:100%}
+.nav .ndd-t{display:inline-flex;align-items:center;gap:5px}
+.ndd-c{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ndd:hover .ndd-c,.ndd:focus-within .ndd-c{transform:rotate(180deg)}
+.ndd-m{position:absolute;top:100%;left:-18px;z-index:60;min-width:270px;margin-top:10px;padding:8px;border-radius:16px;background:#14161c;box-shadow:0 22px 60px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.ndd-m::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.ndd:hover .ndd-m,.ndd:focus-within .ndd-m{opacity:1;visibility:visible;transform:none}
+.nav .ndd-m a{display:block;padding:11px 14px;border-radius:11px;color:#f3efe6!important;white-space:normal;transition:background .15s}
+.nav .ndd-m a:hover{background:rgba(255,255,255,.07)}
+.ndd-m b{display:block;font-size:15px;font-weight:600}
+.ndd-m small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#9a9fab}
+.nav .ndd-m a.ndd-p b{color:#b6c0ff}
+.nav .ndd-m a.ndd-p{background:rgba(154,168,255,.08);box-shadow:inset 0 0 0 1px rgba(154,168,255,.25);margin-top:4px}
+.nav .ndd-m a.ndd-p:hover{background:rgba(154,168,255,.16)}
+.mnav-sub{display:flex;gap:10px;flex-wrap:wrap;padding:10px 2px 14px;border-bottom:1px solid var(--line)}
+.mnav-sub a{padding:9px 14px;border-radius:99px;font-size:16px;font-weight:600;background:var(--bg-2,rgba(0,0,0,.04));box-shadow:inset 0 0 0 1px var(--line)}
+.mnav-sub a.ndd-p{color:#4a57c9;box-shadow:inset 0 0 0 1px rgba(90,104,220,.4)}
 /* ── первый экран ── */
 .hero{position:relative;overflow:hidden;padding-bottom:10px}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:
