@@ -196,10 +196,11 @@ function projCard(p, big = false) {
       <span class="card-link">Как сделано <span class="arrow">→</span></span></div></a>`
 }
 const BIZ_CHIPS = { hot: ['Новый сайт или каталог', 'Редизайн'], rest: ['Восстановить сайт', 'Защита и сервер', 'AI и автоматизация', 'Другая задача'] }   // 28.11: форма для бизнеса (главная, кейсы)
-function leadForm(id, label = 'Обсудить проект', biz = false) {   // 09.12.2026 (Ник): формы заявки больше нет — «мало кто отправляет»; вместо неё контакты: Telegram, почта, Николя Аи, WhatsApp (когда будет номер в SITE.whatsapp)
+function leadForm(id, label = 'Обсудить проект', biz = false, lead = '') {   // 28.12.2026: lead — свой текст над кнопками (cta_lead статьи)
+   // 09.12.2026 (Ник): формы заявки больше нет — «мало кто отправляет»; вместо неё контакты: Telegram, почта, Николя Аи, WhatsApp (когда будет номер в SITE.whatsapp)
   const wa = SITE.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" data-goal="whatsapp">WhatsApp</a>` : ''
   return `<div class="contact-ways" id="${id}">
-    <p class="cw-lead">${biz ? 'Напишите, как вам удобнее: что за компания, что нужно сделать, есть ли сайт сейчас и к какому сроку.' : 'Напишите адрес сайта и что случилось: посмотрим, что сохранилось, и предложим, как вернуть или сделать заново.'}</p>
+    <p class="cw-lead">${lead ? esc(lead) : biz ? 'Напишите, как вам удобнее: что за компания, что нужно сделать, есть ли сайт сейчас и к какому сроку.' : 'Напишите адрес сайта и что случилось: посмотрим, что сохранилось, и предложим, как вернуть или сделать заново.'}</p>
     <div class="form-row">
       <a class="btn btn-acc" href="https://t.me/${SITE.telegram}" target="_blank" rel="noopener" data-goal="telegram">Написать в Telegram <span class="arrow">→</span></a>
       <a class="btn btn-ghost" href="mailto:${SITE.pdEmail}" data-goal="email">${SITE.pdEmail}</a>
@@ -592,7 +593,7 @@ for (const p of POSTS) {
       ...(p.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/```[\s\S]*?```/g, ' ').replace(/[*`>#|]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim() } })) }] : [])],
     body: `<article><div class="wrap page-hd">${crumbs([['Главная', '/'], ['Журнал', '/journal/'], [p.title, '']])}<div class="kicker" style="margin-top:18px">${esc(JOURNAL_CATEGORIES[p.category] || p.category)} · ${ruDT(p)} · ${Math.max(1, Math.round(p.words / 180))} мин</div><h1 style="max-width:20ch">${p.h1 ? esc(p.h1).replace(/\*([^*]+)\*/g, '<span style="color:var(--acc)">$1</span>') : esc(p.title)}</h1><p class="sub">${esc(p.description)}</p><p style="margin:12px 0 0;font-size:14px;color:var(--muted,#667)">Автор: <a href="/about/" rel="author">Николай Чечельницкий</a>, основатель REBORN LAB${p.updated ? ` · обновлено ${String(p.updated).slice(0,10).split('-').reverse().join('.')}` : ''}<br>Текст подготовлен с помощью ИИ и проверен человеком</p>${p.image ? `<img src="${p.image}" alt="${esc(p.title)}" width="1200" height="630" style="display:block;width:100%;max-width:900px;height:auto;border-radius:16px;margin-top:22px">` : ''}</div>
     <div class="wrap"><div class="prose">${''/* 11.12.2026 (Ник): плашка «Ждёте свой сайт на Бегет?» убрана */}${p.html}${SHARE_COMMENTS(p)}</div></div></article>
-    <section class="sec"><div class="wrap"><div class="final-box rv"><div class="kicker">Восстановление и создание сайтов</div><h2 style="font-size:clamp(30px,4vw,52px)">Нужно вернуть сайт или сделать новый? <em>Сделаем быстро.</em></h2>${leadForm('f-post')}</div></div></section>
+    <section class="sec"><div class="wrap"><div class="final-box rv"><div class="kicker">${esc(p.cta_kicker || 'Восстановление и создание сайтов')}</div><h2 style="font-size:clamp(30px,4vw,52px)">${p.cta_title ? esc(p.cta_title).replace(/\*([^*]+)\*/g, '<em>$1</em>') : 'Нужно вернуть сайт или сделать новый? <em>Сделаем быстро.</em>'}</h2>${leadForm('f-post', undefined, false, p.cta_lead || '')}</div></div></section>
     ${related.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><div class="kicker rv">Читайте также</div><div class="posts" style="margin-top:18px">${related.map(postCard).join('')}</div></div></section>` : ''}`,
   }))
 }
